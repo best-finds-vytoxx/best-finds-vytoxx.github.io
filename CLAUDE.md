@@ -94,6 +94,7 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   la lumière floutée reste derrière chaque page (`html::before`). Pas d’italique, pas de police de code.
 - Conventions du canal : vêtements photo 1 = face, photo 2 = dos ; chaussures récentes photo 1 = talons, photo 2 = face ;
   dernière photo = une chaussure seule de profil, sur sa boîte et la balance.
+- Ceintures : la dernière photo du post (ceinture enroulée avec sa boucle, sur la boîte) est essayée en premier pour la couverture (scrape.mjs).
 - Chaussures : couverture = UNE chaussure, vue de côté, bout à gauche, talon à droite, à plat (demande de Vytoxx), choisie
   automatiquement par `scripts/shoe-cover.mjs` (`autoShoe`, appelé par `cutout-worker.mjs`) : Grounding DINO repère chaque
   chaussure (`visionBoxes`, requête `detect` de vision.py), l'autre chaussure est effacée, détourage, puis orientation

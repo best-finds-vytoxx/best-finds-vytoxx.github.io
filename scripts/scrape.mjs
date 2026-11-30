@@ -185,6 +185,9 @@ function makeCovers(items, tmp) {
     const scores = r ? r.scores : null;
     const front = r && r.front && r.front.length === 2 ? shoeFront(r.front[0], r.front[1]) : null;
     let order = (scores ? candidateOrder(scores, kind, front) : FALLBACK[kind]).filter((n) => it.inputs.some((i) => i.n === n));
+    // ceintures : la dernière photo du post (ceinture enroulée avec sa boucle, posée sur la boîte) passe en premier ;
+    // les autres photos montrent surtout l'emballage ou un bout de lanière tenu en main (demande de Vytoxx)
+    if (nk.noun === 'a belt' && it.inputs.length > 2) { const last = Math.max(...it.inputs.map((i) => i.n)); order = [last, ...order.filter((n) => n !== last)]; }
     // photo choisie à la main (data/overrides.json) : essayée en premier, quelle qu'elle soit
     if (it.forced && it.inputs.some((i) => i.n === it.forced)) order = [it.forced, ...order.filter((n) => n !== it.forced)];
     // chaussures : la photo de profil d'abord (sur le canal, la dernière : la chaussure seule, posée sur sa boîte et la balance)
