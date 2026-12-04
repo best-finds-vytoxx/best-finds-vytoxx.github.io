@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T13:54:23.135Z",
+ "updatedAt": "2026-12-04T14:04:45.150Z",
  "channel": "lovegobuy_france",
  "historyComplete": true,
  "sweptAt": "2026-12-04T12:49:02.734Z",
@@ -6531,13 +6531,18 @@
    "kindPick": null,
    "extra": null,
    "rescueRev": 1,
-   "cropPick": null,
+   "cropPick": [
+    0.3,
+    0.03,
+    0.99,
+    0.925
+   ],
    "photoRev": 2,
    "coverSm": "images/4670/cover-sm.webp",
    "coverFor": "acc:a baseball cap",
    "coverWant": 6,
    "sideRev": 2,
-   "sidePick": null,
+   "sidePick": "[null,null,\"keep\"]",
    "coverTries": 0,
    "coverTriedAt": null
   },
