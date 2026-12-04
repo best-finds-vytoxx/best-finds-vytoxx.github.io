@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-04T14:32:07.193Z",
+ "checkedAt": "2026-12-04T14:41:52.808Z",
  "ok": false,
  "counts": {
   "articles": 299,
   "auto": 0,
-  "voir": 3
+  "voir": 2
  },
  "issues": [
   {
@@ -22,14 +22,6 @@
    "text": "détourage impossible, photo d’origine affichée",
    "level": "voir",
    "since": "2026-11-13T18:12:15.969Z"
-  },
-  {
-   "id": 4515,
-   "title": "3361 Nike Dri-Fit",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-04T14:32:07.111Z"
   }
  ]
 }
