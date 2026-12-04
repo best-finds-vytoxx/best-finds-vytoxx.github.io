@@ -210,9 +210,7 @@ console.log('robot : prix, versions et catégories OK');
   assert.deepEqual((await pending(articles, prices, reviewed, keyOf)).map((x) => x.a.id), [3, 2], 'à contrôler : la nouvelle et la refaite, pas la masquée');
   const opts = { articles, sweptAt: '2026-12-04T10:00:00Z', prices, exists: async () => true, reviewed, keyOf };
   const r1 = await audit({ ...opts, now });
-  assert.deepEqual(r1.issues.map((i) => `${i.id}:${i.type}:${i.level}`), ['2:contrôle:auto', '3:contrôle:auto'], 'le jour même : le contrôle quotidien s’en charge');
-  const r2 = await audit({ ...opts, prev: r1, now: now + 40 * 36e5 });
-  assert.deepEqual(r2.issues.filter((i) => i.type === 'contrôle').map((i) => i.level), ['voir', 'voir'], 'toujours pas regardée après un jour et demi : à voir');
+  assert.deepEqual(r1.issues.map((i) => `${i.id}:${i.type}:${i.level}`), ['2:contrôle:voir', '3:contrôle:voir'], 'pas regardée : à voir tout de suite (le robot ne la contrôle pas seul)');
   assert.equal((await audit({ ...opts, reviewed: { 1: 'aaa', 2: 'neuve', 3: 'ccc' }, now })).ok, true, 'tout regardé : rien');
   console.log('OK contrôle visuel des couvertures');
 }

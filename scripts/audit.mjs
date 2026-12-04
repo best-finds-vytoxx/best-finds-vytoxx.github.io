@@ -37,12 +37,8 @@ export async function audit({ articles, sweptAt, prices, exists, prev = {}, now 
     if (!a.title || a.title.length < 3 || /[＀-￯　�]/.test(a.title)) add(a, 'titre', 'titre mal écrit', 'auto');
     if (!a.category) add(a, 'catégorie', 'sans catégorie', 'voir');
     // contrôle visuel (scripts/review.mjs) : couverture nouvelle ou refaite que Claude n'a pas encore regardée.
-    // Normal pendant un jour (le contrôle quotidien s'en charge) ; au-delà, le contrôle ne tourne plus : à voir.
-    if (reviewed && keyOf && reviewed[a.id] !== (await keyOf(a))) {
-      const text = 'couverture pas encore contrôlée';
-      const since = (prev.issues || []).find((i) => i.id === a.id && i.text === text)?.since;
-      add(a, 'contrôle', text, since && (now - Date.parse(since)) / H > 36 ? 'voir' : 'auto');
-    }
+    // Toujours « à voir » : le robot ne sait pas la contrôler seul, et rien ne lance Claude automatiquement.
+    if (reviewed && keyOf && reviewed[a.id] !== (await keyOf(a))) add(a, 'contrôle', 'couverture pas encore regardée par Claude', 'voir');
   }
   // le robot lui-même : relevés trop anciens = quelque chose est en panne
   if (sweptAt && (now - Date.parse(sweptAt)) / H > 12) add(null, 'robot', 'le canal n’a pas été relu en entier depuis plus de 12 h', 'voir');

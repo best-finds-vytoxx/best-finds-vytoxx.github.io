@@ -30,8 +30,10 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   (outil Read sur chaque image), corrige par `cover`/`crop`/`erase` dans overrides.json ce qui ne va pas (vêtement plié, gros plan
   tenu en main, morceau de produit, carte ou boîte restée, mauvaise vue), pousse, attend le robot, regarde le résultat, puis
   `node scripts/review.mjs vu <id…>` (data/reviewed.json) et pousse. À faire après chaque passage qui ajoute ou refait une
-  couverture, et avant de dire « c'est fait ». Le contrôle qualité signale toute couverture pas encore regardée (« à voir »
-  au bout d'un jour et demi). Après tout changement d'une règle du robot : regarder les couvertures qu'il produit ensuite.
+  couverture, et avant de dire « c'est fait ». Le contrôle qualité signale « à voir » toute couverture pas encore regardée.
+  Ce contrôle ne tourne que quand Claude est lancé : aucune tâche programmée (refusée le 30/11 par Vytoxx, à lui de décider).
+  Regarder les planches en grand, pas en vignettes : le 04/12 un pantalon plié (4515) et des ensembles réduits à une pièce
+  ont échappé à une revue faite sur des planches trop petites. Après tout changement d'une règle du robot : regarder les couvertures qu'il produit ensuite.
 - Codes d'invitation LoveGoBuy : `V4LTTW` (liens des articles, venus du canal) et `EPHDII` (lien d'inscription, `invite` dans
   `assets/config.js`) sont tous les deux à Vytoxx (confirmé par lui le 16/11/2026). Ne pas les « corriger ».
 - Ne pas modifier `data/articles.json`, `data/clicks.json` ni `images/` à la main : c'est le robot qui les écrit.
