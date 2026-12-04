@@ -92,7 +92,7 @@
   "4646": {"cover": 2},
   "4656": {"category": "Bas", "kind": "wear", "cover": 5},
   "4663": {"category": "Bas"},
-  "4670": {"cover": 6, "crop": [0.3, 0.03, 0.99, 0.925]},
+  "4670": {"cover": 6},
   "4692": {"category": "Accessoires", "kind": "acc", "cover": 6},
   "4698": {"category": "Ensembles", "kind": "wear", "cover": 1},
   "4708": {"cover": 1},
