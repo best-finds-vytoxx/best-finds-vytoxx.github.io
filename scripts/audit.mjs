@@ -5,6 +5,7 @@
 // seul ce qui résiste à plusieurs essais est marqué « à voir ».
 import { readFile, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { coverKey } from './review.mjs';
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), '..');
 const H = 36e5;
@@ -14,7 +15,7 @@ export const COVER_TRIES = 3; // essais de détourage avant de laisser la photo 
  * articles : data/articles.json ; prices : data/prices.json ; exists(chemin) → fichier présent ? ; prev : ancien health.json.
  * Renvoie { ok, counts, issues: [{ id, title, type, text, level: 'auto' | 'voir', since }] }.
  */
-export async function audit({ articles, sweptAt, prices, exists, prev = {}, now = Date.now() }) {
+export async function audit({ articles, sweptAt, prices, exists, prev = {}, now = Date.now(), reviewed = null, keyOf = null }) {
   const items = prices?.items || {};
   const visible = articles.filter((a) => !a.hidden && !a.dupOf && !items[a.id]?.off);
   const issues = [];
@@ -35,6 +36,13 @@ export async function audit({ articles, sweptAt, prices, exists, prev = {}, now 
     else if (!(await exists(a.photos[0]))) add(a, 'photo', 'photos manquantes', 'voir');
     if (!a.title || a.title.length < 3 || /[＀-￯　�]/.test(a.title)) add(a, 'titre', 'titre mal écrit', 'auto');
     if (!a.category) add(a, 'catégorie', 'sans catégorie', 'voir');
+    // contrôle visuel (scripts/review.mjs) : couverture nouvelle ou refaite que Claude n'a pas encore regardée.
+    // Normal pendant un jour (le contrôle quotidien s'en charge) ; au-delà, le contrôle ne tourne plus : à voir.
+    if (reviewed && keyOf && reviewed[a.id] !== (await keyOf(a))) {
+      const text = 'couverture pas encore contrôlée';
+      const since = (prev.issues || []).find((i) => i.id === a.id && i.text === text)?.since;
+      add(a, 'contrôle', text, since && (now - Date.parse(since)) / H > 36 ? 'voir' : 'auto');
+    }
   }
   // le robot lui-même : relevés trop anciens = quelque chose est en panne
   if (sweptAt && (now - Date.parse(sweptAt)) / H > 12) add(null, 'robot', 'le canal n’a pas été relu en entier depuis plus de 12 h', 'voir');
@@ -54,7 +62,7 @@ async function main() {
   const data = await read('articles.json', '{"articles":[]}');
   const prev = await read('health.json', '{}');
   const exists = (p) => access(path.join(ROOT, p)).then(() => true, () => false);
-  const r = await audit({ articles: data.articles || [], sweptAt: data.sweptAt, prices: await read('prices.json', '{}'), exists, prev });
+  const r = await audit({ articles: data.articles || [], sweptAt: data.sweptAt, prices: await read('prices.json', '{}'), exists, prev, reviewed: await read('reviewed.json', '{}'), keyOf: coverKey });
   console.log(`Contrôle qualité : ${r.counts.articles} articles, ${r.ok ? 'tout est en ordre' : `${r.counts.auto} point(s) que le robot corrige seul, ${r.counts.voir} à voir`}`);
   for (const i of r.issues.slice(0, 40)) console.log(`  ${i.level === 'voir' ? '!' : '·'} ${i.id || ''} ${i.title} : ${i.text}`);
   // fichier réécrit seulement si le résultat change (pas de mise en ligne inutile)

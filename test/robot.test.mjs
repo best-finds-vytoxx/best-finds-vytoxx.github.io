@@ -196,3 +196,23 @@ console.log('robot : prix, versions et catégories OK');
   assert.deepEqual(r.issues.map((i) => `${i.id}:${i.type}:${i.level}`), ['1:photo:voir'], 'seul l’accessoire replié sur une autre photo est signalé');
   console.log('OK couverture de repli signalée');
 }
+
+// --- contrôle visuel : une couverture nouvelle ou refaite reste signalée tant que Claude ne l'a pas regardée
+{
+  const { audit } = await import('../scripts/audit.mjs');
+  const { pending } = await import('../scripts/review.mjs');
+  const now = Date.parse('2026-12-04T12:00:00Z');
+  const base = { link: 'x', category: 'Hauts', photos: ['images/1/1.jpg'], cover: 'images/1/cover.webp', addedAt: '2026-12-01T00:00:00Z' };
+  const articles = [{ ...base, id: 1, title: 'Vue', productId: 'p1' }, { ...base, id: 2, title: 'Refaite', productId: 'p2' }, { ...base, id: 3, title: 'Nouvelle', productId: 'p3' }, { ...base, id: 4, title: 'Masquée', productId: 'p4', hidden: true }];
+  const prices = { items: Object.fromEntries(articles.map((a) => [a.id, { cny: 100, eur: 14.59, pid: a.productId, checked: '2026-12-04T08:00:00Z' }])) };
+  const keyOf = async (a) => ({ 1: 'aaa', 2: 'neuve', 3: 'ccc', 4: 'ddd' }[a.id]);
+  const reviewed = { 1: 'aaa', 2: 'ancienne' };
+  assert.deepEqual((await pending(articles, prices, reviewed, keyOf)).map((x) => x.a.id), [3, 2], 'à contrôler : la nouvelle et la refaite, pas la masquée');
+  const opts = { articles, sweptAt: '2026-12-04T10:00:00Z', prices, exists: async () => true, reviewed, keyOf };
+  const r1 = await audit({ ...opts, now });
+  assert.deepEqual(r1.issues.map((i) => `${i.id}:${i.type}:${i.level}`), ['2:contrôle:auto', '3:contrôle:auto'], 'le jour même : le contrôle quotidien s’en charge');
+  const r2 = await audit({ ...opts, prev: r1, now: now + 40 * 36e5 });
+  assert.deepEqual(r2.issues.filter((i) => i.type === 'contrôle').map((i) => i.level), ['voir', 'voir'], 'toujours pas regardée après un jour et demi : à voir');
+  assert.equal((await audit({ ...opts, reviewed: { 1: 'aaa', 2: 'neuve', 3: 'ccc' }, now })).ok, true, 'tout regardé : rien');
+  console.log('OK contrôle visuel des couvertures');
+}

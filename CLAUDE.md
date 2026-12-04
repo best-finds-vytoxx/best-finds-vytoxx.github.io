@@ -24,6 +24,14 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   Journal des passages : `.claude/board/journal.json`. Après chaque convocation d'un agent (contrôle du HOCS, board),
   ajouter une ligne `{ date (jour à Paris), agent, objet, verdict, minutes }`, puis refaire et republier la carte en fin
   de travail : la fiche de chaque agent affiche ses 8 derniers passages. Ne jamais inventer un passage.
+- Contrôle visuel obligatoire (demande de Vytoxx du 04/12/2026 : « toujours bien contrôler toi-même », plus aucune erreur
+  sur le site). Aucune couverture ne reste en ligne sans avoir été regardée par Claude : `node scripts/review.mjs planches <dossier>`
+  fabrique les planches des couvertures nouvelles ou refaites (couverture + toutes les photos du post), Claude les REGARDE
+  (outil Read sur chaque image), corrige par `cover`/`crop`/`erase` dans overrides.json ce qui ne va pas (vêtement plié, gros plan
+  tenu en main, morceau de produit, carte ou boîte restée, mauvaise vue), pousse, attend le robot, regarde le résultat, puis
+  `node scripts/review.mjs vu <id…>` (data/reviewed.json) et pousse. À faire après chaque passage qui ajoute ou refait une
+  couverture, et avant de dire « c'est fait ». Le contrôle qualité signale toute couverture pas encore regardée (« à voir »
+  au bout d'un jour et demi). Après tout changement d'une règle du robot : regarder les couvertures qu'il produit ensuite.
 - Codes d'invitation LoveGoBuy : `V4LTTW` (liens des articles, venus du canal) et `EPHDII` (lien d'inscription, `invite` dans
   `assets/config.js`) sont tous les deux à Vytoxx (confirmé par lui le 16/11/2026). Ne pas les « corriger ».
 - Ne pas modifier `data/articles.json`, `data/clicks.json` ni `images/` à la main : c'est le robot qui les écrit.
@@ -37,7 +45,8 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
 ## Fonctionnement
 
 - `.github/workflows/update.yml` : réglé toutes les 15 min, mais GitHub ne le lance en réalité que toutes les 5 à 9 h
-  environ (constaté en novembre 2026) → tests → `scripts/scrape.mjs` → `scripts/prices.mjs` → `scripts/clicks.mjs` → commit → déploiement Pages.
+  environ (constaté en novembre 2026), et une seule fois par jour depuis le 01/12/2026 (lancement à la main : `gh api -X POST
+  repos/<dépôt>/actions/workflows/update.yml/dispatches -f ref=main`) → tests → `scripts/scrape.mjs` → `scripts/prices.mjs` → `scripts/clicks.mjs` → commit → déploiement Pages.
   `.npmrc` : `onnxruntime-node-install-cuda=skip` obligatoire (sinon `npm ci` tente de télécharger la version CUDA
   d'ONNX Runtime 1.19.2, introuvable depuis le 17/11/2026 : le robot a été en panne 5 jours). Le compte rendu de chaque
   passage (branche `robot-status`, `status.txt`) est écrit même si le passage s'arrête tôt : le lire en premier si le site
@@ -92,7 +101,9 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   en moyenne ; sinon revenir à l'ancien ordre. Regarder jour par jour si une vidéo TikTok (`rtt`) a gonflé les chiffres. Couleurs d’identité : `--sun --terra --linen --navy --lgb`.
   Liquid glass sur tout le site : variables `--gl-*` et bloc « LIQUID GLASS SUR TOUT LE SITE » en fin de style.css ;
   la lumière floutée reste derrière chaque page (`html::before`). Pas d’italique, pas de police de code.
-- Conventions du canal : vêtements photo 1 = face, photo 2 = dos ; chaussures récentes photo 1 = talons, photo 2 = face ;
+- Conventions du canal : vêtements photo 1 = face, photo 2 = dos — mais depuis fin novembre 2026 beaucoup de posts commencent
+  par le vêtement plié (photo 1, parfois 2), la face à plat vient après (2 ou 3) : le robot garde alors parfois le vêtement plié
+  (5884, 5866, 5833, 5526, 6010, 6033 corrigés à la main le 04/12) → `cover` dans overrides.json ; chaussures récentes photo 1 = talons, photo 2 = face ;
   dernière photo = une chaussure seule de profil, sur sa boîte et la balance.
 - Ceintures : la photo « sur la balance » (ceinture enroulée avec sa boucle, sur la boîte) est essayée en premier pour la
   couverture. Elle est reconnue à l'afficheur vert de la balance (`scripts/scale-photo.mjs`, `onScale`), jamais à sa place
