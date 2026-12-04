@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T13:05:55.463Z",
+ "updatedAt": "2026-12-04T13:44:29.136Z",
  "channel": "lovegobuy_france",
  "historyComplete": true,
  "sweptAt": "2026-12-04T12:49:02.734Z",
@@ -20,7 +20,7 @@
    "shop": "weidian",
    "productId": "7924177986",
    "date": "2026-12-04T10:50:55+00:00",
-   "views": "47",
+   "views": "52",
    "telegram": "https://t.me/lovegobuy_france/6042",
    "photos": [
     "images/6042/1.jpg",
@@ -66,7 +66,7 @@
    "shop": "weidian",
    "productId": "7921041097",
    "date": "2026-12-04T10:50:43+00:00",
-   "views": "48",
+   "views": "53",
    "telegram": "https://t.me/lovegobuy_france/6033",
    "photos": [
     "images/6033/1.jpg",
@@ -113,7 +113,7 @@
    "shop": "weidian",
    "productId": "7924071246",
    "date": "2026-12-04T10:50:33+00:00",
-   "views": "36",
+   "views": "39",
    "telegram": "https://t.me/lovegobuy_france/6024",
    "photos": [
     "images/6024/1.jpg",
@@ -160,7 +160,7 @@
    "shop": "weidian",
    "productId": "7924071246",
    "date": "2026-12-04T10:50:25+00:00",
-   "views": "42",
+   "views": "46",
    "telegram": "https://t.me/lovegobuy_france/6016",
    "photos": [
     "images/6016/1.jpg",
@@ -207,7 +207,7 @@
    "shop": "weidian",
    "productId": "7919406783",
    "date": "2026-12-02T17:14:40+00:00",
-   "views": "363",
+   "views": "365",
    "telegram": "https://t.me/lovegobuy_france/6010",
    "photos": [
     "images/6010/1.jpg",
@@ -219,11 +219,11 @@
    ],
    "cover": "images/6010/cover.webp",
    "coverSm": "images/6010/cover-sm.webp",
-   "coverFrom": 1,
-   "front": 1,
+   "coverFrom": 2,
+   "front": 2,
    "coverRev": 5,
    "rescueRev": 1,
-   "coverPick": null,
+   "coverPick": 2,
    "kindPick": null,
    "cropPick": null,
    "sideRev": 2,
@@ -232,7 +232,8 @@
    "coverTries": 0,
    "coverTriedAt": null,
    "photoRev": 2,
-   "addedAt": "2026-12-03T12:42:37.009Z"
+   "addedAt": "2026-12-03T12:42:37.009Z",
+   "coverWant": 2
   },
   {
    "id": 6002,
@@ -250,7 +251,7 @@
    "shop": "weidian",
    "productId": "7919319117",
    "date": "2026-12-02T17:14:37+00:00",
-   "views": "366",
+   "views": "368",
    "telegram": "https://t.me/lovegobuy_france/6002",
    "photos": [
     "images/6002/1.jpg",
@@ -271,8 +272,8 @@
    "coverPick": 4,
    "kindPick": null,
    "cropPick": [
-    0.2,
-    0.15,
+    0.17,
+    0.172,
     0.84,
     0.7
    ],
@@ -302,7 +303,7 @@
    "shop": "weidian",
    "productId": "7915604297",
    "date": "2026-12-02T17:14:30+00:00",
-   "views": "281",
+   "views": "283",
    "telegram": "https://t.me/lovegobuy_france/5993",
    "photos": [
     "images/5993/1.jpg",
@@ -354,7 +355,7 @@
    "shop": "weidian",
    "productId": "7921569134",
    "date": "2026-12-01T09:46:34+00:00",
-   "views": "498",
+   "views": "500",
    "telegram": "https://t.me/lovegobuy_france/5983",
    "photos": [
     "images/5983/1.jpg",
@@ -406,7 +407,7 @@
    "shop": "weidian",
    "productId": "7915600305",
    "date": "2026-12-01T09:46:33+00:00",
-   "views": "496",
+   "views": "497",
    "telegram": "https://t.me/lovegobuy_france/5976",
    "photos": [
     "images/5976/1.jpg",
@@ -473,13 +474,13 @@
    "coverPick": 9,
    "kindPick": null,
    "cropPick": [
-    0.24,
+    0.22,
     0.02,
-    0.86,
-    0.47
+    0.84,
+    0.452
    ],
    "sideRev": 2,
-   "sidePick": null,
+   "sidePick": "[null,null,[[0.682,0.4,1,1]]]",
    "coverFor": "acc:a belt",
    "coverTries": 0,
    "coverTriedAt": null,
@@ -923,11 +924,11 @@
    ],
    "cover": "images/5884/cover.webp",
    "coverSm": "images/5884/cover-sm.webp",
-   "coverFrom": 1,
-   "front": 1,
+   "coverFrom": 2,
+   "front": 2,
    "coverRev": 5,
    "rescueRev": 1,
-   "coverPick": null,
+   "coverPick": 2,
    "kindPick": null,
    "cropPick": null,
    "sideRev": 2,
@@ -936,7 +937,8 @@
    "coverTries": 0,
    "coverTriedAt": null,
    "photoRev": 2,
-   "addedAt": "2026-11-22T21:04:37.568Z"
+   "addedAt": "2026-11-22T21:04:37.568Z",
+   "coverWant": 2
   },
   {
    "id": 5875,
@@ -1015,11 +1017,11 @@
    ],
    "cover": "images/5866/cover.webp",
    "coverSm": "images/5866/cover-sm.webp",
-   "coverFrom": 1,
-   "front": 1,
+   "coverFrom": 3,
+   "front": 3,
    "coverRev": 5,
    "rescueRev": 1,
-   "coverPick": null,
+   "coverPick": 3,
    "kindPick": null,
    "cropPick": null,
    "sideRev": 2,
@@ -1028,7 +1030,8 @@
    "coverTries": 0,
    "coverTriedAt": null,
    "photoRev": 2,
-   "addedAt": "2026-11-22T21:04:37.768Z"
+   "addedAt": "2026-11-22T21:04:37.768Z",
+   "coverWant": 3
   },
   {
    "id": 5858,
@@ -1196,11 +1199,11 @@
    ],
    "cover": "images/5833/cover.webp",
    "coverSm": "images/5833/cover-sm.webp",
-   "coverFrom": 1,
-   "front": 1,
+   "coverFrom": 2,
+   "front": 2,
    "coverRev": 5,
    "rescueRev": 1,
-   "coverPick": null,
+   "coverPick": 2,
    "kindPick": null,
    "cropPick": null,
    "sideRev": 2,
@@ -1209,7 +1212,8 @@
    "coverTries": 0,
    "coverTriedAt": null,
    "photoRev": 2,
-   "addedAt": "2026-11-22T21:04:38.185Z"
+   "addedAt": "2026-11-22T21:04:38.185Z",
+   "coverWant": 2
   },
   {
    "id": 5825,
@@ -1375,20 +1379,26 @@
    ],
    "cover": "images/5798/cover.webp",
    "coverSm": "images/5798/cover-sm.webp",
-   "coverFrom": 6,
-   "front": 6,
+   "coverFrom": 2,
+   "front": 2,
    "coverRev": 5,
    "rescueRev": 1,
-   "coverPick": null,
+   "coverPick": 2,
    "kindPick": null,
-   "cropPick": null,
+   "cropPick": [
+    0.43,
+    0.53,
+    0.9,
+    0.865
+   ],
    "sideRev": 2,
    "sidePick": null,
    "coverFor": "acc:a bluetooth speaker",
    "coverTries": 0,
    "coverTriedAt": null,
    "photoRev": 2,
-   "addedAt": "2026-11-17T17:56:55.002Z"
+   "addedAt": "2026-11-17T17:56:55.002Z",
+   "coverWant": 2
   },
   {
    "id": 5792,
@@ -2726,16 +2736,21 @@
    ],
    "cover": "images/5526/cover.webp",
    "coverSm": "images/5526/cover-sm.webp",
-   "coverFrom": 1,
-   "front": 1,
+   "coverFrom": 2,
+   "front": 2,
    "coverRev": 5,
    "rescueRev": 1,
-   "coverPick": null,
+   "coverPick": 2,
    "kindPick": null,
    "cropPick": null,
    "photoRev": 2,
    "addedAt": "2026-11-02T10:01:43.753Z",
-   "coverFor": "wear:a t-shirt"
+   "coverFor": "wear:a t-shirt",
+   "coverWant": 2,
+   "sideRev": 2,
+   "sidePick": null,
+   "coverTries": 0,
+   "coverTriedAt": null
   },
   {
    "id": 5510,
@@ -6509,17 +6524,27 @@
    "cover": "images/4670/cover.webp",
    "addedAt": "2026-10-28T01:40:49.934Z",
    "type": "Accessoires",
-   "front": 7,
-   "coverFrom": 7,
+   "front": 6,
+   "coverFrom": 6,
    "coverRev": 5,
-   "coverPick": null,
+   "coverPick": 6,
    "kindPick": null,
    "extra": null,
    "rescueRev": 1,
-   "cropPick": null,
+   "cropPick": [
+    0.3,
+    0.03,
+    0.99,
+    0.925
+   ],
    "photoRev": 2,
    "coverSm": "images/4670/cover-sm.webp",
-   "coverFor": "acc:a baseball cap"
+   "coverFor": "acc:a baseball cap",
+   "coverWant": 6,
+   "sideRev": 2,
+   "sidePick": null,
+   "coverTries": 0,
+   "coverTriedAt": null
   },
   {
    "id": 4663,
@@ -6631,17 +6656,22 @@
    "cover": "images/4646/cover.webp",
    "addedAt": "2026-10-28T01:40:49.934Z",
    "type": "Ensembles",
-   "front": 1,
-   "coverFrom": 1,
+   "front": 2,
+   "coverFrom": 2,
    "coverRev": 5,
-   "coverPick": null,
+   "coverPick": 2,
    "kindPick": null,
    "extra": null,
    "rescueRev": 1,
    "cropPick": null,
    "photoRev": 2,
    "coverSm": "images/4646/cover-sm.webp",
-   "coverFor": "wear:a tracksuit set with jacket and pants"
+   "coverFor": "wear:a tracksuit set with jacket and pants",
+   "coverWant": 2,
+   "sideRev": 2,
+   "sidePick": null,
+   "coverTries": 0,
+   "coverTriedAt": null
   },
   {
    "id": 4638,
