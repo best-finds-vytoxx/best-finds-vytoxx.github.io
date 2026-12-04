@@ -94,7 +94,12 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   la lumière floutée reste derrière chaque page (`html::before`). Pas d’italique, pas de police de code.
 - Conventions du canal : vêtements photo 1 = face, photo 2 = dos ; chaussures récentes photo 1 = talons, photo 2 = face ;
   dernière photo = une chaussure seule de profil, sur sa boîte et la balance.
-- Ceintures : la dernière photo du post (ceinture enroulée avec sa boucle, sur la boîte) est essayée en premier pour la couverture (scrape.mjs).
+- Ceintures : la photo « sur la balance » (ceinture enroulée avec sa boucle, sur la boîte) est essayée en premier pour la
+  couverture. Elle est reconnue à l'afficheur vert de la balance (`scripts/scale-photo.mjs`, `onScale`), jamais à sa place
+  dans le post : « la dernière photo » a donné un gros plan de lanière pour deux ceintures (erreur du 30/11, corrigée le 04/12/2026).
+  Pas de photo sur la balance → ordre du modèle. Ne jamais tirer une règle de deux exemples : la mesurer sur tout le site d'abord.
+- Photo de repli : si la photo voulue (`coverWant`) ne se détoure pas, le robot prend la suivante, souvent un gros plan tenu en
+  main pour un accessoire. Le contrôle qualité le signale (« à voir ») : corriger par `cover` + `crop` dans overrides.json.
 - Chaussures : couverture = UNE chaussure, vue de côté, bout à gauche, talon à droite, à plat (demande de Vytoxx), choisie
   automatiquement par `scripts/shoe-cover.mjs` (`autoShoe`, appelé par `cutout-worker.mjs`) : Grounding DINO repère chaque
   chaussure (`visionBoxes`, requête `detect` de vision.py), l'autre chaussure est effacée, détourage, puis orientation

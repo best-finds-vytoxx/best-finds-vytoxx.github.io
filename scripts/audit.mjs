@@ -28,6 +28,9 @@ export async function audit({ articles, sweptAt, prices, exists, prev = {}, now 
     if (!a.link) add(a, 'lien', 'pas de lien LoveGoBuy', 'voir');
     if (!a.cover) add(a, 'photo', (a.coverTries || 0) >= COVER_TRIES ? 'détourage impossible, photo d’origine affichée' : 'détourage à refaire', (a.coverTries || 0) >= COVER_TRIES ? 'voir' : 'auto');
     else if (!(await exists(a.cover))) add(a, 'photo', 'fichier de couverture manquant', 'voir');
+    // accessoire : la photo voulue n'a pas pu être détourée et le robot s'est rabattu sur une autre, souvent un gros plan
+    // tenu en main (lisseur Dyson, ceinture Kelly, jonc Hermès en décembre 2026). Rien si la photo a été choisie à la main.
+    else if (/^acc:/.test(a.coverFor || '') && !a.coverPick && a.coverWant && a.coverFrom && a.coverFrom !== a.coverWant) add(a, 'photo', `couverture prise sur la photo ${a.coverFrom}, la photo ${a.coverWant} choisie n’a pas pu être détourée`, 'voir');
     if (!a.photos?.length) add(a, 'photo', 'aucune photo', 'voir');
     else if (!(await exists(a.photos[0]))) add(a, 'photo', 'photos manquantes', 'voir');
     if (!a.title || a.title.length < 3 || /[＀-￯　�]/.test(a.title)) add(a, 'titre', 'titre mal écrit', 'auto');

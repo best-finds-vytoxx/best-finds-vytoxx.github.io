@@ -18,6 +18,7 @@ import { parseMessages, parseChannel, toArticles, minId, detectCategory, MERGE, 
 import { nounFor, candidateOrder, shoeFront } from './pick.mjs';
 import { promptFor } from './vision.mjs';
 import { shoeTraits } from './shoe-side.mjs';
+import { scalePhotos, scaleFirst } from './scale-photo.mjs';
 
 const CHANNEL = process.env.CHANNEL || 'lovegobuy_france';
 const RECENT_PAGES = Number(process.env.RECENT_PAGES || 3); // une fois l'historique complet, les dernières pages suffisent
@@ -185,9 +186,10 @@ function makeCovers(items, tmp) {
     const scores = r ? r.scores : null;
     const front = r && r.front && r.front.length === 2 ? shoeFront(r.front[0], r.front[1]) : null;
     let order = (scores ? candidateOrder(scores, kind, front) : FALLBACK[kind]).filter((n) => it.inputs.some((i) => i.n === n));
-    // ceintures : la dernière photo du post (ceinture enroulée avec sa boucle, posée sur la boîte) passe en premier ;
-    // les autres photos montrent surtout l'emballage ou un bout de lanière tenu en main (demande de Vytoxx)
-    if (nk.noun === 'a belt' && it.inputs.length > 2) { const last = Math.max(...it.inputs.map((i) => i.n)); order = [last, ...order.filter((n) => n !== last)]; }
+    // ceintures : la photo sur la balance (ceinture enroulée avec sa boucle, posée sur la boîte) passe en premier
+    // (demande de Vytoxx). Elle est reconnue à l'afficheur de la balance (scale-photo.mjs), pas à sa place dans le post :
+    // prendre « la dernière photo » a donné un gros plan de lanière pour deux ceintures en décembre 2026.
+    if (nk.noun === 'a belt') order = scaleFirst(order, it.scale);
     // photo choisie à la main (data/overrides.json) : essayée en premier, quelle qu'elle soit
     if (it.forced && it.inputs.some((i) => i.n === it.forced)) order = [it.forced, ...order.filter((n) => n !== it.forced)];
     // chaussures : la photo de profil d'abord (sur le canal, la dernière : la chaussure seule, posée sur sa boîte et la balance)
@@ -196,7 +198,7 @@ function makeCovers(items, tmp) {
     // ouvertes derrière (claquettes, sandales, sabots, mules) : le bout est la partie haute ; bottes : tige haute,
     // une botte de profil est à peine plus large que haute (seuil de largeur/hauteur abaissé)
     const { openBack, boot } = shoeTraits(it.title, nk.noun);
-    return { it, kind, noun: nk.noun, box: !!nk.box || !!it.keep, scores, order, side, openBack, minRatio: boot ? 1 : null, exclude: [], done: false };
+    return { it, kind, noun: nk.noun, box: !!nk.box || !!it.keep, scores, order, want: order[0] || null, side, openBack, minRatio: boot ? 1 : null, exclude: [], done: false };
   });
   for (let round = 1; round <= 3; round++) {
     const todo = state.filter((s) => !s.done && s.order.some((n) => !s.exclude.includes(n)));
@@ -226,6 +228,7 @@ function makeCovers(items, tmp) {
   }
   for (const s of state) {
     const r = result.get(s.it.id) || { n: 0 };
+    r.want = s.want; // photo que le robot voulait en couverture (comparée à celle obtenue par le contrôle qualité)
     r.front = s.it.forced || s.order[0] || 1; // meilleure photo d'origine, affichée si aucune couverture détourée
     if (s.it.classify) r.autoCat = s.it.autoCat ?? null;
     result.set(s.it.id, r);
@@ -370,13 +373,15 @@ async function main() {
       }
     }
     console.log(`Choix des couvertures pour ${items.length} article(s) (groupe ${groups.findIndex((x) => x[0] === g) + 1}/${groups.length})…`);
+    // ceintures : repérer la photo sur la balance avant le choix des couvertures
+    for (const it of items) if (nounFor(it.title, it.type).noun === 'a belt') it.scale = await scalePhotos(it.inputs);
     const covers = makeCovers(items, tmp);
     const place = async (id, art, redo = false) => {
       const c = covers.get(id) || { n: 0, front: ov(id).cover || 1 };
       const auto = c.autoCat !== undefined ? { autoCat: c.autoCat } : {};
       const revs = { coverRev: COVER_REV, rescueRev: RESCUE_REV, coverPick: ov(id).cover || null, kindPick: ov(id).kind || null, cropPick: ov(id).crop || null, sideRev: SIDE_REV, sidePick: sideKey(id), ...auto, coverFor: keyFor(fixCat({ ...art, ...auto })) };
       // couverture à refaire mais nouvel essai raté (détourage planté, trop long…) : l'ancienne couverture reste en place
-      if (redo && !c.n && art?.cover) { console.warn(`  ${id} : nouvelle couverture impossible, l'ancienne est gardée`); return { cover: art.cover, coverSm: art.coverSm, coverFrom: art.coverFrom, front: art.front ?? c.front, ...revs }; }
+      if (redo && !c.n && art?.cover) { console.warn(`  ${id} : nouvelle couverture impossible, l'ancienne est gardée`); return { cover: art.cover, coverSm: art.coverSm, coverFrom: art.coverFrom, coverWant: art.coverWant ?? null, front: art.front ?? c.front, ...revs }; }
       const dest = path.join(IMAGES, String(id), 'cover.webp');
       const destSm = path.join(IMAGES, String(id), 'cover-sm.webp');
       if (c.n) {
@@ -391,7 +396,7 @@ async function main() {
       // détourage raté : retenté au plus 3 fois, à un jour d'écart (un raté vient souvent d'un passage chargé), puis signalé
       // par le contrôle qualité (audit.mjs)
       const tries = c.n ? { coverTries: 0, coverTriedAt: null } : { coverTries: (art?.coverTries || 0) + 1, coverTriedAt: new Date().toISOString() };
-      return { cover: c.n ? `images/${id}/cover.webp` : null, coverSm: c.n ? `images/${id}/cover-sm.webp` : null, coverFrom: c.n || null, front: c.front, ...revs, ...tries };
+      return { cover: c.n ? `images/${id}/cover.webp` : null, coverSm: c.n ? `images/${id}/cover-sm.webp` : null, coverFrom: c.n || null, coverWant: c.want ?? null, front: c.front, ...revs, ...tries };
     };
     for (const { a, photos, refresh: isRefresh } of downloaded) {
       const { photosRemote, ...info } = a;

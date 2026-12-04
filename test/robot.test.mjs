@@ -164,3 +164,35 @@ console.log('robot : prix, versions et catégories OK');
   assert.equal((await audit({ articles: [articles[0]], sweptAt: '2026-11-10T10:00:00Z', prices, exists: async () => true, now })).issues[0].type, 'robot');
   console.log('OK contrôle qualité');
 }
+
+// --- ceintures : la photo sur la balance est reconnue à son afficheur, où qu'elle soit dans le post
+{
+  const { onScale, scaleFirst } = await import('../scripts/scale-photo.mjs');
+  const f = (name) => new URL(`./fixtures/scale/${name}.jpg`, import.meta.url).pathname;
+  assert.equal(await onScale(f('balance')), true, 'ceinture enroulée sur sa boîte et la balance');
+  assert.equal(await onScale(f('balance-2')), true, 'autre photo sur la balance');
+  assert.equal(await onScale(f('gros-plan')), false, 'gros plan de lanière tenu en main');
+  assert.equal(await onScale(f('a-plat')), false, 'ceinture à plat devant ses emballages');
+  assert.deepEqual(scaleFirst([9, 2, 5], [7]), [7, 9, 2, 5], 'photo sur la balance essayée en premier, même si ce n’est pas la dernière');
+  assert.deepEqual(scaleFirst([4, 2, 7], []), [4, 2, 7], 'pas de photo sur la balance : l’ordre du modèle reste');
+  assert.deepEqual(scaleFirst([4, 8, 9], [8, 9]), [9, 4, 8], 'plusieurs photos sur la balance : la plus tardive');
+  console.log('OK photo sur la balance');
+}
+
+// --- contrôle qualité : accessoire dont la couverture vient d'une photo de repli
+{
+  const { audit } = await import('../scripts/audit.mjs');
+  const now = Date.parse('2026-12-04T12:00:00Z');
+  const base = { link: 'x', category: 'Accessoires', photos: ['images/1/1.jpg'], cover: 'images/1/cover.webp', addedAt: '2026-12-01T00:00:00Z', coverFor: 'acc:a belt' };
+  const articles = [
+    { ...base, id: 1, title: 'Ceinture A', productId: 'p1', coverWant: 9, coverFrom: 8 },
+    { ...base, id: 2, title: 'Ceinture B', productId: 'p2', coverWant: 7, coverFrom: 7 },
+    { ...base, id: 3, title: 'Ceinture C', productId: 'p3', coverWant: 9, coverFrom: 8, coverPick: 8 },
+    { ...base, id: 4, title: 'Polo', productId: 'p4', coverFor: 'wear:a polo shirt', coverWant: 1, coverFrom: 3 },
+    { ...base, id: 5, title: 'Ancienne ceinture', productId: 'p5', coverFrom: 8 },
+  ];
+  const prices = { items: Object.fromEntries(articles.map((a) => [a.id, { cny: 100, eur: 14.59, pid: a.productId, checked: '2026-12-04T08:00:00Z' }])) };
+  const r = await audit({ articles, sweptAt: '2026-12-04T10:00:00Z', prices, exists: async () => true, now });
+  assert.deepEqual(r.issues.map((i) => `${i.id}:${i.type}:${i.level}`), ['1:photo:voir'], 'seul l’accessoire replié sur une autre photo est signalé');
+  console.log('OK couverture de repli signalée');
+}
