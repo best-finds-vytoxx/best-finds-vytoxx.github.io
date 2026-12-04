@@ -78,7 +78,7 @@
   "4487": {"cover": 2},
   "4495": {"cover": 4},
   "4511": {"cover": 2, "category": "Hauts"},
-  "4515": {"category": "Bas"},
+  "4515": {"category": "Bas", "cover": 2},
   "4535": {"cover": 2},
   "4544": {"cover": 2},
   "4563": {"cover": 8},
