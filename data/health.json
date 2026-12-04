@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-04T13:54:29.450Z",
+ "checkedAt": "2026-12-04T14:23:05.457Z",
  "ok": false,
  "counts": {
   "articles": 299,
-  "auto": 1,
+  "auto": 0,
   "voir": 2
  },
  "issues": [
@@ -22,14 +22,6 @@
    "text": "détourage impossible, photo d’origine affichée",
    "level": "voir",
    "since": "2026-11-13T18:12:15.969Z"
-  },
-  {
-   "id": 4670,
-   "title": "Casquette baseball Louis Vuitton",
-   "type": "contrôle",
-   "text": "couverture pas encore contrôlée",
-   "level": "auto",
-   "since": "2026-12-04T13:45:10.840Z"
   }
  ]
 }
