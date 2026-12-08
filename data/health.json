@@ -1,12 +1,36 @@
 {
- "checkedAt": "2026-12-04T14:41:52.808Z",
+ "checkedAt": "2026-12-08T12:13:22.429Z",
  "ok": false,
  "counts": {
-  "articles": 299,
+  "articles": 302,
   "auto": 0,
-  "voir": 2
+  "voir": 5
  },
  "issues": [
+  {
+   "id": 6063,
+   "title": "Pull Burberry Equestrian Knight Crewneck Sweater",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-08T12:13:22.361Z"
+  },
+  {
+   "id": 6055,
+   "title": "Veste Essentials Fear of God 1977",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-08T12:13:22.361Z"
+  },
+  {
+   "id": 6050,
+   "title": "Sweat-capuche Ami",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-08T12:13:22.361Z"
+  },
   {
    "id": 5746,
    "title": "Bague Hermès Kelly Ring",
