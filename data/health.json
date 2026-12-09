@@ -1,12 +1,44 @@
 {
- "checkedAt": "2026-12-08T12:13:22.429Z",
+ "checkedAt": "2026-12-09T23:21:52.967Z",
  "ok": false,
  "counts": {
-  "articles": 302,
+  "articles": 306,
   "auto": 0,
-  "voir": 5
+  "voir": 9
  },
  "issues": [
+  {
+   "id": 6094,
+   "title": "Sneakers New Balance 2002R",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-09T23:21:52.900Z"
+  },
+  {
+   "id": 6085,
+   "title": "Sneakers New Balance 1906R",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-09T23:21:52.900Z"
+  },
+  {
+   "id": 6077,
+   "title": "Sneakers mid-top Chanel",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-09T23:21:52.900Z"
+  },
+  {
+   "id": 6069,
+   "title": "Sneakers Hermès Jet",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-09T23:21:52.900Z"
+  },
   {
    "id": 6063,
    "title": "Pull Burberry Equestrian Knight Crewneck Sweater",
