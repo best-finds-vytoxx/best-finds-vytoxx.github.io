@@ -1,12 +1,36 @@
 {
- "checkedAt": "2026-12-09T23:21:52.967Z",
+ "checkedAt": "2026-12-11T04:40:57.185Z",
  "ok": false,
  "counts": {
-  "articles": 306,
+  "articles": 308,
   "auto": 0,
-  "voir": 9
+  "voir": 12
  },
  "issues": [
+  {
+   "id": 6112,
+   "title": "Apple AirPods Max Starligh",
+   "type": "photo",
+   "text": "couverture prise sur la photo 2, la photo 4 choisie n’a pas pu être détourée",
+   "level": "voir",
+   "since": "2026-12-11T04:40:57.105Z"
+  },
+  {
+   "id": 6112,
+   "title": "Apple AirPods Max Starligh",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-11T04:40:57.105Z"
+  },
+  {
+   "id": 6103,
+   "title": "Apple AirPods Pro 3",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-11T04:40:57.105Z"
+  },
   {
    "id": 6094,
    "title": "Sneakers New Balance 2002R",
