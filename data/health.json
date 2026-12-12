@@ -1,12 +1,36 @@
 {
- "checkedAt": "2026-12-11T04:40:57.185Z",
+ "checkedAt": "2026-12-12T11:29:48.177Z",
  "ok": false,
  "counts": {
-  "articles": 308,
+  "articles": 310,
   "auto": 0,
-  "voir": 12
+  "voir": 15
  },
  "issues": [
+  {
+   "id": 6138,
+   "title": "Parajumpers Warm PJS",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-12T11:29:48.091Z"
+  },
+  {
+   "id": 6129,
+   "title": "Doudoune Moncler Montgenevre",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-12T11:29:48.091Z"
+  },
+  {
+   "id": 6120,
+   "title": "Doudoune Moncler Montgenevre",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-12T11:29:48.091Z"
+  },
   {
    "id": 6112,
    "title": "Apple AirPods Max Starligh",
