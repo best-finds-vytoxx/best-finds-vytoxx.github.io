@@ -1,15 +1,39 @@
 {
- "checkedAt": "2026-12-12T11:29:48.177Z",
+ "checkedAt": "2026-12-15T03:45:44.914Z",
  "ok": false,
  "counts": {
-  "articles": 310,
+  "articles": 313,
   "auto": 0,
-  "voir": 15
+  "voir": 18
  },
  "issues": [
   {
+   "id": 6171,
+   "title": "Pantalon jogger Nike Tech Fleece",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-15T03:45:44.846Z"
+  },
+  {
+   "id": 6155,
+   "title": "Pantalon jogger Nike Tech Fleece",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-15T03:45:44.846Z"
+  },
+  {
+   "id": 6147,
+   "title": "Sweat-capuche Nike Tech",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-15T03:45:44.846Z"
+  },
+  {
    "id": 6138,
-   "title": "Parajumpers Warm PJS",
+   "title": "Parajumpers Sheen sans manches PJS",
    "type": "contrôle",
    "text": "couverture pas encore regardée par Claude",
    "level": "voir",
