@@ -1,9 +1,191 @@
 {
- "updatedAt": "2026-12-15T03:45:03.975Z",
+ "updatedAt": "2026-12-15T23:57:52.871Z",
  "channel": "lovegobuy_france",
  "historyComplete": true,
- "sweptAt": "2026-12-15T03:43:17.453Z",
+ "sweptAt": "2026-12-15T23:54:55.152Z",
  "articles": [
+  {
+   "id": 6198,
+   "title": "Pantalon Nike Dri-Fit Therma-FIT",
+   "brand": "Nike",
+   "category": "Bas",
+   "type": "Bas",
+   "weight": {
+    "min": 322,
+    "max": null
+   },
+   "extra": null,
+   "description": "Pantalon Nike Dri-Fit Therma-FIT : un bas sélectionné sur le canal. Les 6 photos sont les photos exactes de cet article, prises par l'équipe Vytoxx : étiquettes et détails compris. Poids affiché : 322 g. Il permet d'estimer le prix de la livraison. Ce prix de livraison peut être diminué grâce aux 500 € de coupons offerts à l'inscription sur LoveGoBuy. Le prix, les tailles, les coloris et la disponibilité sont affichés directement sur la page LoveGoBuy.",
+   "link": "https://www.lovegobuy.com/product?shop_type=weidian&id=7933123160&invite_code=V4LTTW",
+   "shop": "weidian",
+   "productId": "7933123160",
+   "date": "2026-12-15T09:11:29+00:00",
+   "views": "233",
+   "telegram": "https://t.me/lovegobuy_france/6198",
+   "photos": [
+    "images/6198/1.jpg",
+    "images/6198/2.jpg",
+    "images/6198/3.jpg",
+    "images/6198/4.jpg",
+    "images/6198/5.jpg",
+    "images/6198/6.jpg"
+   ],
+   "cover": "images/6198/cover.webp",
+   "coverSm": "images/6198/cover-sm.webp",
+   "coverFrom": 1,
+   "coverWant": 1,
+   "front": 1,
+   "coverRev": 5,
+   "rescueRev": 1,
+   "coverPick": null,
+   "kindPick": null,
+   "cropPick": null,
+   "sideRev": 2,
+   "sidePick": null,
+   "coverFor": "wear:pants",
+   "coverTries": 0,
+   "coverTriedAt": null,
+   "photoRev": 2,
+   "addedAt": "2026-12-15T23:57:52.567Z"
+  },
+  {
+   "id": 6191,
+   "title": "Pantalon Nike Dri-Fit Therma-FIT",
+   "brand": "Nike",
+   "category": "Bas",
+   "type": "Bas",
+   "weight": {
+    "min": 316,
+    "max": null
+   },
+   "extra": null,
+   "description": "Pantalon Nike Dri-Fit Therma-FIT : un bas sélectionné sur le canal. Les 7 photos sont les photos exactes de cet article, prises par l'équipe Vytoxx : étiquettes et détails compris. Poids affiché : 316 g. Il permet d'estimer le prix de la livraison. Ce prix de livraison peut être diminué grâce aux 500 € de coupons offerts à l'inscription sur LoveGoBuy. Le prix, les tailles, les coloris et la disponibilité sont affichés directement sur la page LoveGoBuy.",
+   "link": "https://www.lovegobuy.com/product?shop_type=weidian&id=7933123160&invite_code=V4LTTW",
+   "shop": "weidian",
+   "productId": "7933123160",
+   "date": "2026-12-15T09:11:22+00:00",
+   "views": "232",
+   "telegram": "https://t.me/lovegobuy_france/6191",
+   "photos": [
+    "images/6191/1.jpg",
+    "images/6191/2.jpg",
+    "images/6191/3.jpg",
+    "images/6191/4.jpg",
+    "images/6191/5.jpg",
+    "images/6191/6.jpg",
+    "images/6191/7.jpg"
+   ],
+   "cover": "images/6191/cover.webp",
+   "coverSm": "images/6191/cover-sm.webp",
+   "coverFrom": 1,
+   "coverWant": 1,
+   "front": 1,
+   "coverRev": 5,
+   "rescueRev": 1,
+   "coverPick": null,
+   "kindPick": null,
+   "cropPick": null,
+   "sideRev": 2,
+   "sidePick": null,
+   "coverFor": "wear:pants",
+   "coverTries": 0,
+   "coverTriedAt": null,
+   "photoRev": 2,
+   "addedAt": "2026-12-15T23:57:52.666Z",
+   "dupOf": 6198
+  },
+  {
+   "id": 6184,
+   "title": "Pantalon Nike Dri-Fit Therma-FIT",
+   "brand": "Nike",
+   "category": "Bas",
+   "type": "Bas",
+   "weight": {
+    "min": 314,
+    "max": null
+   },
+   "extra": null,
+   "description": "Pantalon Nike Dri-Fit Therma-FIT : un bas sélectionné sur le canal. Les 7 photos sont les photos exactes de cet article, prises par l'équipe Vytoxx : étiquettes et détails compris. Poids affiché : 314 g. Il permet d'estimer le prix de la livraison. Ce prix de livraison peut être diminué grâce aux 500 € de coupons offerts à l'inscription sur LoveGoBuy. Le prix, les tailles, les coloris et la disponibilité sont affichés directement sur la page LoveGoBuy.",
+   "link": "https://www.lovegobuy.com/product?shop_type=weidian&id=7933123160&invite_code=V4LTTW",
+   "shop": "weidian",
+   "productId": "7933123160",
+   "date": "2026-12-15T09:11:16+00:00",
+   "views": "146",
+   "telegram": "https://t.me/lovegobuy_france/6184",
+   "photos": [
+    "images/6184/1.jpg",
+    "images/6184/2.jpg",
+    "images/6184/3.jpg",
+    "images/6184/4.jpg",
+    "images/6184/5.jpg",
+    "images/6184/6.jpg",
+    "images/6184/7.jpg"
+   ],
+   "cover": "images/6184/cover.webp",
+   "coverSm": "images/6184/cover-sm.webp",
+   "coverFrom": 1,
+   "coverWant": 1,
+   "front": 1,
+   "coverRev": 5,
+   "rescueRev": 1,
+   "coverPick": null,
+   "kindPick": null,
+   "cropPick": null,
+   "sideRev": 2,
+   "sidePick": null,
+   "coverFor": "wear:pants",
+   "coverTries": 0,
+   "coverTriedAt": null,
+   "photoRev": 2,
+   "addedAt": "2026-12-15T23:57:52.759Z",
+   "dupOf": 6198
+  },
+  {
+   "id": 6177,
+   "title": "Pantalon Nike Dri-Fit Therma-FIT",
+   "brand": "Nike",
+   "category": "Bas",
+   "type": "Bas",
+   "weight": {
+    "min": 336,
+    "max": null
+   },
+   "extra": null,
+   "description": "Pantalon Nike Dri-Fit Therma-FIT : un bas sélectionné sur le canal. Les 7 photos sont les photos exactes de cet article, prises par l'équipe Vytoxx : étiquettes et détails compris. Poids affiché : 336 g. Il permet d'estimer le prix de la livraison. Ce prix de livraison peut être diminué grâce aux 500 € de coupons offerts à l'inscription sur LoveGoBuy. Le prix, les tailles, les coloris et la disponibilité sont affichés directement sur la page LoveGoBuy.",
+   "link": "https://www.lovegobuy.com/product?shop_type=weidian&id=7933123160&invite_code=V4LTTW",
+   "shop": "weidian",
+   "productId": "7933123160",
+   "date": "2026-12-15T09:11:11+00:00",
+   "views": "164",
+   "telegram": "https://t.me/lovegobuy_france/6177",
+   "photos": [
+    "images/6177/1.jpg",
+    "images/6177/2.jpg",
+    "images/6177/3.jpg",
+    "images/6177/4.jpg",
+    "images/6177/5.jpg",
+    "images/6177/6.jpg",
+    "images/6177/7.jpg"
+   ],
+   "cover": "images/6177/cover.webp",
+   "coverSm": "images/6177/cover-sm.webp",
+   "coverFrom": 1,
+   "coverWant": 1,
+   "front": 1,
+   "coverRev": 5,
+   "rescueRev": 1,
+   "coverPick": null,
+   "kindPick": null,
+   "cropPick": null,
+   "sideRev": 2,
+   "sidePick": null,
+   "coverFor": "wear:pants",
+   "coverTries": 0,
+   "coverTriedAt": null,
+   "photoRev": 2,
+   "addedAt": "2026-12-15T23:57:52.852Z",
+   "dupOf": 6198
+  },
   {
    "id": 6171,
    "title": "Pantalon jogger Nike Tech Fleece",
@@ -20,7 +202,7 @@
    "shop": "weidian",
    "productId": "7929997459",
    "date": "2026-12-14T17:23:43+00:00",
-   "views": "152",
+   "views": "281",
    "telegram": "https://t.me/lovegobuy_france/6171",
    "photos": [
     "images/6171/1.jpg",
@@ -64,7 +246,7 @@
    "shop": "weidian",
    "productId": "7929997459",
    "date": "2026-12-14T17:23:39+00:00",
-   "views": "148",
+   "views": "272",
    "telegram": "https://t.me/lovegobuy_france/6162",
    "photos": [
     "images/6162/1.jpg",
@@ -112,7 +294,7 @@
    "shop": "weidian",
    "productId": "7933182104",
    "date": "2026-12-14T17:23:28+00:00",
-   "views": "111",
+   "views": "236",
    "telegram": "https://t.me/lovegobuy_france/6155",
    "photos": [
     "images/6155/1.jpg",
@@ -157,7 +339,7 @@
    "shop": "weidian",
    "productId": "7930013267",
    "date": "2026-12-14T17:23:23+00:00",
-   "views": "130",
+   "views": "266",
    "telegram": "https://t.me/lovegobuy_france/6147",
    "photos": [
     "images/6147/1.jpg",
@@ -203,7 +385,7 @@
    "shop": "weidian",
    "productId": "7853844989",
    "date": "2026-12-12T11:11:38+00:00",
-   "views": "490",
+   "views": "553",
    "telegram": "https://t.me/lovegobuy_france/6138",
    "photos": [
     "images/6138/1.jpg",
@@ -250,7 +432,7 @@
    "shop": "weidian",
    "productId": "7931747562",
    "date": "2026-12-12T11:11:29+00:00",
-   "views": "443",
+   "views": "527",
    "telegram": "https://t.me/lovegobuy_france/6129",
    "photos": [
     "images/6129/1.jpg",
@@ -296,7 +478,7 @@
    "shop": "weidian",
    "productId": "7928693533",
    "date": "2026-12-12T11:11:22+00:00",
-   "views": "362",
+   "views": "453",
    "telegram": "https://t.me/lovegobuy_france/6120",
    "photos": [
     "images/6120/1.jpg",
@@ -342,7 +524,7 @@
    "shop": "weidian",
    "productId": "7927194949",
    "date": "2026-12-10T17:39:41+00:00",
-   "views": "504",
+   "views": "576",
    "telegram": "https://t.me/lovegobuy_france/6112",
    "photos": [
     "images/6112/1.jpg",
@@ -388,7 +570,7 @@
    "shop": "weidian",
    "productId": "7930310556",
    "date": "2026-12-10T17:39:34+00:00",
-   "views": "536",
+   "views": "576",
    "telegram": "https://t.me/lovegobuy_france/6103",
    "photos": [
     "images/6103/1.jpg",
@@ -435,7 +617,7 @@
    "shop": "weidian",
    "productId": "7925108257",
    "date": "2026-12-09T16:44:42+00:00",
-   "views": "557",
+   "views": "589",
    "telegram": "https://t.me/lovegobuy_france/6094",
    "photos": [
     "images/6094/1.jpg",
@@ -482,7 +664,7 @@
    "shop": "weidian",
    "productId": "7928168212",
    "date": "2026-12-09T16:44:29+00:00",
-   "views": "548",
+   "views": "572",
    "telegram": "https://t.me/lovegobuy_france/6085",
    "photos": [
     "images/6085/1.jpg",
@@ -529,7 +711,7 @@
    "shop": "weidian",
    "productId": "7928072786",
    "date": "2026-12-09T16:44:18+00:00",
-   "views": "490",
+   "views": "539",
    "telegram": "https://t.me/lovegobuy_france/6077",
    "photos": [
     "images/6077/1.jpg",
@@ -575,7 +757,7 @@
    "shop": "weidian",
    "productId": "7925080357",
    "date": "2026-12-09T16:44:12+00:00",
-   "views": "525",
+   "views": "548",
    "telegram": "https://t.me/lovegobuy_france/6069",
    "photos": [
     "images/6069/1.jpg",
@@ -621,7 +803,7 @@
    "shop": "weidian",
    "productId": "7926820930",
    "date": "2026-12-08T10:16:25+00:00",
-   "views": "674",
+   "views": "692",
    "telegram": "https://t.me/lovegobuy_france/6063",
    "photos": [
     "images/6063/1.jpg",
@@ -665,7 +847,7 @@
    "shop": "weidian",
    "productId": "7926954596",
    "date": "2026-12-08T10:16:20+00:00",
-   "views": "659",
+   "views": "674",
    "telegram": "https://t.me/lovegobuy_france/6055",
    "photos": [
     "images/6055/1.jpg",
@@ -711,7 +893,7 @@
    "shop": "weidian",
    "productId": "7926866726",
    "date": "2026-12-08T10:16:14+00:00",
-   "views": "671",
+   "views": "692",
    "telegram": "https://t.me/lovegobuy_france/6050",
    "photos": [
     "images/6050/1.jpg",
@@ -754,7 +936,7 @@
    "shop": "weidian",
    "productId": "7924177986",
    "date": "2026-12-04T10:50:55+00:00",
-   "views": "1.01K",
+   "views": "1.02K",
    "telegram": "https://t.me/lovegobuy_france/6042",
    "photos": [
     "images/6042/1.jpg",
@@ -800,7 +982,7 @@
    "shop": "weidian",
    "productId": "7921041097",
    "date": "2026-12-04T10:50:43+00:00",
-   "views": "957",
+   "views": "970",
    "telegram": "https://t.me/lovegobuy_france/6033",
    "photos": [
     "images/6033/1.jpg",
@@ -847,7 +1029,7 @@
    "shop": "weidian",
    "productId": "7924071246",
    "date": "2026-12-04T10:50:33+00:00",
-   "views": "734",
+   "views": "747",
    "telegram": "https://t.me/lovegobuy_france/6024",
    "photos": [
     "images/6024/1.jpg",
@@ -894,7 +1076,7 @@
    "shop": "weidian",
    "productId": "7924071246",
    "date": "2026-12-04T10:50:25+00:00",
-   "views": "752",
+   "views": "766",
    "telegram": "https://t.me/lovegobuy_france/6016",
    "photos": [
     "images/6016/1.jpg",
@@ -941,7 +1123,7 @@
    "shop": "weidian",
    "productId": "7919406783",
    "date": "2026-12-02T17:14:40+00:00",
-   "views": "872",
+   "views": "913",
    "telegram": "https://t.me/lovegobuy_france/6010",
    "photos": [
     "images/6010/1.jpg",
@@ -985,7 +1167,7 @@
    "shop": "weidian",
    "productId": "7919319117",
    "date": "2026-12-02T17:14:37+00:00",
-   "views": "831",
+   "views": "842",
    "telegram": "https://t.me/lovegobuy_france/6002",
    "photos": [
     "images/6002/1.jpg",
@@ -1037,7 +1219,7 @@
    "shop": "weidian",
    "productId": "7915604297",
    "date": "2026-12-02T17:14:30+00:00",
-   "views": "805",
+   "views": "820",
    "telegram": "https://t.me/lovegobuy_france/5993",
    "photos": [
     "images/5993/1.jpg",
@@ -1089,7 +1271,7 @@
    "shop": "weidian",
    "productId": "7921569134",
    "date": "2026-12-01T09:46:34+00:00",
-   "views": "917",
+   "views": "926",
    "telegram": "https://t.me/lovegobuy_france/5983",
    "photos": [
     "images/5983/1.jpg",
@@ -1141,7 +1323,7 @@
    "shop": "weidian",
    "productId": "7915600305",
    "date": "2026-12-01T09:46:27+00:00",
-   "views": "880",
+   "views": "890",
    "telegram": "https://t.me/lovegobuy_france/5976",
    "photos": [
     "images/5976/1.jpg",
@@ -1186,7 +1368,7 @@
    "shop": "weidian",
    "productId": "7918696094",
    "date": "2026-12-01T09:46:23+00:00",
-   "views": "854",
+   "views": "870",
    "telegram": "https://t.me/lovegobuy_france/5967",
    "photos": [
     "images/5967/1.jpg",
@@ -1238,7 +1420,7 @@
    "shop": "weidian",
    "productId": "7920775804",
    "date": "2026-11-30T08:15:31+00:00",
-   "views": "1.02K",
+   "views": "1.04K",
    "telegram": "https://t.me/lovegobuy_france/5958",
    "photos": [
     "images/5958/1.jpg",
@@ -1284,7 +1466,7 @@
    "shop": "weidian",
    "productId": "7835099424",
    "date": "2026-11-30T08:15:24+00:00",
-   "views": "994",
+   "views": "1.01K",
    "telegram": "https://t.me/lovegobuy_france/5948",
    "photos": [
     "images/5948/1.jpg",
@@ -1331,7 +1513,7 @@
    "shop": "weidian",
    "productId": "7920671434",
    "date": "2026-11-30T08:14:58+00:00",
-   "views": "994",
+   "views": "1.01K",
    "telegram": "https://t.me/lovegobuy_france/5940",
    "photos": [
     "images/5940/1.jpg",
@@ -1376,7 +1558,7 @@
    "shop": "weidian",
    "productId": "7918607058",
    "date": "2026-11-27T18:27:43+00:00",
-   "views": "1.25K",
+   "views": "1.26K",
    "telegram": "https://t.me/lovegobuy_france/5932",
    "photos": [
     "images/5932/1.jpg",
@@ -1421,7 +1603,7 @@
    "shop": "weidian",
    "productId": "7915497297",
    "date": "2026-11-27T18:27:38+00:00",
-   "views": "1.28K",
+   "views": "1.3K",
    "telegram": "https://t.me/lovegobuy_france/5924",
    "photos": [
     "images/5924/1.jpg",
@@ -1466,7 +1648,7 @@
    "shop": "weidian",
    "productId": "7848799992",
    "date": "2026-11-24T07:02:08+00:00",
-   "views": "1.53K",
+   "views": "1.54K",
    "telegram": "https://t.me/lovegobuy_france/5914",
    "photos": [
     "images/5914/1.jpg",
@@ -1511,7 +1693,7 @@
    "shop": "weidian",
    "productId": "7854532173",
    "date": "2026-11-24T07:02:02+00:00",
-   "views": "1.34K",
+   "views": "1.35K",
    "telegram": "https://t.me/lovegobuy_france/5905",
    "photos": [
     "images/5905/1.jpg",
@@ -1557,7 +1739,7 @@
    "shop": "weidian",
    "productId": "7843903577",
    "date": "2026-11-24T07:01:55+00:00",
-   "views": "1.34K",
+   "views": "1.36K",
    "telegram": "https://t.me/lovegobuy_france/5898",
    "photos": [
     "images/5898/1.jpg",
@@ -1601,7 +1783,7 @@
    "shop": "weidian",
    "productId": "7876362607",
    "date": "2026-11-24T06:58:26+00:00",
-   "views": "1.34K",
+   "views": "1.36K",
    "telegram": "https://t.me/lovegobuy_france/5890",
    "photos": [
     "images/5890/1.jpg",
@@ -1646,7 +1828,7 @@
    "shop": "weidian",
    "productId": "7907552625",
    "date": "2026-11-21T09:17:58+00:00",
-   "views": "1.6K",
+   "views": "1.61K",
    "telegram": "https://t.me/lovegobuy_france/5884",
    "photos": [
     "images/5884/1.jpg",
@@ -1690,7 +1872,7 @@
    "shop": "weidian",
    "productId": "7909630676",
    "date": "2026-11-21T09:17:54+00:00",
-   "views": "1.51K",
+   "views": "1.52K",
    "telegram": "https://t.me/lovegobuy_france/5875",
    "photos": [
     "images/5875/1.jpg",
@@ -1736,7 +1918,7 @@
    "shop": "weidian",
    "productId": "7906515005",
    "date": "2026-11-20T10:07:13+00:00",
-   "views": "1.41K",
+   "views": "1.42K",
    "telegram": "https://t.me/lovegobuy_france/5866",
    "photos": [
     "images/5866/1.jpg",
@@ -1783,7 +1965,7 @@
    "shop": "weidian",
    "productId": "7906544781",
    "date": "2026-11-20T10:07:01+00:00",
-   "views": "1.31K",
+   "views": "1.32K",
    "telegram": "https://t.me/lovegobuy_france/5858",
    "photos": [
     "images/5858/1.jpg",
@@ -1828,7 +2010,7 @@
    "shop": "weidian",
    "productId": "7909600740",
    "date": "2026-11-20T10:06:53+00:00",
-   "views": "1.21K",
+   "views": "1.22K",
    "telegram": "https://t.me/lovegobuy_france/5849",
    "photos": [
     "images/5849/1.jpg",
@@ -1874,7 +2056,7 @@
    "shop": "weidian",
    "productId": "7909628554",
    "date": "2026-11-20T10:06:41+00:00",
-   "views": "1.22K",
+   "views": "1.23K",
    "telegram": "https://t.me/lovegobuy_france/5841",
    "photos": [
     "images/5841/1.jpg",
@@ -1919,7 +2101,7 @@
    "shop": "weidian",
    "productId": "7909618678",
    "date": "2026-11-20T10:06:28+00:00",
-   "views": "1.22K",
+   "views": "1.23K",
    "telegram": "https://t.me/lovegobuy_france/5833",
    "photos": [
     "images/5833/1.jpg",
@@ -1965,7 +2147,7 @@
    "shop": "weidian",
    "productId": "7904109463",
    "date": "2026-11-18T20:15:20+00:00",
-   "views": "1.29K",
+   "views": "1.3K",
    "telegram": "https://t.me/lovegobuy_france/5825",
    "photos": [
     "images/5825/1.jpg",
@@ -2058,7 +2240,7 @@
    "shop": "weidian",
    "productId": "7905069571",
    "date": "2026-11-18T20:15:06+00:00",
-   "views": "1.22K",
+   "views": "1.23K",
    "telegram": "https://t.me/lovegobuy_france/5814",
    "photos": [
     "images/5814/1.jpg",
@@ -2193,7 +2375,7 @@
    "shop": "weidian",
    "productId": "7903725688",
    "date": "2026-11-16T15:53:49+00:00",
-   "views": "1.43K",
+   "views": "1.44K",
    "telegram": "https://t.me/lovegobuy_france/5783",
    "photos": [
     "images/5783/1.jpg",
@@ -2239,7 +2421,7 @@
    "shop": "weidian",
    "productId": "7903631586",
    "date": "2026-11-16T15:53:42+00:00",
-   "views": "1.56K",
+   "views": "1.57K",
    "telegram": "https://t.me/lovegobuy_france/5774",
    "photos": [
     "images/5774/1.jpg",
@@ -2332,7 +2514,7 @@
    "shop": "weidian",
    "productId": "7898076013",
    "date": "2026-11-14T10:44:41+00:00",
-   "views": "1.58K",
+   "views": "1.59K",
    "telegram": "https://t.me/lovegobuy_france/5760",
    "photos": [
     "images/5760/1.jpg",
@@ -2375,7 +2557,7 @@
    "shop": "weidian",
    "productId": "7900982902",
    "date": "2026-11-14T10:44:38+00:00",
-   "views": "1.51K",
+   "views": "1.52K",
    "telegram": "https://t.me/lovegobuy_france/5753",
    "photos": [
     "images/5753/1.jpg",
@@ -2545,7 +2727,7 @@
    "shop": "weidian",
    "productId": "7804436165",
    "date": "2026-11-10T16:54:03+00:00",
-   "views": "1.67K",
+   "views": "1.68K",
    "telegram": "https://t.me/lovegobuy_france/5724",
    "photos": [
     "images/5724/1.jpg",
@@ -2756,7 +2938,7 @@
    "shop": "weidian",
    "productId": "7894053149",
    "date": "2026-11-09T15:53:31+00:00",
-   "views": "1.57K",
+   "views": "1.58K",
    "telegram": "https://t.me/lovegobuy_france/5688",
    "photos": [
     "images/5688/1.jpg",
@@ -3067,7 +3249,7 @@
    "shop": "weidian",
    "productId": "7893771468",
    "date": "2026-11-05T15:06:15+00:00",
-   "views": "1.63K",
+   "views": "1.64K",
    "telegram": "https://t.me/lovegobuy_france/5600",
    "photos": [
     "images/5600/1.jpg",
@@ -3200,7 +3382,7 @@
    "shop": "weidian",
    "productId": "7889773971",
    "date": "2026-11-04T10:14:13+00:00",
-   "views": "1.8K",
+   "views": "1.81K",
    "telegram": "https://t.me/lovegobuy_france/5570",
    "photos": [
     "images/5570/1.jpg",
@@ -3246,7 +3428,7 @@
    "shop": "weidian",
    "productId": "7889122023",
    "date": "2026-11-03T09:38:38+00:00",
-   "views": "1.86K",
+   "views": "1.87K",
    "telegram": "https://t.me/lovegobuy_france/5561",
    "photos": [
     "images/5561/1.jpg",
@@ -3379,7 +3561,7 @@
    "shop": "weidian",
    "productId": "7889858094",
    "date": "2026-11-02T07:41:50+00:00",
-   "views": "1.72K",
+   "views": "1.73K",
    "telegram": "https://t.me/lovegobuy_france/5538",
    "photos": [
     "images/5538/1.jpg",
@@ -3419,7 +3601,7 @@
    "shop": "weidian",
    "productId": "7886875901",
    "date": "2026-11-02T07:41:44+00:00",
-   "views": "1.63K",
+   "views": "1.64K",
    "telegram": "https://t.me/lovegobuy_france/5532",
    "photos": [
     "images/5532/1.jpg",
@@ -3458,7 +3640,7 @@
    "shop": "weidian",
    "productId": "7889868086",
    "date": "2026-11-02T07:41:40+00:00",
-   "views": "1.81K",
+   "views": "1.82K",
    "telegram": "https://t.me/lovegobuy_france/5526",
    "photos": [
     "images/5526/1.jpg",
@@ -3501,7 +3683,7 @@
    "shop": "weidian",
    "productId": "7888472404",
    "date": "2026-10-30T09:44:51+00:00",
-   "views": "2.21K",
+   "views": "2.22K",
    "telegram": "https://t.me/lovegobuy_france/5510",
    "photos": [
     "images/5510/1.jpg",
@@ -3584,7 +3766,7 @@
    "shop": "weidian",
    "productId": "7888478042",
    "date": "2026-10-30T09:42:25+00:00",
-   "views": "1.7K",
+   "views": "1.71K",
    "telegram": "https://t.me/lovegobuy_france/5496",
    "photos": [
     "images/5496/1.jpg",
@@ -3836,7 +4018,7 @@
    "shop": "weidian",
    "productId": "7883242742",
    "date": "2026-10-26T16:53:35+00:00",
-   "views": "1.74K",
+   "views": "1.75K",
    "telegram": "https://t.me/lovegobuy_france/5439",
    "photos": [
     "images/5439/1.jpg",
@@ -3875,7 +4057,7 @@
    "shop": "weidian",
    "productId": "7821172371",
    "date": "2026-10-25T09:14:36+00:00",
-   "views": "1.94K",
+   "views": "1.95K",
    "telegram": "https://t.me/lovegobuy_france/5427",
    "photos": [
     "images/5427/1.jpg",
@@ -4205,7 +4387,7 @@
    "shop": "weidian",
    "productId": "7880978460",
    "date": "2026-10-22T16:01:51+00:00",
-   "views": "1.59K",
+   "views": "1.6K",
    "telegram": "https://t.me/lovegobuy_france/5350",
    "photos": [
     "images/5350/1.jpg",
@@ -4246,7 +4428,7 @@
    "shop": "weidian",
    "productId": "7877136623",
    "date": "2026-10-22T16:01:45+00:00",
-   "views": "1.72K",
+   "views": "1.73K",
    "telegram": "https://t.me/lovegobuy_france/5345",
    "photos": [
     "images/5345/1.jpg",
@@ -4284,7 +4466,7 @@
    "shop": "weidian",
    "productId": "7871489050",
    "date": "2026-10-21T12:05:50+00:00",
-   "views": "1.71K",
+   "views": "1.72K",
    "telegram": "https://t.me/lovegobuy_france/5334",
    "photos": [
     "images/5334/1.jpg",
@@ -4325,7 +4507,7 @@
    "shop": "weidian",
    "productId": "7853844989",
    "date": "2026-10-21T12:05:41+00:00",
-   "views": "1.6K",
+   "views": "1.61K",
    "telegram": "https://t.me/lovegobuy_france/5326",
    "photos": [
     "images/5326/1.jpg",
@@ -4407,7 +4589,7 @@
    "shop": "weidian",
    "productId": "7880245910",
    "date": "2026-10-21T12:05:31+00:00",
-   "views": "1.68K",
+   "views": "1.69K",
    "telegram": "https://t.me/lovegobuy_france/5311",
    "photos": [
     "images/5311/1.jpg",
@@ -4568,7 +4750,7 @@
    "shop": "weidian",
    "productId": "7858652050",
    "date": "2026-10-20T08:16:12+00:00",
-   "views": "1.49K",
+   "views": "1.5K",
    "telegram": "https://t.me/lovegobuy_france/5283",
    "photos": [
     "images/5283/1.jpg",
@@ -4650,7 +4832,7 @@
    "shop": "weidian",
    "productId": "7878782542",
    "date": "2026-10-19T09:37:55+00:00",
-   "views": "1.46K",
+   "views": "1.47K",
    "telegram": "https://t.me/lovegobuy_france/5266",
    "photos": [
     "images/5266/1.jpg",
@@ -4736,7 +4918,7 @@
    "shop": "weidian",
    "productId": "7877796692",
    "date": "2026-10-18T07:03:07+00:00",
-   "views": "1.54K",
+   "views": "1.55K",
    "telegram": "https://t.me/lovegobuy_france/5250",
    "photos": [
     "images/5250/1.jpg",
@@ -4778,7 +4960,7 @@
    "shop": "weidian",
    "productId": "7873125198",
    "date": "2026-10-18T07:03:00+00:00",
-   "views": "1.5K",
+   "views": "1.51K",
    "telegram": "https://t.me/lovegobuy_france/5245",
    "photos": [
     "images/5245/1.jpg",
@@ -4906,7 +5088,7 @@
    "shop": "weidian",
    "productId": "7873141006",
    "date": "2026-10-14T05:35:37+00:00",
-   "views": "1.69K",
+   "views": "1.7K",
    "telegram": "https://t.me/lovegobuy_france/5196",
    "photos": [
     "images/5196/1.jpg",
@@ -5167,7 +5349,7 @@
    "shop": "weidian",
    "productId": "7870097185",
    "date": "2026-10-09T12:04:59+00:00",
-   "views": "1.9K",
+   "views": "1.91K",
    "telegram": "https://t.me/lovegobuy_france/5138",
    "photos": [
     "images/5138/1.jpg",
@@ -5373,7 +5555,7 @@
    "shop": "weidian",
    "productId": "7871489050",
    "date": "2026-10-06T10:59:19+00:00",
-   "views": "1.97K",
+   "views": "1.98K",
    "telegram": "https://t.me/lovegobuy_france/5095",
    "photos": [
     "images/5095/1.jpg",
@@ -5500,7 +5682,7 @@
    "shop": "weidian",
    "productId": "7852957255",
    "date": "2026-10-05T17:06:30+00:00",
-   "views": "1.88K",
+   "views": "1.89K",
    "telegram": "https://t.me/lovegobuy_france/5070",
    "photos": [
     "images/5070/1.jpg",
@@ -5622,7 +5804,7 @@
    "shop": "weidian",
    "productId": "7870479384",
    "date": "2026-10-04T11:03:29+00:00",
-   "views": "1.76K",
+   "views": "1.77K",
    "telegram": "https://t.me/lovegobuy_france/5045",
    "photos": [
     "images/5045/1.jpg",
@@ -6002,7 +6184,7 @@
    "shop": "weidian",
    "productId": "7867787448",
    "date": "2026-10-01T09:46:20+00:00",
-   "views": "1.59K",
+   "views": "1.6K",
    "telegram": "https://t.me/lovegobuy_france/4973",
    "photos": [
     "images/4973/1.jpg",
@@ -6048,7 +6230,7 @@
    "shop": "weidian",
    "productId": "7862916509",
    "date": "2026-09-29T11:44:30+00:00",
-   "views": "1.61K",
+   "views": "1.62K",
    "telegram": "https://t.me/lovegobuy_france/4953",
    "photos": [
     "images/4953/1.jpg",
@@ -6209,7 +6391,7 @@
    "shop": "weidian",
    "productId": "7861564719",
    "date": "2026-09-27T10:22:08+00:00",
-   "views": "1.65K",
+   "views": "1.66K",
    "telegram": "https://t.me/lovegobuy_france/4913",
    "photos": [
     "images/4913/1.jpg",
@@ -6708,7 +6890,7 @@
    "shop": "weidian",
    "productId": "7814586580",
    "date": "2026-09-21T09:27:14+00:00",
-   "views": "1.4K",
+   "views": "1.41K",
    "telegram": "https://t.me/lovegobuy_france/4805",
    "photos": [
     "images/4805/1.jpg",
@@ -6747,7 +6929,7 @@
    "shop": "weidian",
    "productId": "7858652050",
    "date": "2026-09-20T19:35:49+00:00",
-   "views": "1.46K",
+   "views": "1.47K",
    "telegram": "https://t.me/lovegobuy_france/4796",
    "photos": [
     "images/4796/1.jpg",
@@ -6835,7 +7017,7 @@
    "shop": "weidian",
    "productId": "7855083607",
    "date": "2026-09-19T15:24:06+00:00",
-   "views": "1.4K",
+   "views": "1.41K",
    "telegram": "https://t.me/lovegobuy_france/4779",
    "photos": [
     "images/4779/1.jpg",
@@ -6962,7 +7144,7 @@
    "shop": "weidian",
    "productId": "7854532173",
    "date": "2026-09-18T13:59:20+00:00",
-   "views": "1.45K",
+   "views": "1.46K",
    "telegram": "https://t.me/lovegobuy_france/4755",
    "photos": [
     "images/4755/1.jpg",
@@ -7245,7 +7427,7 @@
    "shop": "weidian",
    "productId": "7853866118",
    "date": "2026-09-13T16:36:29+00:00",
-   "views": "1.45K",
+   "views": "1.46K",
    "telegram": "https://t.me/lovegobuy_france/4670",
    "photos": [
     "images/4670/1.jpg",
@@ -7295,7 +7477,7 @@
    "shop": "weidian",
    "productId": "7853428776",
    "date": "2026-09-12T13:53:59+00:00",
-   "views": "1.53K",
+   "views": "1.54K",
    "telegram": "https://t.me/lovegobuy_france/4663",
    "photos": [
     "images/4663/1.jpg",
@@ -7599,7 +7781,7 @@
    "shop": "weidian",
    "productId": "7852632950",
    "date": "2026-09-10T16:47:02+00:00",
-   "views": "1.62K",
+   "views": "1.63K",
    "telegram": "https://t.me/lovegobuy_france/4606",
    "photos": [
     "images/4606/1.jpg",
@@ -7682,7 +7864,7 @@
    "shop": "weidian",
    "productId": "7851823326",
    "date": "2026-09-09T13:16:15+00:00",
-   "views": "1.45K",
+   "views": "1.46K",
    "telegram": "https://t.me/lovegobuy_france/4589",
    "photos": [
     "images/4589/1.jpg",
@@ -9387,7 +9569,7 @@
    "shop": "weidian",
    "productId": "7835171035",
    "date": "2026-08-22T14:49:38+00:00",
-   "views": "1.78K",
+   "views": "1.79K",
    "telegram": "https://t.me/lovegobuy_france/4287",
    "photos": [
     "images/4287/1.jpg",
@@ -9556,7 +9738,7 @@
    "shop": "weidian",
    "productId": "7834439587",
    "date": "2026-08-21T15:15:52+00:00",
-   "views": "1.59K",
+   "views": "1.6K",
    "telegram": "https://t.me/lovegobuy_france/4256",
    "photos": [
     "images/4256/1.jpg",
@@ -9920,7 +10102,7 @@
    "shop": "weidian",
    "productId": "7830338743",
    "date": "2026-08-17T14:54:51+00:00",
-   "views": "1.7K",
+   "views": "1.71K",
    "telegram": "https://t.me/lovegobuy_france/4168",
    "photos": [
     "images/4168/1.jpg",
@@ -10887,7 +11069,7 @@
    "shop": "weidian",
    "productId": "7819087195",
    "date": "2026-08-05T17:38:58+00:00",
-   "views": "1.53K",
+   "views": "1.54K",
    "telegram": "https://t.me/lovegobuy_france/3973",
    "photos": [
     "images/3973/1.jpg",
@@ -11484,7 +11666,7 @@
    "shop": "weidian",
    "productId": "7815146129",
    "date": "2026-07-30T16:18:57+00:00",
-   "views": "1.32K",
+   "views": "1.33K",
    "telegram": "https://t.me/lovegobuy_france/3873",
    "photos": [
     "images/3873/1.jpg",
@@ -11938,7 +12120,7 @@
    "shop": "weidian",
    "productId": "7809586379",
    "date": "2026-07-20T13:44:37+00:00",
-   "views": "1.36K",
+   "views": "1.37K",
    "telegram": "https://t.me/lovegobuy_france/3714",
    "photos": [
     "images/3714/1.jpg",
@@ -12805,7 +12987,7 @@
    "shop": "weidian",
    "productId": "7805740983",
    "date": "2026-07-13T12:23:45+00:00",
-   "views": "1.53K",
+   "views": "1.54K",
    "telegram": "https://t.me/lovegobuy_france/3564",
    "photos": [
     "images/3564/1.jpg",
@@ -13700,7 +13882,7 @@
    "shop": "weidian",
    "productId": "7803455196",
    "date": "2026-07-04T17:25:06+00:00",
-   "views": "2.16K",
+   "views": "2.17K",
    "telegram": "https://t.me/lovegobuy_france/3374",
    "photos": [
     "images/3374/1.jpg",
@@ -13861,7 +14043,7 @@
    "shop": "weidian",
    "productId": "7800287891",
    "date": "2026-07-03T20:29:50+00:00",
-   "views": "2.33K",
+   "views": "2.34K",
    "telegram": "https://t.me/lovegobuy_france/3349",
    "photos": [
     "images/3349/1.jpg",
@@ -13901,7 +14083,7 @@
    "shop": "weidian",
    "productId": "7800025437",
    "date": "2026-07-03T19:56:21+00:00",
-   "views": "2.27K",
+   "views": "2.28K",
    "telegram": "https://t.me/lovegobuy_france/3345",
    "photos": [
     "images/3345/1.jpg",
@@ -13939,7 +14121,7 @@
    "shop": "weidian",
    "productId": "7799542993",
    "date": "2026-07-03T19:56:14+00:00",
-   "views": "2.23K",
+   "views": "2.24K",
    "telegram": "https://t.me/lovegobuy_france/3339",
    "photos": [
     "images/3339/1.jpg",
@@ -13979,7 +14161,7 @@
    "shop": "weidian",
    "productId": "7799553259",
    "date": "2026-07-03T19:56:10+00:00",
-   "views": "2.66K",
+   "views": "2.67K",
    "telegram": "https://t.me/lovegobuy_france/3331",
    "photos": [
     "images/3331/1.jpg",
@@ -14020,7 +14202,7 @@
    "shop": "weidian",
    "productId": "7798296664",
    "date": "2026-06-26T11:43:07+00:00",
-   "views": "3.41K",
+   "views": "3.42K",
    "telegram": "https://t.me/lovegobuy_france/3264",
    "photos": [
     "images/3264/1.jpg",

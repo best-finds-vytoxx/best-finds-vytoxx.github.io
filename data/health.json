@@ -1,12 +1,20 @@
 {
- "checkedAt": "2026-12-15T03:45:44.914Z",
+ "checkedAt": "2026-12-15T23:58:33.210Z",
  "ok": false,
  "counts": {
-  "articles": 313,
+  "articles": 314,
   "auto": 0,
-  "voir": 18
+  "voir": 19
  },
  "issues": [
+  {
+   "id": 6198,
+   "title": "Pantalon Nike Dri-Fit Therma-FIT",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-15T23:58:33.094Z"
+  },
   {
    "id": 6171,
    "title": "Pantalon jogger Nike Tech Fleece",
