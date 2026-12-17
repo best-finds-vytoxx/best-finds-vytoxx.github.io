@@ -1,12 +1,28 @@
 {
- "checkedAt": "2026-12-16T11:09:26.412Z",
+ "checkedAt": "2026-12-17T15:01:01.824Z",
  "ok": false,
  "counts": {
-  "articles": 316,
+  "articles": 318,
   "auto": 0,
-  "voir": 21
+  "voir": 23
  },
  "issues": [
+  {
+   "id": 6228,
+   "title": "Pantalon Nike Dri-Fit",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-17T15:01:01.698Z"
+  },
+  {
+   "id": 6220,
+   "title": "Gilet Under Armour UA Down Puffer",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-17T15:01:01.698Z"
+  },
   {
    "id": 6211,
    "title": "Veste Louis Vuitton Monogram Embroidered Knit Puffer",
