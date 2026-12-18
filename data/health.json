@@ -1,12 +1,28 @@
 {
- "checkedAt": "2026-12-17T15:01:01.824Z",
+ "checkedAt": "2026-12-18T23:31:47.781Z",
  "ok": false,
  "counts": {
-  "articles": 318,
+  "articles": 320,
   "auto": 0,
-  "voir": 23
+  "voir": 25
  },
  "issues": [
+  {
+   "id": 6260,
+   "title": "Pantalon jogger Nike x Nocta Tech Fleece Nocta",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-18T23:31:47.683Z"
+  },
+  {
+   "id": 6243,
+   "title": "Pantalon large Nike Tech Fleece",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-18T23:31:47.683Z"
+  },
   {
    "id": 6228,
    "title": "Pantalon Nike Dri-Fit",
