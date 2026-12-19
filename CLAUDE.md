@@ -150,7 +150,10 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   trouvés par le testeur : liste `FINE` du test ; le nom entier d'un article tapé seul montre cet article dans les 4 cartes
   (`titled`, titre le plus complet en premier) : mesuré sur les 320 titres du site le 19/12, vérifié sur tout le catalogue de test
   à chaque `npm test` ; la marque « On » ne compte que si tous les autres mots sont des mots d'articles (« chaussures on ») ou si elle est
-  demandée par son nom (« tu as des on ? ») : jamais dans « que fait-on ? » ou « là on fait comment ») ;
+  demandée (« tu as des on ? », « tu as des chaussures on ? ») : jamais dans « que fait-on ? » ou « là on fait comment ») ;
+  une PHRASE n'est jamais une recherche : dès qu'il y a un mot de phrase (« c'est trop long », « ça se porte comment »), les mots
+  « long », « porte », « suit », « montre » ne comptent plus, même s'ils sont dans un titre (`wordy` ; mesuré sur 6 286 phrases
+  faites avec tous les mots des titres : 0 recherche à tort) ; le test tourne sur un catalogue de 105 articles, pas sur les 320 du site ;
   (2) deux questions dans un message → deux réponses (`es`), un article et une question → les cartes puis la réponse (`then`) ;
   questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesures (ne pas survendre) : sur 70 questions
   neuves écrites par Claude, 44 comprises par l'ancien bot, 55 par le nouveau avant retouches ; sur 102 questions pièges du

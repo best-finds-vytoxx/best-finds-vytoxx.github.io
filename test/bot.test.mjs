@@ -141,7 +141,7 @@ const CASES = [
 // nombre 0 = demandé clairement mais absent du site : le bot le dit et renvoie vers le groupe
 const FIND = [
   ['doudoune moncler', 'doudoune moncler', 2, 'Doudoune Moncler'], ['tu as des jordan ?', 'jordan', 1, 'Travis Scott'], ['vous avez des ralph lauren ?', 'ralph lauren', 4, ''],
-  ['je cherche des baskets', 'baskets', 25, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
+  ['je cherche des baskets', 'baskets', 26, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
   ['prix des airpods', 'airpods', 2, 'Apple AirPods'], ['nike tech', 'nike tech', 5, ''], ['t as des sacoches ?', 'sacoches', 2, 'Sacs'], ['tu as le lien de la veste stone island', 'veste stone island', 6, ''],
   ['vous avez le lien des air force ?', 'air force', 2, ''], ['montre moi les ensembles nike', 'ensembles nike', 4, 'Ensemble Nike Trail'], ['y a des uggs ?', 'uggs', 2, ''], ['monclair', 'monclair', 3, ''],
   ['vous avez la ps5 ?', 'ps5', 0, ''], ['je cherche des converse', 'converse', 0, ''], ['tu as des lunettes de soleil cartier', 'lunettes soleil cartier', 1, 'Chrome Hearts Glasses'],
@@ -175,9 +175,14 @@ const FINE = [
   ['birkenstock', (r) => r.items && /Birkenstock/.test(r.items[0].title), '« birkenstock » ne contient pas « stock »'],
   ['des birkenstock', (r) => r.items && r.total === 1, 'idem'],
   ['chaussures on', (r) => r.items && /\bOn\b/.test(r.items[0].title), 'la marque On n’est pas le mot « on »'],
-  ['tu as des on ?', (r) => r.items && r.total === 3 && r.items.every((a) => /On$/.test(a.title)), 'idem avec la question'],
+  ['tu as des on ?', (r) => r.items && r.total === 4 && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'idem avec la question'],
   ['on commande comment', (r) => !r.items && r.e.id === 'commander', '« on » reste un mot courant'],
-  ['je cherche la marque on', (r) => r.items && r.total === 3, 'la marque demandée par son nom'],
+  ["c'est trop long", (r) => !r.items && r.e && r.e.id === 'delai', 'une plainte sur le délai, pas l’article « manches longues »'],
+  ['tu as des chaussures on ?', (r) => r.items && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'la marque On demandée avec un type d’article'],
+  ['des baskets on', (r) => r.items && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'idem sans question'],
+  ["t'as pas des on", (r) => r.items && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'idem'],
+  ['vous avez des chaussures de la marque on ?', (r) => r.items && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'idem'],
+  ['je cherche la marque on', (r) => r.items && r.total === 4, 'la marque demandée par son nom'],
   ['mon colis est bloqué, que fait-on ?', (r) => !r.items && r.e.id === 'bloque', 'inversion : la réponse habituelle, sans cartes'],
   ['mocassins', (r) => r.items && /Mocassins/.test(r.items[0].title), '« mocassins » ne contient pas « cassé »'],
   ['tu as des mocassins ?', (r) => r.items && r.total === 1, 'idem avec la question'],
@@ -191,7 +196,10 @@ const NOT_FIND = ['combien pèse une paire de chaussures', 'combien je vais paye
   'combien coute l envoi d une doudoune', 'je peux mettre des airpods avec mes vetements', 'il y a une appli du site ?', 'vous avez un code promo ?', 'y a un tuto ?', 'tu aimes le foot', 'ça taille petit ?',
   // la marque « On » n'est pas le mot « on » (contrôle du HOCS, 19/12/2026), ni « des » la marque Comme des Garçons
   "c'est quoi on", 'comment fait-on ?', 'que fait-on', 'bonjour comment fait-on', 'cmt fait on', 'mon colis est bloqué, que fait-on ?', 'article cassé, que fait-on ?', 'annuler une commande, peut-on ?',
-  'les coupons, comment les a-t-on ?', 'payer par carte, peut-on ?', 'là on fait comment', 'de là on fait quoi', 'tu en as des', 'on paye comment', 'on peut payer par paypal', 'comment on fait', 'on'];
+  'les coupons, comment les a-t-on ?', 'payer par carte, peut-on ?', 'là on fait comment', 'de là on fait quoi', 'tu en as des', 'on paye comment', 'on peut payer par paypal', 'comment on fait', 'on',
+  // un mot de tous les jours qui est aussi dans un titre (« manches longues », « shorts suit », « porte-cartes », « montres ») dans une phrase
+  "c'est trop long", "pourquoi c'est si long", 'trop long', 'ça fait long', "c'est très long", 'pk c si long', "c'est super long", 'comment suit-on ?', 'comment suit on', 'on suit comment',
+  'tu me montre comment faire', 'ça se porte comment', "c'est trop court", 'je fais du sport', "j'ai un autre souci", "c'est long et cher"];
 
 
 let ok = 0;
@@ -226,7 +234,7 @@ console.log(`chat bot : ${titles}/${catalog.length} noms d'articles tapés seuls
 
 // la barre de recherche du site se sert du même moteur quand les mots exacts ne donnent rien
 const { match } = window.VXBOT;
-for (const [q, n] of [['doudounes', 10], ['baskets', 25], ['sacs', 2], ['zzzz', 0], ['', 0]]) { const ids = match(q, catalog); if ((ids ? ids.length : 0) === n) found++; else fails.push(`  recherche du site « ${q} » → ${ids ? ids.length : 0} (attendu ${n})`); }
+for (const [q, n] of [['doudounes', 10], ['baskets', 26], ['sacs', 2], ['zzzz', 0], ['', 0]]) { const ids = match(q, catalog); if ((ids ? ids.length : 0) === n) found++; else fails.push(`  recherche du site « ${q} » → ${ids ? ids.length : 0} (attendu ${n})`); }
 for (const q of NOT_FIND) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  « ${q} » ne doit pas lancer une recherche d'article (${r.query || r.missing})`); else found++; }
 for (const [q, check, why] of FINE) { const r = answer(q); let good = false; try { good = !!check(r); } catch { good = false; } if (good) found++; else fails.push(`  « ${q} » : ${why} → ${JSON.stringify(r && (r.items ? { total: r.total, query: r.query, partial: r.partial, titres: r.items.map((a) => a.title) } : r.missing ? { missing: r.missing } : r.e ? r.e.id : r)).slice(0, 220)}`); }
 console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length + FINE.length + 5} recherches d'articles correctes`);

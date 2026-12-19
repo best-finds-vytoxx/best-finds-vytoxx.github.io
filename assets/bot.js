@@ -62,7 +62,7 @@
   const P = {
     search: ['(trouv|cherch|recherch)', '\\blien\\b', '\\bdispo', 'pas sur le site', 'existe (en|pas|sur)', 'ou (je peux )?(trouv|achet)', 'il est ou (le|l|cet|ce) (article|produit|lien)', 'vous avez (le|la|les|des|un|une)',
       '!rupture', 'indisponible', 'introuvable', 'plus (en stock|disponible)', 'lien .{0,12}(marche|fonctionne|mort|casse|\\bhs\\b)', '(ajouter|rajouter|mettre) (les|des|le|la|un|une) \\w+ (sur le site|au site)', 'vous pouvez (ajouter|rajouter)'],
-    delai: ['combien de (temps|jours|jour|semaines|semaine)', '\\bquand\\b.*\\b(recoi|recev|arriv|livr|reçoi)', '(recoi|recev|arriv|livr)\\w* quand', '\\bdelai', '(temps|duree) de (livraison|reception|transport|envoi)', '(met|prend|faut)\\w* combien de', '(ca|sa|il) (met|prend) (combien|longtemps)', 'en combien de', 'long (a|pour) (arriver|recevoir|venir)', 'c est long', 'arrive (quand|dans combien)', 'rapide',
+    delai: ['combien de (temps|jours|jour|semaines|semaine)', '\\bquand\\b.*\\b(recoi|recev|arriv|livr|reçoi)', '(recoi|recev|arriv|livr)\\w* quand', '\\bdelai', '(temps|duree) de (livraison|reception|transport|envoi)', '(met|prend|faut)\\w* combien de', '(ca|sa|il) (met|prend) (combien|longtemps)', 'en combien de', 'long (a|pour) (arriver|recevoir|venir)', 'c est long', '(trop|si|tres|super|hyper|vraiment|tellement|aussi) long', 'ca fait long', 'arrive (quand|dans combien)', 'rapide',
       'avant noel', 'a temps pour', 'temps d attente', '!dure combien', '!combien .{0,15}\\bdure', 'pour quand', 'quand (je|j) .{0,12}(aurai|recevrai)', '(l ai|l aurai|l aurais) quand', '(\\d+|deux|trois|quatre) semaines'],
     suivi: ['\\bsuivi\\b', '\\bsuivre\\b', 'tracking', '\\btrack', 'numero de suivi', 'aftership', 'ou (est|en est) (mon|ma|le|la) (colis|commande|paquet)', 'ou en est', 'localiser',
       '(colis|commande|paquet) (est|il est|elle est) ou\\b', 'il est ou (mon|ma|le|la) (colis|commande|paquet)', 'ou (trouver|voir|je vois|est|je trouve) (le|mon|un) (suivi|tracking|numero)', 'sais ou est', 'ou (j )?en suis'],
@@ -237,6 +237,7 @@
    *  sinon { items (4 au plus), ids (tous), total, query, partial, cheap, latest } ; items vide = demandé mais pas sur le site. */
   const find = (text, catalog, f = null, force = false) => {
     if (!catalog || !catalog.length) return null;
+    const asked = / montre\w* moi /.test(norm(text)); // « montre-moi les … » : demandé clairement
     let t = norm(text).replace(/ montre\w* moi /, ' ');
     const cap = Number((t.match(/ moins de (\d+) /) || [])[1]) || 0; // « doudoune à moins de 50 euros »
     if (cap) t = t.replace(/ moins de \d+ /, ' moins cher ');
@@ -255,12 +256,15 @@
     //  - tous les autres mots du message sont des mots d'articles : « chaussures on », « on cloudmonster 3 » ;
     //  - elle est demandée par son nom : « tu as des on ? », « je cherche la marque on ».
     let brandStop = null;
+    const FILL = /^(des|de|du|la|le|les|un|une|d|l|et|a|au|aux|en|pour|avec|sans|marque)$/; // petits mots qui n'en font pas une phrase
+    const isWord = (w) => idx.some((y) => has(y, w));
     const cands = raw.filter((w) => STOP.has(w) && w.length > 1 && !/^(des|de|du|la|le|les|un|une)$/.test(w) && idx.some((x) => x.brand.includes(w)));
-    if (cands.length === 1) {
-      const w = cands[0], rest = raw.filter((x) => x !== w && (x.length > 1 || /\d/.test(x)));
-      const wordsOnly = rest.length >= 1 && raw.filter((x) => x === w).length === 1 && rest.every((x) => !STOP.has(x) && !ASK.has(x) && idx.some((y) => has(y, x)));
-      const named = new RegExp(` (tu as|t as|vous avez|y a|il y a|avez vous|as tu|je cherche|cherche|vous vendez|tu vends) (des|du|les|la marque|de la marque) ${w} $`).test(t);
-      if (wordsOnly || named) brandStop = w;
+    if (cands.length === 1 && raw.filter((x) => x === cands[0]).length === 1) {
+      const w = cands[0];
+      const only = (list) => { const rest = list.filter((x) => x !== w && !FILL.test(x) && (x.length > 1 || /\d/.test(x))); return list.includes(w) && rest.every((x) => !STOP.has(x) && !ASK.has(x) && isWord(x)) ? rest.length : -1; };
+      const m = t.match(INTENT);
+      // tout le message, ou tout ce qui suit « tu as des… », n'est fait que de mots d'articles
+      if (only(raw) >= 1 || (m && only(t.slice(m.index + m[0].length).trim().split(' ').filter(Boolean)) >= 0)) brandStop = w;
     }
     const all = raw.filter((w) => w && (!STOP.has(w) || w === brandStop) && (w.length > 1 || /\d/.test(w)));
     const toks = all.filter((w) => !ASK.has(w));
@@ -269,20 +273,26 @@
     for (const w of toks) (idx.some((x) => has(x, w)) ? known : VAGUE.has(w) || VAGUE.has(plain(w)) || /^\d+$/.test(w) ? [] : unknown).push(w);
     const specific = known.filter((w) => !VAGUE.has(w) && !/^\d+$/.test(w));
     const named = unknown.filter((w) => w.length > 1 && !/^\d+$/.test(w));
-    const intent = INTENT.test(t);
+    const intent = asked || INTENT.test(t);
     const cheap = CHEAP.test(t);
     const topSearch = f.e && f.e.id === 'search';
     const free = !f.hits || topSearch; // aucune autre réponse ne se reconnaît dans la question
     // « des airpods ? », « parfum » : ces mots servent aussi à la réponse sur les colis séparés, l'article passe devant
     const soft = free || (f.e && f.e.id === 'separer' && !f.strong);
-    const asksPrice = (PRICE.test(t) || cheap) && !SHIP.test(t);
-    const bare = toks.length >= 1 && !unknown.length; // que des mots d'articles : « jordan 4 », « doudoune moncler », un titre entier
+    // Le message n'est fait QUE de mots d'articles (et de « des, la, pour… ») : « jordan 4 », « doudoune moncler », un titre entier.
+    // Dès qu'il y a un mot de phrase (« c'est trop long », « ça se porte comment », « comment suit-on ? »), ce n'est plus une
+    // recherche, même si « long », « porte » ou « suit » figurent dans un titre du site (contrôle du HOCS, 19/12/2026).
+    const typed = flat(text).trim().split(' ').filter(Boolean); // les mots tels qu'ils sont écrits (« C.P. » ne devient pas « c'est p »)
+    const wordy = (extra) => typed.every((w) => FILL.test(w) || VAGUE.has(w) || VAGUE.has(plain(w)) || /^\d+$/.test(w) || w.length === 1 || w === brandStop || (extra && extra.test(w)) || isWord(w));
+    // question de prix sur un article : « c'est combien les jordan 4 », « pull ralph lauren à combien », rien d'autre autour
+    const asksPrice = (PRICE.test(t) || cheap) && !SHIP.test(t) && !/ et /.test(t) && wordy(/^(c|est|sont|combien|cb|coute|coutent|prix|cher|chere|chers|quel|ca|il|elle|ils|elles|vaut|fait|font|moins|plus|pas|euros)$/);
+    const bare = toks.length >= 1 && !unknown.length && wordy();
     const pure = bare && all.length === toks.length; // aucun mot de question autour (« taille nike » n'est pas une recherche)
     // le nom d'un article du site tapé tel quel (« Yeezy 500 », « Sabots Birkenstock ») : il passe devant toute autre réponse,
     // même si un de ses mots ressemble à une question (500 → coupons, stock → stockage, track → suivi)
     const titled = pure && toks.length >= 2 && idx.some((x) => toks.every((w) => has(x, w)));
     const isBrand = (w) => { const p = plain(w); return idx.some((x) => x.brand.some((b) => b === w || plain(b) === p)); };
-    const near = !intent && t.trim().split(' ').length <= 3 && unknown.length === 1 && !f.hits && specific.some(isBrand); // marque connue + modèle inconnu : « dior b23 », « adidas campus »
+    const near = !intent && raw.length <= 3 && raw.every((w) => FILL.test(w) || w === unknown[0] || isWord(w)) && unknown.length === 1 && !f.hits && specific.some(isBrand); // marque connue + modèle inconnu : « dior b23 », « adidas campus »
     if (specific.length && (force || titled || (intent && !f.strong && (soft || !unknown.length)) || (asksPrice && free) || (bare && (free || asksPrice)) || (pure && soft) || (topSearch && !unknown.length) || near)) {
       const within = (l) => { const u = l.filter((a) => a.eur != null && a.eur <= cap); return cap && u.length ? u : l; };
       // il faut tous les mots qui nomment l'article ; un chiffre ou une couleur affine seulement (« jordan 4 » ne doit pas ramener une « Boombox 4 »)
