@@ -147,8 +147,9 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   les mots qui nomment l'article, un chiffre ou une couleur affine seulement ; marque connue + modèle inconnu → « pas exactement,
   voici ce qui s'en rapproche » ; « le moins cher » → tri par prix ; « nouveautés » → les derniers arrivés ; le bouton « Voir les
   N articles » ouvre le catalogue sur ces articles précis, `state.only`, effacé dès qu'on tape une autre recherche ; défauts
-  trouvés par le testeur : liste `FINE` du test ; le nom entier d'un article tapé seul retrouve toujours cet article, `titled`,
-  vérifié sur les 320 titres du site le 19/12 et sur tout le catalogue de test à chaque `npm test`) ;
+  trouvés par le testeur : liste `FINE` du test ; le nom entier d'un article tapé seul montre cet article dans les 4 cartes
+  (`titled`, titre le plus complet en premier) : mesuré sur les 320 titres du site le 19/12, vérifié sur tout le catalogue de test
+  à chaque `npm test` ; la marque « On » compte après un article ou en fin de phrase, pas dans « on commande comment ») ;
   (2) deux questions dans un message → deux réponses (`es`), un article et une question → les cartes puis la réponse (`then`) ;
   questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesures (ne pas survendre) : sur 70 questions
   neuves écrites par Claude, 44 comprises par l'ancien bot, 55 par le nouveau avant retouches ; sur 102 questions pièges du

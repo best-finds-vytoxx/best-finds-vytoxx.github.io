@@ -80,7 +80,7 @@
       '\\bpeur\\b', 'me faire (avoir|voler|arnaquer)', 'deja (recu|commande)', '\\bavis\\b', 'temoignage'],
     ligne: ['\\bligne', '\\bdhl\\b', '\\bdpd\\b', 'transporteur', 'quel(le)? (livraison|mode de livraison|envoi) (choisir|prendre)', 'meilleure livraison', 'livraison la moins chere', 'mode d (envoi|expedition|livraison)', 'quelle livraison'],
     taille: ['\\btaille', '\\bsize', 'pointure', 'mesure', 'guide des tailles', 'taille (petit|grand)', 'quelle taille', 'je fais du\\b', 'je chausse', '\\bdu (xs|s|m|l|xl|xxl)\\b', '\\bdu (3[5-9]|4[0-9])\\b'],
-    stockage: ['combien de temps .*(laisser|garder|rester|stock)', 'laisser (mes|les|mon|l) (article|colis)', 'laisser .*(combien de temps|entrepot)', '\\bgarder\\b', 'stock', 'reste(nt)? (a|dans) l entrepot', 'garder? (a|dans) l entrepot', '\\b60 jours', 'attendre (pour|avant d) (envoyer|expedier)',
+    stockage: ['combien de temps .*(laisser|garder|rester|stock)', 'laisser (mes|les|mon|l) (article|colis)', 'laisser .*(combien de temps|entrepot)', '\\bgarder\\b', '\\bstock', 'reste(nt)? (a|dans) l entrepot', 'garder? (a|dans) l entrepot', '\\b60 jours', 'attendre (pour|avant d) (envoyer|expedier)',
       'payant .{0,25}entrepot', 'regrouper', '\\bgrouper', 'plusieurs commandes', 'attendre (d avoir|que tout|d en avoir)', 'tout recu', '\\brepart', 'au bout de combien'],
     contact: ['!\\bcass', '!\\babim', '!endommag', '!defectu', '!\\btrompe', '!mauvais(e)? (article|taille|couleur|produit|modele)', 'pas (le bon|la bonne|les bons) ', '!il manque', '\\bprobleme', '\\bsouci', 'service client', 'contacter', '\\bjoindre', '\\bsupport\\b', '\\bticket', 'parler (a|avec|au) (quelqu|une personne|un humain|le service|support)', 'qui (je )?contacte',
       '!reclamation', 'plainte', 'telephone', '\\bmail\\b', '!arrive (ouvert|dechire|vide)'],
@@ -217,14 +217,15 @@
   const plain = (w) => w.replace(/(s|x)$/, '');
   const INDEX = new WeakMap();
   const indexOf = (catalog) => {
-    if (!INDEX.has(catalog)) INDEX.set(catalog, catalog.map((a) => { const hay = flat(`${a.title} ${a.brand || ''} ${a.category || ''}`); return { a, hay, toks: hay.trim().split(' '), brand: flat(a.brand || '').trim().split(' ').filter(Boolean) }; }));
+    if (!INDEX.has(catalog)) INDEX.set(catalog, catalog.map((a) => { const hay = flat(`${a.title} ${a.brand || ''} ${a.category || ''}`); return { a, hay, toks: hay.trim().split(' '), title: flat(a.title).trim().split(' ').filter((k) => k.length > 1 || /\d/.test(k)), brand: flat(a.brand || '').trim().split(' ').filter(Boolean) }; }));
     return INDEX.get(catalog);
   };
   // l'article contient-il ce mot de la question ?
   // (mot entier, ou son début s'il est assez long : « bag » ne doit pas trouver « bague », ni « switch » trouver « stitch »)
   const has = (x, w) => {
     const syn = SYN[w] || SYN[plain(w)];
-    if (syn) return syn.some((n) => (n.includes(' ') ? x.hay.includes(` ${n}`) : x.toks.some((k) => k === n || k === `${n}s` || (n.length >= 5 && k.startsWith(n)))));
+    // (le mot lui-même compte aussi : « cp » veut dire C.P. Company, mais « Coque CP » est un titre)
+    if (syn) return x.toks.includes(w) || syn.some((n) => (n.includes(' ') ? x.hay.includes(` ${n}`) : x.toks.some((k) => k === n || k === `${n}s` || (n.length >= 5 && k.startsWith(n)))));
     if (/^\d+$/.test(w)) return x.toks.includes(w);
     const p = plain(w);
     return x.toks.some((k) => k === w || plain(k) === p || (p.length >= 4 && k.startsWith(p)) || (w.length >= 7 && k.length >= 7 && w.slice(0, 2) === k.slice(0, 2) && lev1(w, k)));
@@ -248,7 +249,10 @@
       if (!named0.length) { const l = catalog.filter((a) => a.eur != null).sort((p, q) => p.eur - q.eur || q.id - p.id).slice(0, 4); return { items: l, ids: l.map((a) => a.id), total: l.length, query: '', partial: false, cheapest: true }; }
     }
     const idx = indexOf(catalog);
-    const all = t.trim().split(' ').filter((w) => w && !STOP.has(w) && (w.length > 1 || /\d/.test(w)));
+    const raw = t.trim().split(' ');
+    // une marque qui est aussi un petit mot courant (« On ») : elle compte quand elle suit un article (« des on », « veste on »)
+    const brandWord = (w, i) => STOP.has(w) && w.length > 1 && i > 0 && idx.some((x) => x.brand.includes(w)) && (i === raw.length - 1 || /^(des|les|la|le|marque|de)$/.test(raw[i - 1])) && !/^(je|tu|il|elle|nous|vous|ils|qu|que|si|quand|comment)$/.test(raw[i - 1]);
+    const all = raw.filter((w, i) => w && (!STOP.has(w) || brandWord(w, i)) && (w.length > 1 || /\d/.test(w)));
     const toks = all.filter((w) => !ASK.has(w));
     const known = [], unknown = [];
     // (une couleur ou un nombre absent des titres, « tn noires 43 », n'empêche pas la recherche)
@@ -278,7 +282,10 @@
       list = list.filter((y) => y.n === best);
       let partial = best < specific.length || named.length > 0 || toks.some((w) => /^\d+$/.test(w) && !known.includes(w));
       for (const w of known.filter((k) => !specific.includes(k))) { const finer = list.filter((y) => has(y.x, w)); if (finer.length) list = finer; else if (/^\d+$/.test(w)) partial = true; }
-      const arts = within(list.map((y) => y.x.a)).sort(cheap ? (p, q) => (p.eur ?? 1e9) - (q.eur ?? 1e9) || q.id - p.id : (p, q) => q.id - p.id);
+      // d'abord les articles dont le titre est entièrement dans la question (« Chaussures On » avant les 67 autres chaussures), puis les plus récents
+      const lit = (x, w) => { const p = plain(w); return x.title.some((k) => k === w || plain(k) === p || (p.length >= 4 && k.startsWith(p))) || ((SYN[w] || SYN[p]) && x.title.some((k) => has({ hay: ` ${k} `, toks: [k] }, w))); };
+      const whole = new Map(list.map((y) => [y.x.a.id, y.x.title.every((k) => toks.some((w) => lit({ a: y.x.a, title: [k] }, w))) ? y.x.title.length : 0])); // le titre le plus complet d'abord
+      const arts = within(list.map((y) => y.x.a)).sort(cheap ? (p, q) => (p.eur ?? 1e9) - (q.eur ?? 1e9) || q.id - p.id : (p, q) => whole.get(q.id) - whole.get(p.id) || q.id - p.id);
       return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: (partial ? toks : known).join(' '), partial, titled, cheap: cheap && arts.some((a) => a.eur != null) };
     }
     // demandé clairement (« tu as des … ? »), mais rien de ce nom sur le site
