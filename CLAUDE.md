@@ -149,7 +149,8 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   N articles » ouvre le catalogue sur ces articles précis, `state.only`, effacé dès qu'on tape une autre recherche ; défauts
   trouvés par le testeur : liste `FINE` du test ; le nom entier d'un article tapé seul montre cet article dans les 4 cartes
   (`titled`, titre le plus complet en premier) : mesuré sur les 320 titres du site le 19/12, vérifié sur tout le catalogue de test
-  à chaque `npm test` ; la marque « On » compte après un article ou en fin de phrase, pas dans « on commande comment ») ;
+  à chaque `npm test` ; la marque « On » ne compte que si tous les autres mots sont des mots d'articles (« chaussures on ») ou si elle est
+  demandée par son nom (« tu as des on ? ») : jamais dans « que fait-on ? » ou « là on fait comment ») ;
   (2) deux questions dans un message → deux réponses (`es`), un article et une question → les cartes puis la réponse (`then`) ;
   questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesures (ne pas survendre) : sur 70 questions
   neuves écrites par Claude, 44 comprises par l'ancien bot, 55 par le nouveau avant retouches ; sur 102 questions pièges du

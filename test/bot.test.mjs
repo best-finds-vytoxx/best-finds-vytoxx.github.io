@@ -177,6 +177,8 @@ const FINE = [
   ['chaussures on', (r) => r.items && /\bOn\b/.test(r.items[0].title), 'la marque On n’est pas le mot « on »'],
   ['tu as des on ?', (r) => r.items && r.total === 3 && r.items.every((a) => /On$/.test(a.title)), 'idem avec la question'],
   ['on commande comment', (r) => !r.items && r.e.id === 'commander', '« on » reste un mot courant'],
+  ['je cherche la marque on', (r) => r.items && r.total === 3, 'la marque demandée par son nom'],
+  ['mon colis est bloqué, que fait-on ?', (r) => !r.items && r.e.id === 'bloque', 'inversion : la réponse habituelle, sans cartes'],
   ['mocassins', (r) => r.items && /Mocassins/.test(r.items[0].title), '« mocassins » ne contient pas « cassé »'],
   ['tu as des mocassins ?', (r) => r.items && r.total === 1, 'idem avec la question'],
   ['Sneakers Replica Maison Margiela', (r) => r.items && r.titled, 'le nom entier d’un article passe devant les sujets écartés'],
@@ -186,7 +188,10 @@ const FINE = [
 
 // ces questions parlent d'un article mais ne sont PAS une recherche : la réponse habituelle doit rester
 const NOT_FIND = ['combien pèse une paire de chaussures', 'combien je vais payer pour 3 pulls', 'je peux mettre un parfum avec mes vêtements', 'je veux commander les nike du site', 'quelle taille je prends',
-  'combien coute l envoi d une doudoune', 'je peux mettre des airpods avec mes vetements', 'il y a une appli du site ?', 'vous avez un code promo ?', 'y a un tuto ?', 'tu aimes le foot', 'ça taille petit ?'];
+  'combien coute l envoi d une doudoune', 'je peux mettre des airpods avec mes vetements', 'il y a une appli du site ?', 'vous avez un code promo ?', 'y a un tuto ?', 'tu aimes le foot', 'ça taille petit ?',
+  // la marque « On » n'est pas le mot « on » (contrôle du HOCS, 19/12/2026), ni « des » la marque Comme des Garçons
+  "c'est quoi on", 'comment fait-on ?', 'que fait-on', 'bonjour comment fait-on', 'cmt fait on', 'mon colis est bloqué, que fait-on ?', 'article cassé, que fait-on ?', 'annuler une commande, peut-on ?',
+  'les coupons, comment les a-t-on ?', 'payer par carte, peut-on ?', 'là on fait comment', 'de là on fait quoi', 'tu en as des', 'on paye comment', 'on peut payer par paypal', 'comment on fait', 'on'];
 
 
 let ok = 0;

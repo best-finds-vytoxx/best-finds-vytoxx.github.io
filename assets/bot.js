@@ -209,7 +209,7 @@
   // mots du titre trop vagues pour décider seuls qu'on parle d'un article
   const VAGUE = new Set('homme femme noir noire noirs noires blanc blanche blancs blanches gris grise bleu bleue rouge vert verte rose beige marron jaune orange violet top quality qualite new nouveau nouvelle set pack edition special the and with pour sans piece accessoires autres electronique original prix'.split(' '));
   // mots qui servent à demander, pas à décrire l'article
-  const ASK = new Set('cherche cherches chercher recherche trouve trouver lien liens disponible stock vends vendez vend faites voir ajouter rajouter prix coute coutent cher chere euros existe ici taille tailles couleur model modele modeles genre style comme marque marques paire paires dernier derniere toujours encore actuellement maintenant trucs aurais aurait auriez moins plus petit moyen possible besoin veux voudrais vends vendez proposez hasard reste'.split(' '));
+  const ASK = new Set('cherche cherches chercher recherche trouve trouver lien liens disponible stock vends vendez vend faites voir ajouter rajouter prix coute coutent cher chere euros existe ici taille tailles couleur model modele modeles genre style comme marque marques paire paires dernier derniere toujours encore actuellement maintenant trucs aurais aurait auriez moins plus petit moyen possible besoin veux voudrais vends vendez proposez hasard reste coup'.split(' '));
   const INTENT = /\b((tu|t|vous|y|il y) (n )?(as|avez|a|aurais|auriez|aurait) (pas |plus )?(des|du|de la|de l|d|de|les|le|la|un|une|quoi comme)|(avez vous|as tu|vendez vous) (des|du|de la|les|le|la|un|une)|(re)?cherch\w* (des|du|de la|les|le|la|un|une)|trouv\w* (des|du|de la|les|le|la|un|une)|liens? (du|de la|des|de l|pour|vers)|ou sont (les|vos)|montre\w* moi|il (vous |te |en )?reste (des|du|les|le|la|un|une)|(tu|vous) (vends|vendez|faites|proposez) (des|les|le|la|un|une))\b/;
   const SHIP = /\b(livraison|envoi|envoyer|expedi\w*|colis|port|kg|kilo|kilos|pese|pesent|poids|grammes)\b/;
   const PRICE = /\b(prix|combien|coute|coutent|cher)\b/;
@@ -224,8 +224,8 @@
   // (mot entier, ou son début s'il est assez long : « bag » ne doit pas trouver « bague », ni « switch » trouver « stitch »)
   const has = (x, w) => {
     const syn = SYN[w] || SYN[plain(w)];
-    // (le mot lui-même compte aussi : « cp » veut dire C.P. Company, mais « Coque CP » est un titre)
-    if (syn) return x.toks.includes(w) || syn.some((n) => (n.includes(' ') ? x.hay.includes(` ${n}`) : x.toks.some((k) => k === n || k === `${n}s` || (n.length >= 5 && k.startsWith(n)))));
+    // (une abréviation compte aussi telle quelle : « cp » veut dire C.P. Company, mais « Coque CP » est un titre)
+    if (syn) return (w.length <= 3 && x.toks.includes(w)) || syn.some((n) => (n.includes(' ') ? x.hay.includes(` ${n}`) : x.toks.some((k) => k === n || k === `${n}s` || (n.length >= 5 && k.startsWith(n)))));
     if (/^\d+$/.test(w)) return x.toks.includes(w);
     const p = plain(w);
     return x.toks.some((k) => k === w || plain(k) === p || (p.length >= 4 && k.startsWith(p)) || (w.length >= 7 && k.length >= 7 && w.slice(0, 2) === k.slice(0, 2) && lev1(w, k)));
@@ -250,9 +250,19 @@
     }
     const idx = indexOf(catalog);
     const raw = t.trim().split(' ');
-    // une marque qui est aussi un petit mot courant (« On ») : elle compte quand elle suit un article (« des on », « veste on »)
-    const brandWord = (w, i) => STOP.has(w) && w.length > 1 && i > 0 && idx.some((x) => x.brand.includes(w)) && (i === raw.length - 1 || /^(des|les|la|le|marque|de)$/.test(raw[i - 1])) && !/^(je|tu|il|elle|nous|vous|ils|qu|que|si|quand|comment)$/.test(raw[i - 1]);
-    const all = raw.filter((w, i) => w && (!STOP.has(w) || brandWord(w, i)) && (w.length > 1 || /\d/.test(w)));
+    // Une marque qui est aussi un petit mot courant (« On ») ne compte que dans deux cas sûrs, jamais ailleurs
+    // (« que fait-on ? », « là on fait comment », « c'est quoi on » restent des questions) :
+    //  - tous les autres mots du message sont des mots d'articles : « chaussures on », « on cloudmonster 3 » ;
+    //  - elle est demandée par son nom : « tu as des on ? », « je cherche la marque on ».
+    let brandStop = null;
+    const cands = raw.filter((w) => STOP.has(w) && w.length > 1 && !/^(des|de|du|la|le|les|un|une)$/.test(w) && idx.some((x) => x.brand.includes(w)));
+    if (cands.length === 1) {
+      const w = cands[0], rest = raw.filter((x) => x !== w && (x.length > 1 || /\d/.test(x)));
+      const wordsOnly = rest.length >= 1 && raw.filter((x) => x === w).length === 1 && rest.every((x) => !STOP.has(x) && !ASK.has(x) && idx.some((y) => has(y, x)));
+      const named = new RegExp(` (tu as|t as|vous avez|y a|il y a|avez vous|as tu|je cherche|cherche|vous vendez|tu vends) (des|du|les|la marque|de la marque) ${w} $`).test(t);
+      if (wordsOnly || named) brandStop = w;
+    }
+    const all = raw.filter((w) => w && (!STOP.has(w) || w === brandStop) && (w.length > 1 || /\d/.test(w)));
     const toks = all.filter((w) => !ASK.has(w));
     const known = [], unknown = [];
     // (une couleur ou un nombre absent des titres, « tn noires 43 », n'empêche pas la recherche)
