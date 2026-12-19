@@ -139,7 +139,15 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
 - Titres : nettoyés à chaque passage (`cleanTitle` : caractères pleine largeur « （NFC） » des vendeurs → « (NFC) »).
 - Chat bot (`#aide`) : `assets/bot.js` (réponses `BOT`, tournures `P` par identifiant, langage SMS `SMS`, politesse `TALK`,
   sujets écartés `ASIDE` → renvoi au groupe ; question floue → le bot propose 2-3 questions). Tests : `test/bot.test.mjs`
-  (ajouter un cas à chaque question mal comprise). Réponses validées par Vytoxx (coupons 485 € ≈ 500 €, un coupon par colis ;
+  (ajouter un cas à chaque question mal comprise). Depuis le 19/12/2026 : (1) recherche d'articles dans le chat (`find` :
+  « tu as des Jordan 4 ? », « doudoune Moncler », « c'est combien les TN ? » → jusqu'à 4 articles du site en petites cartes
+  `.bm-item` avec le prix LoveGoBuy ; app.js passe `state.articles` à `answer(texte, { catalog })` ; autres façons de dire
+  un article ou une marque dans `SYN` ; demandé mais absent du site → le bot le dit et renvoie vers le groupe ; une question
+  qui cite un article sans en chercher un, « combien pèse un pull », garde sa réponse : liste `NOT_FIND` du test) ;
+  (2) deux questions dans un message → deux réponses (`es`) ; (3) 300 questions neuves ajoutées au test. Mesure sur des
+  questions jamais vues : environ 6 sur 10 comprises avant, plus de 8 sur 10 après (pas 10 sur 10 : une question neuve mal
+  comprise s'ajoute au test, puis on corrige). Le bot ne dit rien de nouveau sur LoveGoBuy sans validation de Vytoxx ; seul
+  ajout du 19/12 : « la livraison n'est pas comprise dans le prix affiché » (déjà dit dans la réponse sur le paiement). Réponses validées par Vytoxx (coupons 485 € ≈ 500 €, un coupon par colis ;
   délais 3–7 j + 6–18 j ; prix optimaux 500 g–5 kg, le volume compte ; remboursement 8 j / 5 j, sur le solde ; stockage 60 j ;
   ligne la moins chère entre LoveGoBuy EU, DHL, DPD ; suivi : Colis › Détails › numéro de suivi, puis AfterShip en Europe). Jamais : taxe 2 €/article, 1.1, rep, Vinted, Hacoo, noms de helpers.
   Groupe de discussion : `chat` dans `assets/config.js` (t.me/LoveGoBuy_fr).

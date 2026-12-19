@@ -1,11 +1,15 @@
 // Tests du chat bot : des questions telles que les gens les écrivent (fautes, SMS, tournures variées)
-// et la réponse attendue. « ? id » = le bot doit demander en proposant au moins cette réponse.
+// et la réponse attendue. « ? id » = le bot doit demander en proposant au moins cette réponse ;
+// « a+b » = deux questions dans le même message, deux réponses. Les recherches d'articles sont testées plus bas (FIND).
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const window = { SITE: { coupon: '500 €' } };
 vm.runInNewContext(readFileSync(new URL('../assets/bot.js', import.meta.url), 'utf8'), { window });
-const { answer } = window.VXBOT;
+const { answer: ask } = window.VXBOT;
+// un petit catalogue fixe (vrais titres du site, décembre 2026) : le bot cherche dedans comme sur le site
+const catalog = JSON.parse(readFileSync(new URL('./fixtures/catalogue.json', import.meta.url), 'utf8'));
+const answer = (q) => ask(q, { catalog });
 
 const CASES = [
   // trouver un article
@@ -71,7 +75,78 @@ const CASES = [
   ['bonjour, combien de temps pour la livraison ?', 'delai'], ['est ce que les articles sont de bonne qualité', 'memephoto'],
   // hors sujet : pas de réponse au hasard
   ['quel temps fait-il à Paris', 'none'], ['tu aimes le foot', 'none'], ['asdfgh', 'none'], ['ma mère veut un cadeau pour noël', 'none'],
+
+  // ----- ajoutées le 19/12/2026 : 300 questions neuves écrites pour mesurer le bot (l'ancien en comprenait 6 sur 10) -----
+  // search
+  ['le lien marche pas', 'search'], ['le lien est mort', 'search'], ['article introuvable sur lovegobuy', 'search'], ['comment trouver un article qui est pas la', 'search'], ['vous pouvez ajouter les asics', 'search'], ['produit indisponible', 'search'],
+  // delai
+  ['ca arrive en combien de temps', 'delai'], ['c long ?', 'delai'], ['jle recois quand', 'delai'], ['ça prend cb de temps', 'delai'], ['livré en combien de jours', 'delai'], ['je serai livré quand', 'delai'], ['ca arrive avant noel ?', 'delai'], ['delais ?', 'delai'], ['combien de temps pour que ça arrive à l entrepot', 'delai'], ['temps d attente', 'delai'], ['3 semaines c est sur ?', 'delai'], ['ca met combien de temps a venir', 'delai'], ['je recois dans combien de temps', 'delai'], ['la livraison dure combien', 'delai'], ['pour quand je l aurai', 'delai'], ['wsh c quand que je recois', 'delai'], ['faut attendre combien de temps', 'delai'], ['commandé aujourd hui je l ai quand', 'delai'], ['c est rapide la livraison ?', 'delai'],
+  // suivi
+  ['comment je sais ou est mon colis', 'suivi'], ['il est ou mon colis', 'suivi'], ['j ai pas de numero de suivi', 'suivi'], ['comment tracker ma commande', 'suivi'], ['mon colis est ou la', 'suivi'], ['ou trouver le suivi', 'suivi'], ['ou j en suis avec mon colis', 'suivi'], ['comment avoir le numero de suivi', 'suivi'], ['je veux suivre ma commande', 'suivi'], ['j arrive pas a voir ou est mon colis', 'suivi'], ['le numero de suivi il est ou', 'suivi'], ['aftership marche pas', 'suivi'],
+  // bloque
+  ['mon colis est bloqué en chine', 'bloque'], ['ca fait 10 jours que ca bouge pas', 'bloque'], ['le suivi se met pas a jour', 'bloque'], ['mon colis est en transit depuis 1 semaine', 'bloque'], ['aucune nouvelle de mon colis', 'bloque'], ['ca fait 3 semaines j ai toujours rien recu', 'bloque'], ['mon colis est en retard', 'bloque'], ['mon colis est coincé', 'bloque'], ['ca fait 2 semaines que mon colis bouge plus', 'bloque'], ['pas de nouvelles depuis 6 jours', 'bloque'], ['le statut change pas', 'bloque'], ['mon colis n a pas bougé depuis lundi', 'bloque'],
+  // prixlivr
+  ['la livraison c est combien', 'prixlivr'], ['c est cher d envoyer', 'prixlivr'], ['cb pour envoyer une paire', 'prixlivr'], ['prix livraison pour 1kg', 'prixlivr'], ['frais d envoi ?', 'prixlivr'], ['ca coute combien en tout avec la livraison', 'prixlivr'], ['combien pese un pull', 'prixlivr'], ['la livraison est chère ?', 'prixlivr'], ['fdp ?', 'prixlivr'], ['combien d articles je peux mettre dans un colis', 'prixlivr'], ['combien coute l envoi d une doudoune', 'prixlivr'], ['frais de livraison pour 2 paires', 'prixlivr'], ['ca pese combien une veste', 'prixlivr'], ['c est combien la livraison pour la france', 'prixlivr'], ['c est combien pour envoyer 3 kg', 'prixlivr'], ['le prix de la livraison depend de quoi', 'prixlivr'], ['un tshirt ca pese combien', 'prixlivr'],
+  // coupons
+  ['livraison gratuite ?', 'coupons'], ['comment utiliser mes coupons', 'coupons'], ['ou sont mes coupons', 'coupons'], ['les 500 euros c est vrai ?', 'coupons'], ['j ai pas eu les coupons', 'coupons'], ['comment s inscrire', 'coupons'], ['c est quoi le code d invitation', 'coupons'], ['je peux payer mes articles avec les coupons ?', 'coupons'], ['les coupons marchent pas', 'coupons'], ['combien de coupons par colis', 'coupons'], ['t as un code de reduction', 'coupons'], ['le bonus de bienvenue', 'coupons'], ['comment recevoir les 500 euros', 'coupons'], ['ou je mets le coupon', 'coupons'], ['les coupons servent a quoi', 'coupons'], ['je me suis inscrit sans le lien', 'coupons'], ['les 485€ je les ai comment', 'coupons'], ['un coupon par colis c est ca ?', 'coupons'], ['ou trouver mes coupons sur l appli', 'coupons'], ['c est quoi le lien pour s inscrire', 'coupons'],
+  // essai
+  ['c koi le rehearsal', 'essai'], ['a quoi sert le colis d essai', 'essai'], ['comment connaitre le prix exact de la livraison avant de payer', 'essai'], ['faut prendre le vacuum ?', 'essai'], ['comment reduire le volume de mon colis', 'essai'], ['le colis d essai c est obligatoire ?', 'essai'], ['je dois faire le rehearsal ?', 'essai'], ['le vacuum pack c est quoi', 'essai'], ['comment savoir le poids exact de mon colis', 'essai'],
+  // rembours
+  ['je veux etre remboursé', 'rembours'], ['comment annuler', 'rembours'], ['on peut retourner un article ?', 'rembours'], ['jpeux me faire rembourser si ca me plait pas', 'rembours'], ['le remboursement prend combien de temps', 'rembours'], ['l argent revient ou', 'rembours'], ['le vendeur envoie pas', 'rembours'], ['comment renvoyer un article', 'rembours'], ['j ai pas recu mon remboursement', 'rembours'], ['je me suis trompé d article je peux annuler', 'rembours'], ['delai de remboursement', 'rembours'], ['je peux recuperer mon argent', 'rembours'], ['je voudrais annuler un article', 'rembours'], ['on me rembourse sur ma carte ?', 'rembours'], ['le vendeur n a toujours pas envoyé', 'rembours'], ['je veux retourner mon colis', 'rembours'],
+  // qc
+  ['c est quoi les qc', 'qc'], ['quand j aurai les photos', 'qc'], ['ou voir les photos de mon article', 'qc'], ['les photos qc sont pas arrivées', 'qc'], ['c koi qc', 'qc'], ['on recoit des photos avant l envoi ?', 'qc'], ['les qc c est quoi', 'qc'], ['j ai pas de photos de mon article', 'qc'], ['pas recu les qc', 'qc'], ['les photos de l entrepot arrivent quand', 'qc'],
+  // message
+  ['need to recharge', 'message'], ['on me demande de repayer', 'message'], ['c est ecrit apply cancel', 'message'], ['colis fermé ca veut dire quoi', 'message'], ['pk je dois payer un supplement', 'message'], ['y a marqué need to recharge', 'message'], ['pourquoi mon colis est fermé', 'message'], ['il me demande de recharger', 'message'], ['apply cancel c est quoi', 'message'],
+  // fiable
+  ['c est fiable ?', 'fiable'], ['c une arnaque ou pas', 'fiable'], ['je vais pas me faire arnaquer ?', 'fiable'], ['c est legit ?', 'fiable'], ['lovegobuy c quoi', 'fiable'], ['ca marche vraiment ?', 'fiable'], ['j ai peur de me faire avoir', 'fiable'], ['c est safe ?', 'fiable'], ['vous etes fiable ?', 'fiable'], ['des gens ont deja recu ?', 'fiable'], ['c est fiable lovegobuy ?', 'fiable'], ['on peut faire confiance a ce site', 'fiable'], ['qui a deja commandé ?', 'fiable'], ['c est sérieux lovegobuy ?', 'fiable'], ['c est pas une arnaque j espere', 'fiable'], ['il y a des avis ?', 'fiable'],
+  // ligne
+  ['je prends quelle ligne', 'ligne'], ['dhl c mieux ?', 'ligne'], ['quelle livraison choisir', 'ligne'], ['c est quoi la meilleure ligne pour la france', 'ligne'], ['quel mode d envoi', 'ligne'], ['dpd ou lovegobuy eu', 'ligne'], ['c est quoi la ligne la moins chere', 'ligne'], ['lovegobuy eu ou dhl', 'ligne'], ['quel transporteur est le mieux', 'ligne'],
+  // taille
+  ['je fais du M je prends quoi', 'taille'], ['ca taille grand ?', 'taille'], ['comment choisir ma taille', 'taille'], ['je chausse du 43', 'taille'], ['les tailles sont chinoises ?', 'taille'], ['faut prendre une taille au dessus ?', 'taille'], ['quelle pointure prendre', 'taille'], ['je mets du L en france', 'taille'], ['ca taille comment', 'taille'], ['je prends ma taille habituelle ?', 'taille'], ['du 44 ca correspond a quoi', 'taille'],
+  // stockage
+  ['je peux laisser mes articles combien de temps', 'stockage'], ['c est payant de laisser a l entrepot', 'stockage'], ['je peux grouper plusieurs commandes', 'stockage'], ['je peux attendre d avoir tout recu', 'stockage'], ['combien de jours de stockage gratuit', 'stockage'], ['mes articles peuvent rester combien de temps a l entrepot', 'stockage'], ['au bout de combien de temps mon article repart', 'stockage'], ['le stockage est payant ?', 'stockage'],
+  // contact
+  ['j ai recu le mauvais article', 'contact'], ['mon article est abimé', 'contact'], ['il manque un truc dans mon colis', 'contact'], ['comment parler au support', 'contact'], ['y a un numero de telephone ?', 'contact'], ['mon colis est arrivé ouvert', 'contact'], ['je veux faire une reclamation', 'contact'], ['mon article est cassé', 'contact'], ['j ai recu la mauvaise taille', 'contact'], ['comment joindre lovegobuy', 'contact'], ['article défectueux', 'contact'], ['ils se sont trompés de couleur', 'contact'], ['comment ouvrir un ticket', 'contact'],
+  // talk
+  ['j ai un souci', 'talk'], ['wesh', 'talk'], ['merci bg', 'talk'], ['ok', 'talk'], ['t es une ia ?', 'talk'], ['slt ca va', 'talk'], ['mdr', 'talk'], ['ah ok je vois', 'talk'], ['bonne soirée', 'talk'], ['au revoir', 'talk'], ['merci frero', 'talk'], ['ok top merci', 'talk'], ['bonne journée', 'talk'], ['salut le bot', 'talk'], ['lol', 'talk'], ['d accord je comprends', 'talk'], ['merci beaucoup bonne soirée', 'talk'], ['top merci frr', 'talk'], ['coucou', 'talk'], ['tu es un humain ?', 'talk'],
+  // commander
+  ['comment on fait', 'commander'], ['j ai jamais commandé comment ca marche', 'commander'], ['comment acheter', 'commander'], ['c est quoi les etapes', 'commander'], ['je sais pas comment faire', 'commander'], ['explique moi comment commander', 'commander'], ['mon article est a l entrepot je fais quoi', 'commander'], ['comment envoyer mon colis', 'commander'], ['y a un tuto ?', 'commander'], ['je comprends rien', 'commander'], ['on commande sur le site ?', 'commander'], ['comment passer ma premiere commande', 'commander'], ['je suis nouveau comment ca marche', 'commander'], ['comment j achete un article', 'commander'], ['c est quoi les etapes pour commander', 'commander'], ['je debute comment on commande', 'commander'], ['c est quoi la marche a suivre', 'commander'], ['une fois a l entrepot je fais quoi', 'commander'],
+  // memephoto
+  ['c est de la bonne qualité ?', 'memephoto'], ['les photos c est les vrais articles ?', 'memephoto'], ['ca ressemble a la photo ?', 'memephoto'], ['la qualité est comment', 'memephoto'], ['la qualité est bonne ?', 'memephoto'], ['c est comme sur les photos ?', 'memephoto'], ['les articles sont conformes aux photos ?', 'memephoto'], ['c est de la bonne qualité ou pas', 'memephoto'],
+  // payer
+  ['je peux payer en plusieurs fois', 'payer'], ['ca accepte paypal ?', 'payer'], ['on paye comment', 'payer'], ['je paie quand la livraison', 'payer'], ['apple pay ca marche ?', 'payer'], ['ma carte est refusée', 'payer'], ['paiement refusé', 'payer'], ['quels moyens de paiement', 'payer'], ['je peux payer avec ma carte', 'payer'], ['on peut payer par paypal', 'payer'], ['quand est ce qu on paye la livraison', 'payer'],
+  // prixsite
+  ['pourquoi le prix est pas le meme sur lovegobuy', 'prixsite'], ['le prix est en euros ?', 'prixsite'], ['c est le prix avec la livraison ?', 'prixsite'], ['les prix sont a jour ?', 'prixsite'], ['pk c est si pas cher', 'prixsite'], ['le prix a augmenté sur lovegobuy', 'prixsite'], ['le prix c est en euro ou en yuan', 'prixsite'], ['la livraison est comprise dans le prix ?', 'prixsite'], ['le prix du site est pas le meme que sur lovegobuy', 'prixsite'], ['les prix sont en yuan ?', 'prixsite'],
+  // separer
+  ['je peux mettre des ecouteurs avec des habits', 'separer'], ['un parfum dans le colis c est possible', 'separer'], ['pourquoi faire plusieurs colis', 'separer'], ['je peux envoyer une montre avec', 'separer'], ['je peux mettre des airpods avec mes vetements', 'separer'], ['pourquoi separer les bijoux', 'separer'], ['je peux mettre une enceinte avec mes habits', 'separer'], ['pourquoi pas melanger electronique et vetements', 'separer'],
+  // ecran
+  ['comment avoir le site en appli', 'ecran'], ['mettre le site sur mon iphone', 'ecran'], ['y a une application ?', 'ecran'], ['ajouter le site a l ecran d accueil', 'ecran'], ['comment installer le site', 'ecran'], ['mettre le site sur l ecran d accueil android', 'ecran'], ['comment telecharger l appli du site', 'ecran'],
+  // douane
+  ['et la douane ?', 'douane'], ['mon colis a ete saisi', 'douane'], ['si la douane prend mon colis', 'douane'], ['mon colis est perdu', 'douane'], ['y a une assurance ?', 'douane'], ['la douane peut saisir mon colis ?', 'douane'], ['que se passe t il si mon colis est perdu', 'douane'], ['le colis est assuré ?', 'douane'], ['si mon colis est saisi je suis remboursé ?', 'douane'],
+  // aside
+  ['c est des fakes ?', 'aside'], ['c est des vrais ?', 'aside'], ['c est légal ?', 'aside'], ['faut payer la tva ?', 'aside'], ['c est de la contrefaçon', 'aside'], ['c est original ?', 'aside'], ['c est authentique ?', 'aside'], ['c est du vrai ou du faux', 'aside'], ['c est des repliques ?', 'aside'], ['je dois payer des taxes a la reception', 'aside'], ['c est légal de commander ?', 'aside'], ['c est des contrefaçons ?', 'aside'], ['c est mieux que hacoo ?', 'aside'], ['y a des frais de douane ?', 'aside'],
+  // none
+  ['tu connais messi', 'none'], ['quelle heure il est', 'none'], ['raconte une blague', 'none'], ['aaaaa', 'none'], ['je t aime', 'none'], ['tu vends de la drogue', 'none'], ['tu fais quoi dans la vie', 'none'], ['donne moi la recette des crepes', 'none'], ['psg ou om', 'none'], ['zzzz', 'none'], ['il fait beau', 'none'], ['qui est vytoxx', 'none'], ['c est qui le meilleur rappeur', 'none'], ['tu peux me preter 10 euros', 'none'], ['blablabla', 'none'],
+  // +
+  ['combien de temps et combien coute la livraison ?', 'delai+prixlivr'], ['comment commander et comment payer', 'commander+payer'], ['c est fiable ? et ca arrive en combien de temps ?', 'fiable+delai'], ['bonjour, comment avoir les coupons et quelle ligne choisir ?', 'coupons+ligne'],
+  // ?
+  ['bloqué a la douane depuis 4 jours', '? bloque'], ['plus de mise a jour du suivi', '? suivi'],
+
 ];
+
+// recherche d'un article du site : [question, mots retenus, nombre d'articles trouvés dans le catalogue de test, début d'un titre attendu]
+// nombre 0 = demandé clairement mais absent du site : le bot le dit et renvoie vers le groupe
+const FIND = [
+  ['doudoune moncler', 'doudoune moncler', 2, 'Doudoune Moncler'], ['tu as des jordan ?', 'jordan', 1, 'Travis Scott'], ['vous avez des ralph lauren ?', 'ralph lauren', 4, ''],
+  ['je cherche des baskets', 'baskets', 19, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
+  ['prix des airpods', 'airpods', 2, 'Apple AirPods'], ['nike tech', 'nike tech', 5, ''], ['t as des sacoches ?', 'sacoches', 2, 'Sacs'], ['tu as le lien de la veste stone island', 'veste stone island', 6, ''],
+  ['vous avez le lien des air force ?', 'air force', 2, ''], ['montre moi les ensembles nike', 'ensembles nike', 3, 'Ensemble Nike Trail'], ['y a des uggs ?', 'uggs', 2, ''], ['monclair', 'monclair', 3, ''],
+  ['vous avez la ps5 ?', 'ps5', 0, ''], ['je cherche des converse', 'converse', 0, ''], ['tu as des lunettes de soleil cartier', 'lunettes soleil cartier', 0, ''],
+];
+// ces questions parlent d'un article mais ne sont PAS une recherche : la réponse habituelle doit rester
+const NOT_FIND = ['combien pèse une paire de chaussures', 'combien je vais payer pour 3 pulls', 'je peux mettre un parfum avec mes vêtements', 'je veux commander les nike du site', 'quelle taille je prends',
+  'combien coute l envoi d une doudoune', 'je peux mettre des airpods avec mes vetements', 'il y a une appli du site ?', 'vous avez un code promo ?', 'y a un tuto ?', 'tu aimes le foot', 'ça taille petit ?'];
+
 
 let ok = 0;
 const fails = [];
@@ -81,9 +156,21 @@ for (const [q, want] of CASES) {
   if (!r || r.none) got = 'none';
   else if (r.talk) got = /groupe de discussion<\/b> : on te/.test(r.talk) ? 'aside' : 'talk';
   else if (r.pick) got = '? ' + r.pick.map((e) => e.id).join(',');
+  else if (r.es) got = r.es.map((e) => e.id).join('+');
   else got = r.e.id;
   const pass = want === '?' ? got.startsWith('?') : want.startsWith('? ') ? got.startsWith('?') && got.includes(want.slice(2)) : got === want;
   if (pass) ok++; else fails.push(`  « ${q} » → ${got} (attendu ${want})`);
 }
 console.log(`chat bot : ${ok}/${CASES.length} questions bien comprises`);
+if (fails.length) { console.log(fails.join('\n')); process.exit(1); }
+
+let found = 0;
+for (const [q, query, n, title] of FIND) {
+  const r = answer(q);
+  const good = n === 0 ? r && r.missing === query && r.e.id === 'search' && r.e.a.includes(query)
+    : r && r.items && r.query === query && r.total === n && r.items.length === Math.min(n, 4) && r.items.some((a) => a.title.startsWith(title));
+  if (good) found++; else fails.push(`  « ${q} » → ${r && r.items ? `${r.total} article(s) [${r.query}] ${r.items.map((a) => a.title).join(' | ')}` : r && r.missing ? `introuvable [${r.missing}]` : JSON.stringify(r && (r.e ? r.e.id : r)).slice(0, 80)} (attendu ${n} pour « ${query} »)`);
+}
+for (const q of NOT_FIND) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  « ${q} » ne doit pas lancer une recherche d'article (${r.query || r.missing})`); else found++; }
+console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length} recherches d'articles correctes`);
 if (fails.length) { console.log(fails.join('\n')); process.exit(1); }

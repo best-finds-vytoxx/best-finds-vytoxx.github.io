@@ -707,7 +707,23 @@
     };
     // la réponse du bot : réponse sûre, question pour préciser, petite phrase, ou « je ne sais pas »
     const NONE = "Je ne suis pas sûr d'avoir compris. Essaie de reformuler en quelques mots (par exemple « délai de livraison »), choisis une question ci-dessous, ou pose-la sur le groupe de discussion.";
+    // articles du site trouvés par le bot (« tu as des Jordan 4 ? ») : petites cartes à toucher, prix LoveGoBuy compris
+    const itemsHtml = (r) => {
+      const more = r.total - r.items.length;
+      const intro = r.partial ? `Je n'ai pas exactement « <b>${esc(r.query)}</b> », mais voici ce qui s'en rapproche le plus sur le site :`
+        : r.total === 1 ? `J'ai trouvé cet article sur le site pour « <b>${esc(r.query)}</b> » :`
+        : `J'ai trouvé <b>${r.total} articles</b> sur le site pour « <b>${esc(r.query)}</b> »${more > 0 ? `. Voici les ${r.items.length} plus récents` : ''} :`;
+      const cards = r.items.map((a) => `<a class="bm-item" href="#article-${a.id}">${img(a.cover ? small(a) : bestPhoto(a), '', a.cover ? 'is-cut' : '')}<span class="bm-it"><b>${esc(a.title)}</b><span>${esc([priceOf(a) ? eur(priceOf(a).eur) : null, a.brand || a.category].filter(Boolean).join(' · '))}</span></span></a>`).join('');
+      // le bouton n'ouvre la recherche du site avec ces mots que si elle trouve aussi quelque chose
+      const q = fold(r.query).split(/\s+/).filter(Boolean);
+      const same = state.articles.filter((a) => { const hay = fold(`${a.title} ${a.brand} ${a.category}`); return q.every((w) => hay.includes(w)); }).length;
+      const all = more > 0 ? `<div class="bm-acts"><button type="button" class="bm-act" data-find="${same ? esc(r.query) : ''}">${icon.search} ${same ? `Voir les ${same} articles` : 'Chercher sur le site'}</button></div>` : '';
+      return `${intro}<div class="bm-items">${cards}</div>${all}${more > 0 ? '' : `<span class="bm-note">Touche un article pour voir ses photos et son lien LoveGoBuy.</span>`}`;
+    };
     const botSay = (r) => {
+      if (r && r.items) { const html = itemsHtml(r); bubble('bot', html); return { html }; }
+      // deux questions dans le même message : une bulle par réponse
+      if (r && r.es) return r.es.map((e) => { bubble('bot', e.a, e.act); return { html: e.a, act: e.act }; });
       if (r && r.e) { bubble('bot', r.e.a, r.e.act); return { html: r.e.a, act: r.e.act }; }
       if (r && r.talk) { bubble('bot', r.talk, r.act); return { html: r.talk, act: r.act }; }
       if (r && r.pick) {
@@ -725,22 +741,24 @@
       stat('q');
       const typing = bubble('bot', '<span class="bm-typing"><i></i><i></i><i></i></span>');
       const hit = BOT.find((x) => x.q === text);
-      const r = hit ? { e: hit } : (window.VXBOT ? window.VXBOT.answer(text) : null);
+      const r = hit ? { e: hit } : (window.VXBOT ? window.VXBOT.answer(text, { catalog: state.articles }) : null);
       setTimeout(() => {
         typing.remove();
         const out = botSay(r);
-        if (r && r.e) asked.add(r.e);
-        botLog.push(['bot', out]);
+        if (r && r.e) (r.es || [r.e]).forEach((e) => asked.add(BOT.find((x) => x.id === e.id) || e));
+        [].concat(out).forEach((o) => botLog.push(['bot', o]));
         showSugg([...asked], r && (r.pick || r.near));
       }, 550 + Math.random() * 350);
     };
     // la conversation est gardée tant que la page n'est pas rechargée
     if (botLog.length) botLog.forEach(([who, x]) => (who === 'me' ? bubble('me', esc(x)) : bubble('bot', x.html, x.act)));
-    else bubble('bot', `Salut 👋 Je réponds aux questions sur la commande LoveGoBuy : trouver un article, délais, livraison, coupons, remboursement… Touche une question ci-dessous ou écris la tienne.`);
+    else bubble('bot', `Salut 👋 Je réponds aux questions sur la commande LoveGoBuy (délais, livraison, coupons, remboursement…) et je peux chercher un article du site pour toi : écris par exemple « doudoune Moncler ». Touche une question ci-dessous ou écris la tienne.`);
     showSugg();
     sugg.addEventListener('click', (ev) => { const b = ev.target.closest('[data-q]'); if (b) ask(b.dataset.q); });
     feed.addEventListener('click', (ev) => {
       const q = ev.target.closest('[data-q]'); if (q) { ask(q.dataset.q); return; }
+      const f = ev.target.closest('[data-find]');
+      if (f) { state.q = f.dataset.find; state.cat = 'Tous'; state.brand = ''; catScroll = 0; location.hash = 'catalogue'; if (!f.dataset.find) setTimeout(() => document.getElementById('q')?.focus(), 350); return; }
       const b = ev.target.closest('[data-act]'); if (b) ACTS[b.dataset.act][1]();
     });
     form.addEventListener('submit', (ev) => { ev.preventDefault(); ask(input.value); input.value = ''; });
