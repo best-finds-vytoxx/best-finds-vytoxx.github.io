@@ -34,6 +34,7 @@
 {"id": 5866, "title": "Doudoune Stone Island Hooded Down Puffer", "brand": "Stone Island", "category": "Hauts"},
 {"id": 5858, "title": "Pull Stone Island Waffle Knit Crewneck", "brand": "Stone Island", "category": "Hauts"},
 {"id": 5798, "title": "Enceinte JBL Go5", "brand": "JBL", "category": "Électronique"},
+{"id": 5746, "title": "Bague Hermès Kelly Ring", "brand": "Hermès", "category": "Autres"},
 {"id": 5740, "title": "Portefeuille pliant Goyard Saint-Marc", "brand": "Goyard", "category": "Autres"},
 {"id": 5718, "title": "Caleçons boxers Under Armour", "brand": "Under Armour", "category": "Bas"},
 {"id": 5710, "title": "Caleçons boxers Polo Ralph Lauren", "brand": "Ralph Lauren", "category": "Bas"},
@@ -69,6 +70,8 @@
 {"id": 4862, "title": "Ensemble de sport ASICS", "brand": "Asics", "category": "Ensembles"},
 {"id": 4829, "title": "Porte-cartes Goyard", "brand": "Goyard", "category": "Autres"},
 {"id": 4805, "title": "Maillot de foot 2627", "brand": null, "category": "Hauts"},
+{"id": 4787, "title": "Ermenegildo Zegna Triple Stitch", "brand": "Ermenegildo Zegna", "category": "Chaussures"},
+{"id": 4779, "title": "Sneakers Replica Maison Margiela", "brand": "Maison Margiela", "category": "Chaussures"},
 {"id": 4698, "title": "Fear of God Essentials 1977", "brand": "Fear of God", "category": "Ensembles"},
 {"id": 4677, "title": "Carte porte-cartes Loewe", "brand": "Loewe", "category": "Autres"},
 {"id": 4646, "title": "Nike 2-piece sportswear set", "brand": "Nike", "category": "Ensembles"},
@@ -89,5 +92,6 @@
 {"id": 3705, "title": "Sacs Dior", "brand": "Dior", "category": "Autres"},
 {"id": 3693, "title": "Yeezy 500", "brand": "Yeezy", "category": "Chaussures"},
 {"id": 3570, "title": "Bracelet Lacoste", "brand": "Lacoste", "category": "Autres"},
-{"id": 3445, "title": "Sacs Gucci", "brand": "Gucci", "category": "Autres"}
+{"id": 3445, "title": "Sacs Gucci", "brand": "Gucci", "category": "Autres"},
+{"id": 3264, "title": "Swatch x audemar pocket watch", "brand": "Audemars Piguet", "category": "Autres"}
 ]

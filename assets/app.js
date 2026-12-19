@@ -209,7 +209,7 @@
   menuBtn.addEventListener('click', openMenu);
   drawer.addEventListener('click', (e) => {
     const c = e.target.closest('[data-cat]');
-    if (c) { state.cat = c.dataset.cat; state.q = ''; state.brand = ''; catScroll = 0; if (location.hash === '#catalogue') route(); }
+    if (c) { state.cat = c.dataset.cat; state.q = ''; state.only = null; state.brand = ''; catScroll = 0; if (location.hash === '#catalogue') route(); }
     if (e.target.closest('[data-dx]')) closeMenu();
   });
   document.getElementById('dr-promo').addEventListener('click', () => { closeMenu(); setTimeout(() => openPromo(), 120); });
@@ -386,6 +386,7 @@
     const list = state.articles.filter((a) => {
       if (state.cat !== 'Tous' && a.category !== state.cat) return false;
       if (state.brand && a.brand !== state.brand) return false;
+      if (state.only) return state.only.has(a.id); // articles trouvés par le chat bot (il connaît les pluriels et les synonymes)
       if (!q.length) return true;
       const hay = fold(`${a.title} ${a.brand} ${a.category}`);
       return q.every((w) => hay.includes(w));
@@ -524,7 +525,7 @@
       </section>` : ''}`;
 
     reveal();
-    view.querySelector('#see-top')?.addEventListener('click', () => { state.sort = 'top'; state.cat = 'Tous'; state.q = ''; state.brand = ''; catScroll = 0; });
+    view.querySelector('#see-top')?.addEventListener('click', () => { state.sort = 'top'; state.cat = 'Tous'; state.q = ''; state.only = null; state.brand = ''; catScroll = 0; });
     // Tuile « Chaussures » : chaque photo est recadrée au plus près de la chaussure (zone non transparente) puis affichée
     // entière ; sans cela une botte haute est coupée par la bande large de la tuile
     view.querySelectorAll('.cat-shoes .cat-pic img').forEach((el) => {
@@ -546,7 +547,7 @@
       if (el.complete) fit(); else el.addEventListener('load', fit, { once: true });
     });
     view.querySelectorAll('.cat-tile').forEach((b) => b.addEventListener('click', () => {
-      state.cat = b.dataset.c; state.q = ''; state.brand = ''; catScroll = 0;
+      state.cat = b.dataset.c; state.q = ''; state.only = null; state.brand = ''; catScroll = 0;
       location.hash = 'catalogue';
     }));
   }
@@ -673,7 +674,7 @@
     promo: [`${icon.gift} Récupérer mes ${coupon}`, () => openPromo()],
     tuto: [`${icon.play} Voir le tuto pour commander`, () => { location.hash = 'tuto'; }],
     ecran: [`${icon.phone} Voir le tuto`, () => { location.hash = 'ecran'; }],
-    search: [`${icon.search} Chercher sur le site`, () => { location.hash = 'catalogue'; setTimeout(() => document.getElementById('q')?.focus(), 350); }],
+    search: [`${icon.search} Chercher sur le site`, () => { state.q = ''; state.only = null; state.cat = 'Tous'; state.brand = ''; location.hash = 'catalogue'; setTimeout(() => document.getElementById('q')?.focus(), 350); }],
     aftership: [`${icon.out} Ouvrir AfterShip`, () => window.open('https://www.aftership.com/', '_blank', 'noopener')],
     group: [`${icon.tg} Ouvrir le groupe`, () => window.open(S.chat || S.telegram, '_blank', 'noopener')],
   };
@@ -692,12 +693,13 @@
         </form>
       </section>`;
     const feed = view.querySelector('#bot-feed'), sugg = view.querySelector('#bot-sugg'), form = view.querySelector('#bot-form'), input = view.querySelector('#bot-in');
+    let quiet = false; // pendant qu'une réponse en plusieurs bulles s'affiche, un seul défilement à la fin
     const bubble = (who, html, act) => {
       const d = document.createElement('div');
       d.className = `bm bm-${who}`;
       d.innerHTML = `${who === 'bot' ? `<img class="bm-av" src="${IMG.logo}" alt="">` : ''}<div class="bm-b"><div>${html}</div>${act ? `<div class="bm-acts">${[].concat(act).map((x) => `<button type="button" class="bm-act" data-act="${x}">${ACTS[x][0]}</button>`).join('')}</div>` : ''}</div>`;
       feed.appendChild(d);
-      d.scrollIntoView({ block: 'end', behavior: 'smooth' });
+      if (!quiet) d.scrollIntoView({ block: 'end', behavior: 'smooth' });
       return d;
     };
     // les suggestions : d'abord celles qui se rapprochent de la question, puis les plus posées
@@ -708,20 +710,22 @@
     // la réponse du bot : réponse sûre, question pour préciser, petite phrase, ou « je ne sais pas »
     const NONE = "Je ne suis pas sûr d'avoir compris. Essaie de reformuler en quelques mots (par exemple « délai de livraison »), choisis une question ci-dessous, ou pose-la sur le groupe de discussion.";
     // articles du site trouvés par le bot (« tu as des Jordan 4 ? ») : petites cartes à toucher, prix LoveGoBuy compris
+    const byId = (id) => state.articles.find((a) => a.id === id);
     const itemsHtml = (r) => {
       const more = r.total - r.items.length;
-      const intro = r.partial ? `Je n'ai pas exactement « <b>${esc(r.query)}</b> », mais voici ce qui s'en rapproche le plus sur le site :`
+      const order = r.cheap ? 'les moins chers' : 'les plus récents';
+      const intro = r.latest ? 'Voici les derniers articles arrivés sur le site :' : r.cheapest ? 'Voici les articles les moins chers du site en ce moment :'
+        : r.partial ? `Je n'ai pas exactement « <b>${esc(r.query)}</b> » sur le site. Voici ce qui s'en rapproche le plus :`
         : r.total === 1 ? `J'ai trouvé cet article sur le site pour « <b>${esc(r.query)}</b> » :`
-        : `J'ai trouvé <b>${r.total} articles</b> sur le site pour « <b>${esc(r.query)}</b> »${more > 0 ? `. Voici les ${r.items.length} plus récents` : ''} :`;
-      const cards = r.items.map((a) => `<a class="bm-item" href="#article-${a.id}">${img(a.cover ? small(a) : bestPhoto(a), '', a.cover ? 'is-cut' : '')}<span class="bm-it"><b>${esc(a.title)}</b><span>${esc([priceOf(a) ? eur(priceOf(a).eur) : null, a.brand || a.category].filter(Boolean).join(' · '))}</span></span></a>`).join('');
-      // le bouton n'ouvre la recherche du site avec ces mots que si elle trouve aussi quelque chose
-      const q = fold(r.query).split(/\s+/).filter(Boolean);
-      const same = state.articles.filter((a) => { const hay = fold(`${a.title} ${a.brand} ${a.category}`); return q.every((w) => hay.includes(w)); }).length;
-      const all = more > 0 ? `<div class="bm-acts"><button type="button" class="bm-act" data-find="${same ? esc(r.query) : ''}">${icon.search} ${same ? `Voir les ${same} articles` : 'Chercher sur le site'}</button></div>` : '';
+        : `J'ai trouvé <b>${r.total} articles</b> sur le site pour « <b>${esc(r.query)}</b> »${more > 0 ? `. Voici ${order}` : r.cheap ? ', du moins cher au plus cher' : ''} :`;
+      const cards = r.items.map((x) => byId(x.id)).filter(Boolean).map((a) => `<a class="bm-item" href="#article-${a.id}">${img(a.cover ? small(a) : bestPhoto(a), '', a.cover ? 'is-cut' : '')}<span class="bm-it"><b>${esc(a.title)}</b><span>${esc([priceOf(a) ? eur(priceOf(a).eur) : null, a.brand || a.category].filter(Boolean).join(' · '))}</span></span></a>`).join('');
+      // le bouton ouvre le catalogue sur exactement ces articles (même nombre que celui annoncé)
+      const all = more > 0 ? `<div class="bm-acts"><button type="button" class="bm-act" data-find="${esc(r.query)}" data-ids="${r.ids.join(',')}">${icon.search} Voir les ${r.total} articles</button></div>` : '';
       return `${intro}<div class="bm-items">${cards}</div>${all}${more > 0 ? '' : `<span class="bm-note">Touche un article pour voir ses photos et son lien LoveGoBuy.</span>`}`;
     };
     const botSay = (r) => {
-      if (r && r.items) { const html = itemsHtml(r); bubble('bot', html); return { html }; }
+      // articles trouvés, puis la réponse à l'autre question du message s'il y en a une (« … et c'est combien la livraison ? »)
+      if (r && r.items) { const html = itemsHtml(r); bubble('bot', html); return [{ html }, ...(r.then || []).map((e) => { bubble('bot', e.a, e.act); return { html: e.a, act: e.act }; })]; }
       // deux questions dans le même message : une bulle par réponse
       if (r && r.es) return r.es.map((e) => { bubble('bot', e.a, e.act); return { html: e.a, act: e.act }; });
       if (r && r.e) { bubble('bot', r.e.a, r.e.act); return { html: r.e.a, act: r.e.act }; }
@@ -733,6 +737,8 @@
       bubble('bot', NONE, 'group'); return { html: NONE, act: 'group' };
     };
     const asked = new Set();
+    // ce que le bot sait des articles : titre, marque, catégorie et prix LoveGoBuy (pour « le moins cher »)
+    const botCatalog = () => { if (botCatalog.from !== state.articles) { botCatalog.from = state.articles; botCatalog.list = state.articles.map((a) => ({ id: a.id, title: a.title, brand: a.brand, category: a.category, eur: priceOf(a)?.eur })); } return botCatalog.list; };
     const ask = (text) => {
       text = String(text || '').trim();
       if (!text) return;
@@ -741,24 +747,33 @@
       stat('q');
       const typing = bubble('bot', '<span class="bm-typing"><i></i><i></i><i></i></span>');
       const hit = BOT.find((x) => x.q === text);
-      const r = hit ? { e: hit } : (window.VXBOT ? window.VXBOT.answer(text, { catalog: state.articles }) : null);
+      const r = hit ? { e: hit } : (window.VXBOT ? window.VXBOT.answer(text, { catalog: botCatalog() }) : null);
       setTimeout(() => {
         typing.remove();
+        const before = feed.lastElementChild;
+        quiet = true;
         const out = botSay(r);
-        if (r && r.e) (r.es || [r.e]).forEach((e) => asked.add(BOT.find((x) => x.id === e.id) || e));
+        quiet = false;
+        // réponse plus haute que la place libre (petit écran, deux réponses) : on montre son début, sinon sa fin
+        const first = before ? before.nextElementSibling : feed.firstElementChild, last = feed.lastElementChild;
+        const room = form.getBoundingClientRect().top - Math.max(0, document.querySelector('.top')?.getBoundingClientRect().bottom || 0) - 16;
+        if (first && last.getBoundingClientRect().bottom - first.getBoundingClientRect().top > room) first.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        else last?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+        if (r && r.e) [...(r.es || [r.e]), ...(r.then || [])].forEach((e) => asked.add(BOT.find((x) => x.id === e.id) || e));
         [].concat(out).forEach((o) => botLog.push(['bot', o]));
         showSugg([...asked], r && (r.pick || r.near));
       }, 550 + Math.random() * 350);
     };
-    // la conversation est gardée tant que la page n'est pas rechargée
-    if (botLog.length) botLog.forEach(([who, x]) => (who === 'me' ? bubble('me', esc(x)) : bubble('bot', x.html, x.act)));
-    else bubble('bot', `Salut 👋 Je réponds aux questions sur la commande LoveGoBuy (délais, livraison, coupons, remboursement…) et je peux chercher un article du site pour toi : écris par exemple « doudoune Moncler ». Touche une question ci-dessous ou écris la tienne.`);
+    // la conversation est gardée tant que la page n'est pas rechargée ; au retour d'une fiche, on revient à la dernière réponse
+    bubble('bot', `Salut 👋 Je réponds aux questions sur la commande LoveGoBuy (délais, livraison, coupons, remboursement…) et je peux chercher un article du site pour toi : écris par exemple « doudoune Moncler ». Touche une question ci-dessous ou écris la tienne.`);
+    botLog.forEach(([who, x]) => (who === 'me' ? bubble('me', esc(x)) : bubble('bot', x.html, x.act)));
+    if (botLog.length) requestAnimationFrame(() => feed.lastElementChild?.scrollIntoView({ block: 'end' }));
     showSugg();
     sugg.addEventListener('click', (ev) => { const b = ev.target.closest('[data-q]'); if (b) ask(b.dataset.q); });
     feed.addEventListener('click', (ev) => {
       const q = ev.target.closest('[data-q]'); if (q) { ask(q.dataset.q); return; }
       const f = ev.target.closest('[data-find]');
-      if (f) { state.q = f.dataset.find; state.cat = 'Tous'; state.brand = ''; catScroll = 0; location.hash = 'catalogue'; if (!f.dataset.find) setTimeout(() => document.getElementById('q')?.focus(), 350); return; }
+      if (f) { state.q = f.dataset.find; state.only = new Set(f.dataset.ids.split(',').map(Number)); state.cat = 'Tous'; state.brand = ''; catScroll = 0; location.hash = 'catalogue'; return; }
       const b = ev.target.closest('[data-act]'); if (b) ACTS[b.dataset.act][1]();
     });
     form.addEventListener('submit', (ev) => { ev.preventDefault(); ask(input.value); input.value = ''; });
@@ -918,13 +933,13 @@
         : arts.length
           ? `<div class="empty" style="grid-column:1/-1"><b>Aucun article trouvé</b><span>Essaie un autre mot ou retire un filtre.</span><button class="btn-ghost" id="reset" type="button">Tout afficher</button></div>`
           : `<div class="empty" style="grid-column:1/-1"><b>Les articles arrivent</b><span>Le site lit le canal toutes les 15 minutes. Les premiers articles apparaîtront ici après la première mise à jour.</span></div>`;
-      grid.querySelector('#reset')?.addEventListener('click', () => { state.q = ''; state.cat = 'Tous'; state.brand = ''; renderCatalog(); });
+      grid.querySelector('#reset')?.addEventListener('click', () => { state.q = ''; state.only = null; state.cat = 'Tous'; state.brand = ''; renderCatalog(); });
       more.innerHTML = list.length > shown ? `<button class="btn-ghost" type="button" id="load-more">Voir plus d'articles (${list.length - shown})</button>` : '';
       more.querySelector('#load-more')?.addEventListener('click', () => { shown += PAGE; paint(true); });
     };
     paint();
 
-    view.querySelector('#q').addEventListener('input', (e) => { state.q = e.target.value; paint(); });
+    view.querySelector('#q').addEventListener('input', (e) => { state.q = e.target.value; state.only = null; paint(); });
     // Ombre sous la barre de filtres quand elle est collée en haut
     const filters = view.querySelector('#filters');
     stickObs?.disconnect();

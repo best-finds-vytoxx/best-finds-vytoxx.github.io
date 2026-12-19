@@ -143,8 +143,13 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   « tu as des Jordan 4 ? », « doudoune Moncler », « c'est combien les TN ? » → jusqu'à 4 articles du site en petites cartes
   `.bm-item` avec le prix LoveGoBuy ; app.js passe `state.articles` à `answer(texte, { catalog })` ; autres façons de dire
   un article ou une marque dans `SYN` ; demandé mais absent du site → le bot le dit et renvoie vers le groupe ; une question
-  qui cite un article sans en chercher un, « combien pèse un pull », garde sa réponse : liste `NOT_FIND` du test) ;
-  (2) deux questions dans un message → deux réponses (`es`) ; (3) 300 questions neuves ajoutées au test. Mesure sur des
+  qui cite un article sans en chercher un, « combien pèse un pull », garde sa réponse : liste `NOT_FIND` du test ; il faut tous
+  les mots qui nomment l'article, un chiffre ou une couleur affine seulement ; marque connue + modèle inconnu → « pas exactement,
+  voici ce qui s'en rapproche » ; « le moins cher » → tri par prix ; « nouveautés » → les derniers arrivés ; le bouton « Voir les
+  N articles » ouvre le catalogue sur ces articles précis, `state.only`, effacé dès qu'on tape une autre recherche ; défauts
+  trouvés par le testeur : liste `FINE` du test) ;
+  (2) deux questions dans un message → deux réponses (`es`), un article et une question → les cartes puis la réponse (`then`) ;
+  questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesure sur des
   questions jamais vues : environ 6 sur 10 comprises avant, plus de 8 sur 10 après (pas 10 sur 10 : une question neuve mal
   comprise s'ajoute au test, puis on corrige). Le bot ne dit rien de nouveau sur LoveGoBuy sans validation de Vytoxx ; seul
   ajout du 19/12 : « la livraison n'est pas comprise dans le prix affiché » (déjà dit dans la réponse sur le paiement). Réponses validées par Vytoxx (coupons 485 € ≈ 500 €, un coupon par colis ;

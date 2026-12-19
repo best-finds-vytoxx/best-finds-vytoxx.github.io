@@ -67,16 +67,16 @@
     suivi: ['\\bsuivi\\b', '\\bsuivre\\b', 'tracking', '\\btrack', 'numero de suivi', 'aftership', 'ou (est|en est) (mon|ma|le|la) (colis|commande|paquet)', 'ou en est', 'localiser',
       '(colis|commande|paquet) (est|il est|elle est) ou\\b', 'il est ou (mon|ma|le|la) (colis|commande|paquet)', 'ou (trouver|voir|je vois|est|je trouve) (le|mon|un) (suivi|tracking|numero)', 'sais ou est', 'ou (j )?en suis'],
     bloque: ['(ne |n )?bouge (plus|pas)', 'n avance (plus|pas)', '\\bbloque', '(pas|plus|aucune) (de |d )?(nouvelle|info|mise a jour|maj)', 'toujours (le meme|rien|pas|au meme)', 'rien ne (bouge|change|avance)', 'meme statut', 'depuis .* (jours|semaines) .*(rien|pareil|meme|bouge)',
-      'en retard', '\\bcoince', '(pas|plus) a jour', 'met\\w* (pas|plus) a jour', 'aucune nouvelle', 'en transit depuis', 'ca fait \\d+ (jours|semaines)', 'toujours rien', '(statut|suivi|colis) .{0,15}(change|evolue) (pas|plus)', 'depuis (\\d+ (jours|semaines|heures)|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|hier|longtemps)'],
+      'en retard', '\\bcoince', '(pas|plus) a jour', 'met\\w* (pas|plus) a jour', 'aucune nouvelle', 'en transit depuis', 'ca fait \\d+ (jours|semaines)', 'toujours rien', '!(bloque|coince|retenu|arrete)\\w* (a|en|par|dans|au) (la |les )?douane', '!pas (encore )?recu .{0,25}(semaines|jours|mois)', '(pas|rien|jamais) (encore |toujours )?recu (mon|ma|le|la|mes) (colis|commande|article|paquet)', '!(y a|il y a|depuis) \\d+ (mois|semaines) .{0,30}(rien|pas) (encore )?recu', '(statut|suivi|colis) .{0,15}(change|evolue) (pas|plus)', 'depuis (\\d+ (jours|semaines|heures)|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|hier|longtemps)'],
     prixlivr: ['(combien|prix|cout|tarif|frais|cher).{0,30}(livraison|envoi|expedi|port\\b|shipping|colis|expedier|envoyer)', '(livraison|envoi|shipping|expedition|port\\b).{0,25}(combien|prix|cout|cher|tarif)', '\\bpoids\\b', '\\b(kg|kilo|kilos|grammes)\\b', 'estim', 'frais de port', 'combien je vais payer', '\\bpes(e|ent)\\b', 'combien (pese|coute l envoi)',
       '\\bfdp\\b', 'frais d (envoi|expedition)', 'combien d articles', 'c est cher d (envoyer|expedier)'],
     essai: ['colis (d )?essai', '\\bessai\\b', 'colis test', 'vacuum', 'sous vide', 'rehearsal', 'mise sous vide', '!(prix|poids|cout) exact .{0,25}(livraison|colis|envoi)', 'avant de payer', 'reduire le (volume|poids|prix)', 'compress'],
-    coupons: ['livraison gratuite', '\\b(500|485)\\b', '!coupon', 'code promo', '\\bpromo\\b', 'reduc', 'parrain', '!inscri', 'creer (un |mon )?compte', 'ouvrir un compte', 'bon de reduction', '(500|485) euros? offert', 'invitation', '\\bbonus\\b', 'bienvenue', '!inscri\\w* sans', '!sans (le|ton|votre) lien'],
+    coupons: ['livraison gratuite', '\\b(500|485)\\b', '!coupon', 'code promo', '\\bpromo\\b', 'reduc', 'parrain', '!inscri', 'creer (un |mon )?compte', 'ouvrir un compte', 'bon de reduction', '(500|485) euros? offert', 'invitation', '\\bbonus\\b', 'bienvenue', '(faut|besoin d|avoir|sans) (un )?compte', '!inscri\\w* sans', '!sans (le|ton|votre) lien'],
     rembours: ['recuper\\w* (mon|l|de l|mes) argent', '\\bargent\\b', '!rembours', 'annul', '\\bcancel', 'retour', 'recuperer (mon|l) argent', 'me faire rendre',
       'renvoyer', 'retourner', 'vendeur .{0,20}(envoi|envoy|expedi)\\w* (pas|rien|toujours)', '!vendeur .{0,20}(pas|rien)\\b', 'me plait pas', 'pas (satisfait|content)', 'change d avis', '!je me suis trompe'],
     qc: ['\\bqc\\b', 'photos? (de )?control', 'photos? (de l |a l |dans l )?entrepot', 'voir (mon|l) article avant', 'verifier (mon|l) article', 'photos? avant', '(recoi\\w*|recev\\w*|aurai|avoir|voir) (les|des|mes) photos', 'quand .{0,20}photos', 'pas (de|les|recu de|recu les|eu de|eu les) photos'],
     message: ['repayer', 'payer (la|une) difference', 'payer (encore|a nouveau|de nouveau)', 'supplement', 'need to recharge', '\\brecharge', 'apply cancel', 'colis (est )?ferme', 'veut dire', 'signifie', 'message (de|dans|sur) (l )?(appli|application|site)', 'ca veut dire quoi', 'c est quoi ce message'],
-    fiable: ['c est quoi lovegobuy', 'lovegobuy c (est )?quoi', 'qu est ce que lovegobuy', 'comment (fonctionne|marche) lovegobuy', 'le site c (est )?quoi', 'agent d achat', 'fiable', 'arnaqu', '\\bscam', 'serieux', 'confiance', '\\blegit', '\\bsafe\\b', 'securis', 'c est sur\\b', 'sans risque', 'vraiment (fiable|sur|serieux)', 'se faire avoir',
+    fiable: ['c est quoi lovegobuy', 'lovegobuy c (est )?quoi', 'qu est ce que lovegobuy', 'comment (fonctionne|marche) lovegobuy', 'le site c (est )?quoi', 'c est quoi (le|ce) site', 'dangereu', 'agent d achat', 'fiable', 'arnaqu', '\\bscam', 'serieux', 'confiance', '\\blegit', '\\bsafe\\b', 'securis', 'c est sur\\b', 'sans risque', 'vraiment (fiable|sur|serieux)', 'se faire avoir',
       '\\bpeur\\b', 'me faire (avoir|voler|arnaquer)', 'deja (recu|commande)', '\\bavis\\b', 'temoignage'],
     ligne: ['\\bligne', '\\bdhl\\b', '\\bdpd\\b', 'transporteur', 'quel(le)? (livraison|mode de livraison|envoi) (choisir|prendre)', 'meilleure livraison', 'livraison la moins chere', 'mode d (envoi|expedition|livraison)', 'quelle livraison'],
     taille: ['\\btaille', '\\bsize', 'pointure', 'mesure', 'guide des tailles', 'taille (petit|grand)', 'quelle taille', 'je fais du\\b', 'je chausse', '\\bdu (xs|s|m|l|xl|xxl)\\b', '\\bdu (3[5-9]|4[0-9])\\b'],
@@ -88,7 +88,7 @@
       '^ comment (on|je) fai[ts] $', 'sais pas comment', '\\btuto', 'comprend\\w* rien', 'explique', 'on commande (sur|ou|comment)', '\\betapes\\b', 'par ou commencer', 'comment acheter', '\\bdebut', 'comment on (commande|achete)', 'on commande comment', '!marche a suivre'],
     memephoto: ['qualite', '(meme|pareil|identique).{0,25}photo', 'photo.{0,25}(reel|vrai|contractuel|identique|pareil)', 'recevoir la meme chose', 'conforme', 'ressembl', 'comme sur (la|les) photo'],
     payer: ['comment (je )?(pay|regl)', 'payer (avec|par|en)', 'par (carte|paypal)', 'paiement', '\\bcarte\\b', 'paypal', 'apple ?pay', 'google ?pay', 'moyens? de paiement', 'regler',
-      '!(on|je) pa(y|i)e (comment|quand)', 'pa(y|i)e\\w* (comment|quand)', '!quand .{0,14}\\b(on|je) pa(y|i)e', 'plusieurs fois'],
+      '!(on|je) pa(y|i)e (comment|quand)', 'comment (on|je|tu) pa(y|i)', 'pa(y|i)e\\w* (comment|quand)', '!quand .{0,14}\\b(on|je) pa(y|i)e', 'plusieurs fois'],
     prixsite: ['en (euros?|dollars?|yuan)', 'prix (affiche|du site|sur le site|indique)', 'bon prix', 'prix (a|est) (change|different)', '\\byuan', '\\bcny\\b', 'pas le meme prix', 'prix (pas )?(a jour|exact)',
       'prix (est |n est |sont )?(pas |plus )?(le meme|les memes|a jour)', '!prix avec (la )?livraison', '!livraison (est |c est )?(comprise|incluse|inclus|compris)', 'prix .{0,12}(augment|baiss|mont)', 'si pas cher', 'pourquoi .{0,20}(pas cher|moins cher|si peu)'],
     separer: ['separ', 'electroniq', 'liquide', 'parfum', 'bijou', 'melanger', 'plusieurs categories', 'ecouteur', 'airpods', 'batterie', 'plusieurs colis', '(mettre|envoyer) .{0,30} avec\\b', 'dans le meme colis'],
@@ -106,7 +106,7 @@
     sa: 'ca', ca: 'ca', ke: 'que', ki: 'qui', g: 'j ai', jai: 'j ai', c: 'c est', cest: 'c est', ya: 'il y a', yaura: 'il y aura', tkt: '', mtn: 'maintenant',
     tracking: 'tracking', trk: 'tracking', suivit: 'suivi', suivie: 'suivi', semaine: 'semaines', jour: 'jours', ptn: '', wesh: 'salut', yo: 'salut', wsh: 'salut',
     jle: 'je le', jla: 'je la', jpeux: 'je peux', jpe: 'je peux', jveux: 'je veux', jsuis: 'je suis', chui: 'je suis', jfais: 'je fais', jdois: 'je dois', jvais: 'je vais',
-    bg: '', frr: '', frero: '', frerot: '', bro: '', poto: '', dsl: '', tjr: 'toujours', tjrs: 'toujours', bcp: 'beaucoup', app: 'appli', tel: 'telephone', paye: 'paie', payes: 'paie',
+    vs: 'vous', cv: 'ca va', oe: 'oui', ouais: 'oui', ouai: 'oui', dacc: 'd accord', nn: 'non', jcherche: 'je cherche', jrecherche: 'je recherche', jcherch: 'je cherche', pa: 'pas', fai: 'fait', bg: '', frr: '', frero: '', frerot: '', bro: '', poto: '', dsl: '', tjr: 'toujours', tjrs: 'toujours', bcp: 'beaucoup', app: 'appli', tel: 'telephone', paye: 'paie', payes: 'paie',
   };
   const norm = (text) => {
     let t = String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -150,12 +150,15 @@
     { re: new RegExp(`^ ?(ok |top |super |parfait |nickel |d accord |ah |oui |ca marche )*merci( ${PALS})* ?$`), a: 'Avec plaisir 🙌 Une autre question ?' },
     { re: /^ ?(ah |oui |bon )?(ok|okay|oki|d accord|dac|ca marche|super|top|parfait|cool|nickel|genial|oui|non|bien recu|compris|je vois|je comprends|c est bon|c est note|ah)( (merci|je vois|je comprends|c est bon|compris|top|super|parfait))* ?$/, a: 'Parfait ! Si tu as une autre question, je suis là.' },
     { re: /^ ?(mdr|lol|ptdr|haha|ahah|hahaha|xd|trop drole)( (mdr|lol|ptdr|haha|ahah|xd))* ?$/, a: '😄 Une autre question ?' },
-    { re: /^ ?(merci (beaucoup |bcp |bien )?)?(bonne (soiree|journee|nuit|fin de journee)|au revoir|a plus|a bientot|a la prochaine|ciao|bye|salut a plus)( (a toi|merci|a plus))* ?$/, a: 'À bientôt 👋 Reviens quand tu veux si tu as une question.' },
-    { re: /^ (c est qui|t es qui|tu es qui|qui es tu|t es quoi) $/, a: "Je suis l'assistant du site : je réponds aux questions les plus posées sur la commande LoveGoBuy. Pour parler à une vraie personne, passe par le groupe de discussion.", act: 'group' },
+    { re: /^ ?((ok |top |super )?merci (beaucoup |bcp |bien )?(et )?)?(bonne (soiree|journee|nuit|fin de journee)|au revoir|a plus|a bientot|a la prochaine|ciao|bye|salut a plus)( (a toi|merci|a plus))* ?$/, a: 'À bientôt 👋 Reviens quand tu veux si tu as une question.' },
+    { re: /^ (c est qui|t es qui|t qui|tu es qui|qui es tu|t es quoi) $/, a: "Je suis l'assistant du site : je réponds aux questions les plus posées sur la commande LoveGoBuy. Pour parler à une vraie personne, passe par le groupe de discussion.", act: 'group' },
     { re: /\b(t es|tu es|es tu|qui es tu|un robot|un bot|une ia|un humain|une vraie personne)\b/, only: true, a: "Je suis l'assistant du site : je réponds aux questions les plus posées sur la commande LoveGoBuy. Pour parler à une vraie personne, passe par le groupe de discussion.", act: 'group' },
   ];
   // sujets dont le bot ne parle pas : il renvoie vers le groupe, sans rien affirmer
   const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|declar\w*|legal|legale|illegal|illegale|original|originale|originaux|authenti\w*|officiel|officielle|c est (des|du|de la) vrai\w*)\b/;
+  // questions sans réponse validée par Vytoxx : renvoi au groupe plutôt qu'une réponse à côté
+  const GROUP = /\b(point relais|points relais|mondial relay|relais colis|en relais|belgique|suisse|luxembourg|dom tom|la reunion|guadeloupe|martinique|mineur|mineure|quel age|adresse de livraison|chang\w* (d |mon |l )adresse)\b/;
+  const TELEGRAM = /\b(rejoindre|acceder|trouver|ou est|c est quoi|lien (du|vers le|de)) .{0,14}(telegram|groupe|canal)\b/;
   const ASIDE_A = "Pour cette question, le mieux est de demander directement sur le <b>groupe de discussion</b> : on te répondra au cas par cas.";
 
   // la réponse à UNE question (sans la recherche d'articles)
@@ -176,7 +179,7 @@
     const sure = scored.filter((x) => x.hits || x.kw >= 2);
     if (!sure.length || sure[0].sc < 1.8) {
       // question d'un ou deux mots (« livraison », « colis ») : on propose les réponses possibles
-      if (ws.length && ws.length <= 2 && scored.length && ws.every((w) => IDX.some((x) => x.keys.has(stem(w))))) return scored.length === 1 ? { e: scored[0].e, hits } : { pick: scored.slice(0, 3).map((x) => x.e), hits };
+      if (ws.length && ws.length <= 2 && scored.length && ws.every((w) => IDX.some((x) => x.keys.has(stem(w))))) return { pick: scored.slice(0, 3).map((x) => x.e), hits };
       return { none: true, near: scored.slice(0, 3).map((x) => x.e), hits };
     }
     const strong = sure.find((x) => x.strong);
@@ -193,8 +196,8 @@
   const SYN = {
     chaussure: ['chaussures'], chaussures: ['chaussures'], basket: ['chaussures'], baskets: ['chaussures'], sneaker: ['chaussures'], sneakers: ['chaussures'], paire: ['chaussures'], paires: ['chaussures'], shoes: ['chaussures'], pompes: ['chaussures'],
     tn: ['tn', 'air max plus'], af1: ['air force'], airforce: ['air force'], aj4: ['jordan 4'], j4: ['jordan 4'], aj1: ['jordan 1'], j1: ['jordan 1'], airmax: ['air max'],
-    jogging: ['jogg', 'pantalon', 'survet'], joggings: ['jogg', 'pantalon', 'survet'], jogger: ['jogg', 'pantalon'], survet: ['survet', 'ensembles'], survetement: ['survet', 'ensembles'],
-    hoodie: ['hood', 'capuche'], hoodies: ['hood', 'capuche'], capuche: ['capuche', 'hood'], pull: ['pull', 'sweat', 'cardigan', 'knit'], pulls: ['pull', 'sweat', 'cardigan', 'knit'],
+    jogging: ['jogger', 'jogging', 'pantalon', 'survet'], jogger: ['jogger', 'jogging', 'pantalon'], survet: ['survet', 'ensembles', 'jogger', 'jogging', 'pantalon'], survetement: ['survet', 'ensembles', 'jogger', 'jogging', 'pantalon'],
+    hoodie: ['hoodie', 'hooded', 'hood', 'capuche'], capuche: ['capuche', 'hoodie', 'hooded', 'hood'], pull: ['pull', 'sweat', 'cardigan', 'knit'], pulls: ['pull', 'sweat', 'cardigan', 'knit'],
     tshirt: ['t shirt', 'tee'], tee: ['t shirt', 'tee'], teeshirt: ['t shirt', 'tee'], tshirts: ['t shirt', 'tee'], maillot: ['maillot', 'jersey'],
     doudoune: ['doudoune', 'puffer'], doudounes: ['doudoune', 'puffer'], veste: ['veste', 'jacket', 'coupe vent', 'windrunner', 'blouson'], vestes: ['veste', 'jacket', 'coupe vent', 'windrunner', 'blouson'], manteau: ['manteau', 'parka', 'doudoune'],
     ensemble: ['ensembles'], ensembles: ['ensembles'], tenue: ['ensembles'], sac: ['sac', 'sacoche', 'bag', 'pochette'], sacs: ['sac', 'sacoche', 'bag', 'pochette'], sacoche: ['sacoche', 'sac', 'pochette'],
@@ -204,52 +207,76 @@
     stone: ['stone island'], nb: ['new balance'], pjs: ['parajumpers'], pj: ['parajumpers'], arcteryx: ['arc teryx'], uggs: ['ugg'], addidas: ['adidas'], naike: ['nike'], lacost: ['lacoste'],
   };
   // mots du titre trop vagues pour décider seuls qu'on parle d'un article
-  const VAGUE = new Set('homme femme noir noire blanc blanche gris grise bleu rouge vert rose top quality qualite new nouveau nouvelle set pack edition special the and with pour sans piece hauts bas accessoires autres electronique original prix'.split(' '));
+  const VAGUE = new Set('homme femme noir noire noirs noires blanc blanche blancs blanches gris grise bleu bleue rouge vert verte rose beige marron jaune orange violet top quality qualite new nouveau nouvelle set pack edition special the and with pour sans piece accessoires autres electronique original prix'.split(' '));
   // mots qui servent à demander, pas à décrire l'article
-  const ASK = new Set('cherche cherches chercher recherche trouve trouver lien liens disponible stock vends vendez vend faites montre montrez voir ajouter rajouter prix coute coutent cher chere euros existe ici taille tailles couleur model modele modeles genre style comme marque paire paires dernier derniere'.split(' '));
-  const INTENT = /\b((tu|t|vous|y|il y) (n )?(as|avez|a) (pas |plus )?(des|du|de la|de l|d|de|les|le|la|un|une|quoi comme)|(avez vous|as tu|vendez vous) (des|du|de la|les|le|la|un|une)|(re)?cherch\w* (des|du|de la|les|le|la|un|une)|trouv\w* (des|du|de la|les|le|la|un|une)|liens? (du|de la|des|de l|pour|vers)|ou sont (les|vos)|montre\w* moi|vous (vendez|faites) (des|du|les))\b/;
+  const ASK = new Set('cherche cherches chercher recherche trouve trouver lien liens disponible stock vends vendez vend faites montre montrez voir ajouter rajouter prix coute coutent cher chere euros existe ici taille tailles couleur model modele modeles genre style comme marque marques paire paires dernier derniere toujours encore actuellement maintenant trucs aurais aurait auriez moins plus petit moyen possible besoin veux voudrais vends vendez proposez'.split(' '));
+  const INTENT = /\b((tu|t|vous|y|il y) (n )?(as|avez|a|aurais|auriez|aurait) (pas |plus )?(des|du|de la|de l|d|de|les|le|la|un|une|quoi comme)|(avez vous|as tu|vendez vous) (des|du|de la|les|le|la|un|une)|(re)?cherch\w* (des|du|de la|les|le|la|un|une)|trouv\w* (des|du|de la|les|le|la|un|une)|liens? (du|de la|des|de l|pour|vers)|ou sont (les|vos)|montre\w* moi|(tu|vous) (vends|vendez|faites|proposez) (des|les|le|la|un|une))\b/;
   const SHIP = /\b(livraison|envoi|envoyer|expedi\w*|colis|port|kg|kilo|kilos|pese|pesent|poids|grammes)\b/;
   const PRICE = /\b(prix|combien|coute|coutent|cher)\b/;
   const flat = (s) => ` ${String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
   const plain = (w) => w.replace(/(s|x)$/, '');
   const INDEX = new WeakMap();
   const indexOf = (catalog) => {
-    if (!INDEX.has(catalog)) INDEX.set(catalog, catalog.map((a) => { const hay = flat(`${a.title} ${a.brand || ''} ${a.category || ''}`); return { a, hay, toks: hay.trim().split(' ') }; }));
+    if (!INDEX.has(catalog)) INDEX.set(catalog, catalog.map((a) => { const hay = flat(`${a.title} ${a.brand || ''} ${a.category || ''}`); return { a, hay, toks: hay.trim().split(' '), brand: flat(a.brand || '').trim().split(' ').filter(Boolean) }; }));
     return INDEX.get(catalog);
   };
   // l'article contient-il ce mot de la question ?
+  // (mot entier, ou son début s'il est assez long : « bag » ne doit pas trouver « bague », ni « switch » trouver « stitch »)
   const has = (x, w) => {
     const syn = SYN[w] || SYN[plain(w)];
-    if (syn) return syn.some((n) => x.hay.includes(` ${n}`));
+    if (syn) return syn.some((n) => (n.includes(' ') ? x.hay.includes(` ${n}`) : x.toks.some((k) => k === n || k === `${n}s` || (n.length >= 5 && k.startsWith(n)))));
     if (/^\d+$/.test(w)) return x.toks.includes(w);
     const p = plain(w);
-    return x.toks.some((k) => k === w || plain(k) === p || (p.length >= 4 && k.startsWith(p)) || (w.length >= 6 && k.length >= 6 && lev1(w, k)));
+    return x.toks.some((k) => k === w || plain(k) === p || (p.length >= 4 && k.startsWith(p)) || (w.length >= 7 && k.length >= 7 && w.slice(0, 2) === k.slice(0, 2) && lev1(w, k)));
   };
-  /** Cherche dans les articles du site. Renvoie null si la question ne parle pas d'un article, sinon { items, total, query, partial } (items vide = demandé mais pas sur le site). */
+  const BROKEN = /\b(marche (pas|plus)|fonctionne (pas|plus)|mort|casse|\bhs\b|rupture|indisponible|introuvable|plus (en stock|disponible)|erreur)\b/; // lien cassé : montrer la même fiche n'aide pas
+  const CHEAP = /\b(moins cher|moins chere|moins chers|pas cher|pas chere|pas chers|le moins|la moins|les moins|petit prix|petits prix|moins de \d+)\b/;
+  const LATEST = /\b(nouveaute\w*|nouveaux articles|nouveaux produits|derniers articles|dernieres arrivees|quoi de neuf|derniers ajouts)\b/;
+  /** Cherche dans les articles du site ([{ id, title, brand, category, eur? }]). Renvoie null si la question ne parle pas d'un article,
+   *  sinon { items (4 au plus), ids (tous), total, query, partial, cheap, latest } ; items vide = demandé mais pas sur le site. */
   const find = (text, catalog, f = null) => {
     if (!catalog || !catalog.length) return null;
     const t = norm(text);
     f = f || faq(t);
+    if (LATEST.test(t) && !f.strong) { const l = [...catalog].sort((p, q) => q.id - p.id).slice(0, 4); return { items: l, ids: l.map((a) => a.id), total: l.length, query: '', partial: false, latest: true }; }
+    if (BROKEN.test(t)) return null;
+    // « c'est quoi le moins cher ? » sans nommer d'article : les moins chers de tout le site
+    if (CHEAP.test(t) && !SHIP.test(t) && !f.hits && !/\bligne/.test(t) && catalog.some((a) => a.eur != null)) {
+      const named0 = t.trim().split(' ').filter((w) => w && !STOP.has(w) && !ASK.has(w) && w.length > 1 && !/^(cher|chere|chers)$/.test(w));
+      if (!named0.length) { const l = catalog.filter((a) => a.eur != null).sort((p, q) => p.eur - q.eur || q.id - p.id).slice(0, 4); return { items: l, ids: l.map((a) => a.id), total: l.length, query: '', partial: false, cheapest: true }; }
+    }
     const idx = indexOf(catalog);
-    const toks = t.trim().split(' ').filter((w) => w && !STOP.has(w) && !ASK.has(w) && (w.length > 1 || /\d/.test(w)));
+    const all = t.trim().split(' ').filter((w) => w && !STOP.has(w) && (w.length > 1 || /\d/.test(w)));
+    const toks = all.filter((w) => !ASK.has(w));
     const known = [], unknown = [];
-    for (const w of toks) (idx.some((x) => has(x, w)) ? known : unknown).push(w);
+    // (une couleur ou un nombre absent des titres, « tn noires 43 », n'empêche pas la recherche)
+    for (const w of toks) (idx.some((x) => has(x, w)) ? known : VAGUE.has(w) || VAGUE.has(plain(w)) || /^\d+$/.test(w) ? [] : unknown).push(w);
     const specific = known.filter((w) => !VAGUE.has(w) && !/^\d+$/.test(w));
+    const named = unknown.filter((w) => w.length > 1 && !/^\d+$/.test(w));
     const intent = INTENT.test(t);
+    const cheap = CHEAP.test(t);
     const topSearch = f.e && f.e.id === 'search';
     const free = !f.hits || topSearch; // aucune autre réponse ne se reconnaît dans la question
-    const asksPrice = PRICE.test(t) && !SHIP.test(t);
+    // « des airpods ? », « parfum » : ces mots servent aussi à la réponse sur les colis séparés, l'article passe devant
+    const soft = free || (f.e && f.e.id === 'separer' && !f.strong);
+    const asksPrice = (PRICE.test(t) || cheap) && !SHIP.test(t);
     const bare = toks.length >= 1 && toks.length <= 4 && !unknown.length; // « jordan 4 », « doudoune moncler »
-    if (specific.length && ((intent && !f.strong && (free || !unknown.length)) || (asksPrice && free) || (bare && (free || asksPrice)) || (topSearch && !unknown.length))) {
-      const score = (x) => known.reduce((n, w) => n + (has(x, w) ? 1 : 0), 0);
-      const ranked = idx.map((x) => ({ a: x.a, n: score(x) })).filter((x) => x.n > 0).sort((p, q) => q.n - p.n || q.a.id - p.a.id);
-      const full = ranked.filter((x) => x.n === known.length);
-      const list = full.length ? full : ranked.filter((x) => x.n === ranked[0].n);
-      return { items: list.slice(0, 4).map((x) => x.a), total: list.length, query: known.join(' '), partial: !full.length };
+    const pure = bare && all.length === toks.length; // aucun mot de question autour (« taille nike » n'est pas une recherche)
+    const isBrand = (w) => { const p = plain(w); return idx.some((x) => x.brand.some((b) => b === w || plain(b) === p)); };
+    const near = !intent && t.trim().split(' ').length <= 3 && unknown.length === 1 && !f.hits && specific.some(isBrand); // marque connue + modèle inconnu : « dior b23 », « adidas campus »
+    if (specific.length && ((intent && !f.strong && (soft || !unknown.length)) || (asksPrice && free) || (bare && (free || asksPrice)) || (pure && soft) || (topSearch && !unknown.length) || near)) {
+      // il faut tous les mots qui nomment l'article ; un chiffre ou une couleur affine seulement (« jordan 4 » ne doit pas ramener une « Boombox 4 »)
+      const score = (x) => specific.reduce((n, w) => n + (has(x, w) ? 1 : 0), 0);
+      let list = idx.map((x) => ({ x, n: score(x) })).filter((y) => y.n > 0);
+      const best = Math.max(0, ...list.map((y) => y.n));
+      list = list.filter((y) => y.n === best);
+      let partial = best < specific.length || named.length > 0 || toks.some((w) => /^\d+$/.test(w) && !known.includes(w));
+      for (const w of known.filter((k) => !specific.includes(k))) { const finer = list.filter((y) => has(y.x, w)); if (finer.length) list = finer; else if (/^\d+$/.test(w)) partial = true; }
+      const arts = list.map((y) => y.x.a).sort(cheap ? (p, q) => (p.eur ?? 1e9) - (q.eur ?? 1e9) || q.id - p.id : (p, q) => q.id - p.id);
+      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: (partial ? toks : known).join(' '), partial, cheap: cheap && arts.some((a) => a.eur != null) };
     }
     // demandé clairement (« tu as des … ? »), mais rien de ce nom sur le site
-    const named = unknown.filter((w) => w.length > 1 && !/^\d+$/.test(w));
-    if (intent && free && named.length && !specific.length && toks.length <= 5) return { items: [], total: 0, query: toks.join(' '), partial: false };
+    if (intent && soft && named.length && !specific.length && toks.length <= 5) return { items: [], ids: [], total: 0, query: toks.join(' '), partial: false };
     return null;
   };
   const SEARCH = BOT.find((e) => e.id === 'search');
@@ -262,21 +289,31 @@
     const t = norm(text);
     if (!t.trim()) return null;
     for (const x of TALK) if (x.re.test(t) && (!x.only || words(t).length <= 4)) return { talk: x.a, act: x.act };
-    if (ASIDE.test(t) && !/\b(saisi|confisqu)/.test(t)) return { talk: ASIDE_A, act: 'group', aside: true };
+    if (TELEGRAM.test(t)) return { talk: "Le <b>groupe de discussion</b> est sur Telegram : touche le bouton ci-dessous pour le rejoindre et poser ta question.", act: 'group' };
     const f = faq(t);
-    const found = find(text, ctx.catalog, f);
-    if (found) return found.items.length ? { e: SEARCH, ...found } : { e: notFound(found.query), missing: found.query };
+    const aside = ASIDE.test(t) && !/\b(saisi|confisqu)/.test(t);
+    // un article du site peut porter un mot écarté dans son nom (« Replica ») : s'il est demandé, on le montre
+    const found = aside && !INTENT.test(t) ? null : find(text, ctx.catalog, f);
+    if (found && found.items.length) return { e: SEARCH, ...found };
+    if (aside) return { talk: ASIDE_A, act: 'group', aside: true };
+    if (found) return { e: notFound(found.query), missing: found.query };
+    if (GROUP.test(t) && !f.strong) return { talk: ASIDE_A, act: 'group', aside: true };
     return f;
   };
-  /** ctx.catalog : les articles du site [{ id, title, brand, category }] (facultatif). */
+  /** ctx.catalog : les articles du site [{ id, title, brand, category, eur }] (facultatif). */
   const answer = (text, ctx = {}) => {
     const whole = one(text, ctx);
     if (!whole) return null;
-    // deux questions dans le même message : on répond aux deux (seulement si chacune est comprise à coup sûr)
-    const parts = String(text).split(/[?!.;\n]+|,| et (?=(?:aussi |sinon |apres )?(?:comment|combien|quand|ou |est ce|c est|c |ca |je |j |quel|pourquoi|y a|il y a|on |tu |vous |le |la |les ))| mais (?=(?:comment|combien|quand|ou |est ce|c est|quel|pourquoi))| sinon | puis /i).map((s) => (s || '').trim()).filter((s) => s.length > 3);
+    // plusieurs questions dans le même message : on répond à chacune (seulement si elle est comprise à coup sûr)
+    const parts = String(text).replace(/['’`´]/g, ' ').split(/[?!.;\n]+|,| et aussi | et (?=(?:sinon |apres )?(?:comment|combien|quand|ou |est ce|c est|c |ca |je |j |quel|pourquoi|y a|il y a|on |tu |vous |le |la |les |sur ))| mais (?=(?:comment|combien|quand|ou |est ce|c est|quel|pourquoi))| sinon | puis /i).map((s) => (s || '').trim()).filter((s) => s.length > 3);
     if (parts.length > 1 && !whole.aside) {
-      const got = [];
-      for (const p of parts) { const r = one(p, ctx); if (r && r.e && !r.items && !got.includes(r.e)) got.push(r.e); if (r && r.aside) return r; }
+      const got = []; let items = null;
+      for (const p of parts) {
+        const r = one(p, ctx);
+        if (r && r.aside) return r;
+        if (r && r.items && !items) items = r; else if (r && r.e && !r.items && !r.missing && !got.includes(r.e)) got.push(r.e);
+      }
+      if (items && got.length) return { ...items, then: got.slice(0, 2) }; // « tu as des TN ? et c'est combien la livraison ? »
       if (got.length > 1) return { e: got[0], es: got.slice(0, 3) };
     }
     return whole;

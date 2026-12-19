@@ -130,19 +130,45 @@ const CASES = [
   // +
   ['combien de temps et combien coute la livraison ?', 'delai+prixlivr'], ['comment commander et comment payer', 'commander+payer'], ['c est fiable ? et ca arrive en combien de temps ?', 'fiable+delai'], ['bonjour, comment avoir les coupons et quelle ligne choisir ?', 'coupons+ligne'],
   // ?
-  ['bloqué a la douane depuis 4 jours', '? bloque'], ['plus de mise a jour du suivi', '? suivi'],
+  ['bloqué a la douane depuis 4 jours', 'bloque'], ['plus de mise a jour du suivi', '? suivi'],
 
+  // testeur, 19/12/2026
+  ['mon colis est bloqué en douane', 'bloque'], ['jai pa recu mon coli sa fai 3 semaine', 'bloque'], ["bonjour j'ai une question sur les délais et aussi sur les coupons", 'delai+coupons'],
+  ['vous livrez en belgique ?', 'aside'], ['faut un compte pour commander ?', 'coupons'], ['ok merci et au revoir', 'talk'], ['comment changer d adresse de livraison', 'aside'],
 ];
 
 // recherche d'un article du site : [question, mots retenus, nombre d'articles trouvés dans le catalogue de test, début d'un titre attendu]
 // nombre 0 = demandé clairement mais absent du site : le bot le dit et renvoie vers le groupe
 const FIND = [
   ['doudoune moncler', 'doudoune moncler', 2, 'Doudoune Moncler'], ['tu as des jordan ?', 'jordan', 1, 'Travis Scott'], ['vous avez des ralph lauren ?', 'ralph lauren', 4, ''],
-  ['je cherche des baskets', 'baskets', 19, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
+  ['je cherche des baskets', 'baskets', 21, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
   ['prix des airpods', 'airpods', 2, 'Apple AirPods'], ['nike tech', 'nike tech', 5, ''], ['t as des sacoches ?', 'sacoches', 2, 'Sacs'], ['tu as le lien de la veste stone island', 'veste stone island', 6, ''],
   ['vous avez le lien des air force ?', 'air force', 2, ''], ['montre moi les ensembles nike', 'ensembles nike', 3, 'Ensemble Nike Trail'], ['y a des uggs ?', 'uggs', 2, ''], ['monclair', 'monclair', 3, ''],
   ['vous avez la ps5 ?', 'ps5', 0, ''], ['je cherche des converse', 'converse', 0, ''], ['tu as des lunettes de soleil cartier', 'lunettes soleil cartier', 0, ''],
 ];
+// défauts trouvés par le testeur le 19/12/2026 : [question, ce que la réponse doit vérifier]
+const FINE = [
+  ['jordan 4', (r) => r.items && r.partial && r.total === 1 && /Jordan/.test(r.items[0].title), 'un chiffre seul ne ramène pas une « Boombox 4 »'],
+  ['vous avez des sacs ?', (r) => r.items && r.items.every((a) => /sac/i.test(a.title)), '« bag » ne trouve pas « Bague »'],
+  ['vous avez la ps5 ou la switch ?', (r) => r.missing === 'ps5 switch', '« switch » ne trouve ni « Stitch » ni « Swatch »'],
+  ['dior b23', (r) => r.items && r.partial && r.query === 'dior b23', 'modèle inconnu d’une marque connue : approchant, et on le dit'],
+  ['des airpods ?', (r) => r.items && r.total === 2 && !r.partial, 'un article nommé seul passe devant la réponse sur les colis séparés'],
+  ['avez-vous des parfums ?', (r) => r.missing === 'parfums', 'demandé mais absent'],
+  ["tu as des tn ? et c'est combien la livraison", (r) => r.items && r.total === 1 && r.then && r.then[0].id === 'prixlivr', 'un article et une question : les deux'],
+  ['la doudoune moncler est toujours dispo ?', (r) => r.items && r.total === 2, '« toujours dispo » : on montre l’article'],
+  ['il y a des nouveautés ?', (r) => r.items && r.latest && r.items[0].id === Math.max(...catalog.map((a) => a.id)), 'les derniers arrivés'],
+  ['des tech fleece gris', (r) => r.items && r.query === 'tech fleece', 'une couleur ne bloque pas la recherche'],
+  ["t'aurais pas des air force 1", (r) => r.items && r.total === 2, '« t’aurais pas »'],
+  ['tu as les maison margiela replica ?', (r) => r.items && /Replica/.test(r.items[0].title), 'un article du site qui porte un mot écarté dans son nom'],
+  ["c'est des replica ?", (r) => r.aside, 'le mot écarté seul : groupe'],
+  ['le lien de la dior b22 marche pas', (r) => !r.items && r.e.id === 'search', 'lien cassé : pas la même fiche'],
+  ['par carte', (r) => !r.items && r.e.id === 'payer', '« carte » n’est pas le porte-cartes'],
+  ['taille nike', (r) => !r.items && r.e.id === 'taille', 'question sur un article, pas une recherche'],
+  ['doudoune la moins chère', () => { const r = ask('doudoune la moins chère', { catalog: catalog.map((a) => ({ ...a, eur: 10 + (a.id % 97) })) }); return r.items && r.cheap && r.total === 10 && r.items.every((a, i, l) => !i || l[i - 1].eur <= a.eur) && r.items[0].eur === Math.min(...r.ids.map((id) => 10 + (id % 97))); }, 'du moins cher au plus cher'],
+  ['ça arrive en point relais ?', (r) => r.aside, 'pas de réponse validée : groupe'],
+  ['comment rejoindre le telegram', (r) => r.talk && r.act === 'group', 'le groupe'],
+];
+
 // ces questions parlent d'un article mais ne sont PAS une recherche : la réponse habituelle doit rester
 const NOT_FIND = ['combien pèse une paire de chaussures', 'combien je vais payer pour 3 pulls', 'je peux mettre un parfum avec mes vêtements', 'je veux commander les nike du site', 'quelle taille je prends',
   'combien coute l envoi d une doudoune', 'je peux mettre des airpods avec mes vetements', 'il y a une appli du site ?', 'vous avez un code promo ?', 'y a un tuto ?', 'tu aimes le foot', 'ça taille petit ?'];
@@ -172,5 +198,6 @@ for (const [q, query, n, title] of FIND) {
   if (good) found++; else fails.push(`  « ${q} » → ${r && r.items ? `${r.total} article(s) [${r.query}] ${r.items.map((a) => a.title).join(' | ')}` : r && r.missing ? `introuvable [${r.missing}]` : JSON.stringify(r && (r.e ? r.e.id : r)).slice(0, 80)} (attendu ${n} pour « ${query} »)`);
 }
 for (const q of NOT_FIND) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  « ${q} » ne doit pas lancer une recherche d'article (${r.query || r.missing})`); else found++; }
-console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length} recherches d'articles correctes`);
+for (const [q, check, why] of FINE) { const r = answer(q); let good = false; try { good = !!check(r); } catch { good = false; } if (good) found++; else fails.push(`  « ${q} » : ${why} → ${JSON.stringify(r && (r.items ? { total: r.total, query: r.query, partial: r.partial, titres: r.items.map((a) => a.title) } : r.missing ? { missing: r.missing } : r.e ? r.e.id : r)).slice(0, 220)}`); }
+console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length + FINE.length} recherches d'articles correctes`);
 if (fails.length) { console.log(fails.join('\n')); process.exit(1); }
