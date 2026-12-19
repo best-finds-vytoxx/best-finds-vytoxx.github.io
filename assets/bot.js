@@ -82,7 +82,7 @@
     taille: ['\\btaille', '\\bsize', 'pointure', 'mesure', 'guide des tailles', 'taille (petit|grand)', 'quelle taille', 'je fais du\\b', 'je chausse', '\\bdu (xs|s|m|l|xl|xxl)\\b', '\\bdu (3[5-9]|4[0-9])\\b'],
     stockage: ['combien de temps .*(laisser|garder|rester|stock)', 'laisser (mes|les|mon|l) (article|colis)', 'laisser .*(combien de temps|entrepot)', '\\bgarder\\b', 'stock', 'reste(nt)? (a|dans) l entrepot', 'garder? (a|dans) l entrepot', '\\b60 jours', 'attendre (pour|avant d) (envoyer|expedier)',
       'payant .{0,25}entrepot', 'regrouper', '\\bgrouper', 'plusieurs commandes', 'attendre (d avoir|que tout|d en avoir)', 'tout recu', '\\brepart', 'au bout de combien'],
-    contact: ['!cass', '!abim', '!endommag', '!defectu', '!trompe', '!mauvais(e)? (article|taille|couleur|produit|modele)', 'pas (le bon|la bonne|les bons) ', '!il manque', '\\bprobleme', '\\bsouci', 'service client', 'contacter', '\\bjoindre', '\\bsupport\\b', '\\bticket', 'parler (a|avec|au) (quelqu|une personne|un humain|le service|support)', 'qui (je )?contacte',
+    contact: ['!\\bcass', '!\\babim', '!endommag', '!defectu', '!\\btrompe', '!mauvais(e)? (article|taille|couleur|produit|modele)', 'pas (le bon|la bonne|les bons) ', '!il manque', '\\bprobleme', '\\bsouci', 'service client', 'contacter', '\\bjoindre', '\\bsupport\\b', '\\bticket', 'parler (a|avec|au) (quelqu|une personne|un humain|le service|support)', 'qui (je )?contacte',
       '!reclamation', 'plainte', 'telephone', '\\bmail\\b', '!arrive (ouvert|dechire|vide)'],
     commander: ['entrepot .*(apres|ensuite|maintenant|quoi faire)', 'et apres', 'je fais quoi', '(prochaine|derniere) etape', '(expedi\\w*|envoyer) (mon|mes|le|les) (colis|articles?)', 'commander (les|le|la|des|un|une|cet|ce|cette)', 'veux commander', 'marche comment', 'fonctionne comment', 'comment (ca|sa) fonctionne', 'comment (je |j )?(commande|achet|passe)', 'passer (une |ma )?commande', 'acheter (un|cet|ce|l)', 'comment (ca|sa) marche', 'premiere commande', 'comment (on )?fait (pour )?(acheter|commander)', 'etapes pour commander', 'jamais commande',
       '^ comment (on|je) fai[ts] $', 'sais pas comment', '\\btuto', 'comprend\\w* rien', 'explique', 'on commande (sur|ou|comment)', '\\betapes\\b', 'par ou commencer', 'comment acheter', '\\bdebut', 'comment on (commande|achete)', 'on commande comment', '!marche a suivre'],
@@ -155,9 +155,9 @@
     { re: /\b(t es|tu es|es tu|qui es tu|un robot|un bot|une ia|un humain|une vraie personne)\b/, only: true, a: "Je suis l'assistant du site : je réponds aux questions les plus posées sur la commande LoveGoBuy. Pour parler à une vraie personne, passe par le groupe de discussion.", act: 'group' },
   ];
   // sujets dont le bot ne parle pas : il renvoie vers le groupe, sans rien affirmer
-  const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|declar\w*|legal|legale|illegal|illegale|original|originale|originaux|authenti\w*|officiel|officielle|c est (des|du|de la) vrai\w*)\b/;
+  const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|euros? par article|par article|declar\w*|legal|legale|illegal|illegale|original|originale|originaux|authenti\w*|officiel|officielle|c est (des|du|de la) vrai\w*)\b/;
   // questions sans réponse validée par Vytoxx : renvoi au groupe plutôt qu'une réponse à côté
-  const GROUP = /\b(point relais|points relais|mondial relay|relais colis|en relais|belgique|suisse|luxembourg|dom tom|la reunion|guadeloupe|martinique|plusieurs fois|en (2|3|4|10|deux|trois|quatre) fois|\\d ?x sans frais|klarna|alma|mineur|mineure|quel age|adresse de livraison|chang\w* (d |mon |l )adresse)\b/;
+  const GROUP = /\b(point relais|points relais|mondial relay|relais colis|en relais|belgique|suisse|luxembourg|dom tom|la reunion|guadeloupe|martinique|plusieurs fois|en (2|3|4|10|deux|trois|quatre) fois|\d ?x sans frais|klarna|alma|mineur|mineure|quel age|adresse de livraison|chang\w* (d |mon |l )adresse)\b/;
   const TELEGRAM = /\b(rejoindre|acceder|trouver|ou est|c est quoi|lien (du|vers le|de)) .{0,14}(telegram|groupe|canal)\b/;
   const ASIDE_A = "Pour cette question, le mieux est de demander directement sur le <b>groupe de discussion</b> : on te répondra au cas par cas.";
 
@@ -262,11 +262,14 @@
     // « des airpods ? », « parfum » : ces mots servent aussi à la réponse sur les colis séparés, l'article passe devant
     const soft = free || (f.e && f.e.id === 'separer' && !f.strong);
     const asksPrice = (PRICE.test(t) || cheap) && !SHIP.test(t);
-    const bare = toks.length >= 1 && toks.length <= 4 && !unknown.length; // « jordan 4 », « doudoune moncler »
+    const bare = toks.length >= 1 && !unknown.length; // que des mots d'articles : « jordan 4 », « doudoune moncler », un titre entier
     const pure = bare && all.length === toks.length; // aucun mot de question autour (« taille nike » n'est pas une recherche)
+    // le nom d'un article du site tapé tel quel (« Yeezy 500 », « Sabots Birkenstock ») : il passe devant toute autre réponse,
+    // même si un de ses mots ressemble à une question (500 → coupons, stock → stockage, track → suivi)
+    const titled = pure && toks.length >= 2 && idx.some((x) => toks.every((w) => has(x, w)));
     const isBrand = (w) => { const p = plain(w); return idx.some((x) => x.brand.some((b) => b === w || plain(b) === p)); };
     const near = !intent && t.trim().split(' ').length <= 3 && unknown.length === 1 && !f.hits && specific.some(isBrand); // marque connue + modèle inconnu : « dior b23 », « adidas campus »
-    if (specific.length && (force || (intent && !f.strong && (soft || !unknown.length)) || (asksPrice && free) || (bare && (free || asksPrice)) || (pure && soft) || (topSearch && !unknown.length) || near)) {
+    if (specific.length && (force || titled || (intent && !f.strong && (soft || !unknown.length)) || (asksPrice && free) || (bare && (free || asksPrice)) || (pure && soft) || (topSearch && !unknown.length) || near)) {
       const within = (l) => { const u = l.filter((a) => a.eur != null && a.eur <= cap); return cap && u.length ? u : l; };
       // il faut tous les mots qui nomment l'article ; un chiffre ou une couleur affine seulement (« jordan 4 » ne doit pas ramener une « Boombox 4 »)
       const score = (x) => specific.reduce((n, w) => n + (has(x, w) ? 1 : 0), 0);
@@ -276,7 +279,7 @@
       let partial = best < specific.length || named.length > 0 || toks.some((w) => /^\d+$/.test(w) && !known.includes(w));
       for (const w of known.filter((k) => !specific.includes(k))) { const finer = list.filter((y) => has(y.x, w)); if (finer.length) list = finer; else if (/^\d+$/.test(w)) partial = true; }
       const arts = within(list.map((y) => y.x.a)).sort(cheap ? (p, q) => (p.eur ?? 1e9) - (q.eur ?? 1e9) || q.id - p.id : (p, q) => q.id - p.id);
-      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: (partial ? toks : known).join(' '), partial, cheap: cheap && arts.some((a) => a.eur != null) };
+      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: (partial ? toks : known).join(' '), partial, titled, cheap: cheap && arts.some((a) => a.eur != null) };
     }
     // demandé clairement (« tu as des … ? »), mais rien de ce nom sur le site
     if (intent && soft && named.length && !specific.length && toks.length <= 5) return { items: [], ids: [], total: 0, query: toks.join(' '), partial: false };
@@ -296,7 +299,8 @@
     const f = faq(t);
     const aside = ASIDE.test(t) && !/\b(saisi|confisqu)/.test(t);
     // un article du site peut porter un mot écarté dans son nom (« Replica ») : s'il est demandé, on le montre
-    const found = aside && !INTENT.test(t) ? null : find(text, ctx.catalog, f);
+    let found = find(text, ctx.catalog, f);
+    if (aside && found && !(found.titled || (INTENT.test(t) && found.items.length))) found = null;
     if (found && found.items.length) return { e: SEARCH, ...found };
     if (aside) return { talk: ASIDE_A, act: 'group', aside: true };
     if (found) return { e: notFound(found.query), missing: found.query };

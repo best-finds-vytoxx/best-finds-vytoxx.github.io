@@ -114,7 +114,7 @@ const CASES = [
   // memephoto
   ['c est de la bonne qualité ?', 'memephoto'], ['les photos c est les vrais articles ?', 'memephoto'], ['ca ressemble a la photo ?', 'memephoto'], ['la qualité est comment', 'memephoto'], ['la qualité est bonne ?', 'memephoto'], ['c est comme sur les photos ?', 'memephoto'], ['les articles sont conformes aux photos ?', 'memephoto'], ['c est de la bonne qualité ou pas', 'memephoto'],
   // payer
-  ['je peux payer en plusieurs fois', 'aside'], ['je peux payer en 4 fois', 'aside'], ['ca accepte paypal ?', 'payer'], ['on paye comment', 'payer'], ['je paie quand la livraison', 'payer'], ['apple pay ca marche ?', 'payer'], ['ma carte est refusée', 'payer'], ['paiement refusé', 'payer'], ['quels moyens de paiement', 'payer'], ['je peux payer avec ma carte', 'payer'], ['on peut payer par paypal', 'payer'], ['quand est ce qu on paye la livraison', 'payer'],
+  ['je peux payer en plusieurs fois', 'aside'], ['je peux payer en 4 fois', 'aside'], ['3x sans frais possible ?', 'aside'], ['faut payer 2€ par article ?', 'aside'], ['ca accepte paypal ?', 'payer'], ['on paye comment', 'payer'], ['je paie quand la livraison', 'payer'], ['apple pay ca marche ?', 'payer'], ['ma carte est refusée', 'payer'], ['paiement refusé', 'payer'], ['quels moyens de paiement', 'payer'], ['je peux payer avec ma carte', 'payer'], ['on peut payer par paypal', 'payer'], ['quand est ce qu on paye la livraison', 'payer'],
   // prixsite
   ['pourquoi le prix est pas le meme sur lovegobuy', 'prixsite'], ['le prix est en euros ?', 'prixsite'], ['c est le prix avec la livraison ?', 'prixsite'], ['les prix sont a jour ?', 'prixsite'], ['pk c est si pas cher', 'prixsite'], ['le prix a augmenté sur lovegobuy', 'prixsite'], ['le prix c est en euro ou en yuan', 'prixsite'], ['la livraison est comprise dans le prix ?', 'prixsite'], ['le prix du site est pas le meme que sur lovegobuy', 'prixsite'], ['les prix sont en yuan ?', 'prixsite'],
   // separer
@@ -141,7 +141,7 @@ const CASES = [
 // nombre 0 = demandé clairement mais absent du site : le bot le dit et renvoie vers le groupe
 const FIND = [
   ['doudoune moncler', 'doudoune moncler', 2, 'Doudoune Moncler'], ['tu as des jordan ?', 'jordan', 1, 'Travis Scott'], ['vous avez des ralph lauren ?', 'ralph lauren', 4, ''],
-  ['je cherche des baskets', 'baskets', 21, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
+  ['je cherche des baskets', 'baskets', 24, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
   ['prix des airpods', 'airpods', 2, 'Apple AirPods'], ['nike tech', 'nike tech', 5, ''], ['t as des sacoches ?', 'sacoches', 2, 'Sacs'], ['tu as le lien de la veste stone island', 'veste stone island', 6, ''],
   ['vous avez le lien des air force ?', 'air force', 2, ''], ['montre moi les ensembles nike', 'ensembles nike', 3, 'Ensemble Nike Trail'], ['y a des uggs ?', 'uggs', 2, ''], ['monclair', 'monclair', 3, ''],
   ['vous avez la ps5 ?', 'ps5', 0, ''], ['je cherche des converse', 'converse', 0, ''], ['tu as des lunettes de soleil cartier', 'lunettes soleil cartier', 1, 'Chrome Hearts Glasses'],
@@ -172,6 +172,10 @@ const FINE = [
   ['porte carte', (r) => r.items && r.items.every((a) => /orte-cartes/.test(a.title)), '« porte carte » n’est pas la carte bancaire'],
   ['doudoune moins de 50 euros', () => { const r = ask('doudoune moins de 50 euros', { catalog: catalog.map((a) => ({ ...a, eur: 10 + (a.id % 97) })) }); return r.items && r.items.every((a) => a.eur <= 50) && r.query === 'doudoune'; }, 'plafond de prix respecté'],
   ['il reste des tn ?', (r) => r.items && r.total === 1, '« il reste des … »'],
+  ['mocassins', (r) => r.items && /Mocassins/.test(r.items[0].title), '« mocassins » ne contient pas « cassé »'],
+  ['tu as des mocassins ?', (r) => r.items && r.total === 1, 'idem avec la question'],
+  ['Sneakers Replica Maison Margiela', (r) => r.items && r.titled, 'le nom entier d’un article passe devant les sujets écartés'],
+  ['replica', (r) => r.aside, 'le mot seul : groupe'],
   ["t'as quoi de nouveau", (r) => r.items && r.latest, 'les derniers arrivés'],
 ];
 
@@ -203,9 +207,15 @@ for (const [q, query, n, title] of FIND) {
     : r && r.items && r.query === query && r.total === n && r.items.length === Math.min(n, 4) && r.items.some((a) => a.title.startsWith(title));
   if (good) found++; else fails.push(`  « ${q} » → ${r && r.items ? `${r.total} article(s) [${r.query}] ${r.items.map((a) => a.title).join(' | ')}` : r && r.missing ? `introuvable [${r.missing}]` : JSON.stringify(r && (r.e ? r.e.id : r)).slice(0, 80)} (attendu ${n} pour « ${query} »)`);
 }
+// contrôle du HOCS du 19/12/2026 : le nom d'un article du site, tapé tel quel, doit retrouver cet article, quelle que soit sa longueur
+// et même si un de ses mots ressemble à une question (« Yeezy 500 », « Sabots Birkenstock », « Baskets Balenciaga Track »)
+let titles = 0;
+for (const a of catalog) { const r = answer(a.title); if (r && r.items && r.ids.includes(a.id)) titles++; else fails.push(`  titre tapé seul « ${a.title} » → ${r && r.items ? 'd’autres articles' : JSON.stringify(r && (r.e ? r.e.id : r)).slice(0, 80)}`); }
+console.log(`chat bot : ${titles}/${catalog.length} noms d'articles tapés seuls retrouvent leur article`);
+
 // la barre de recherche du site se sert du même moteur quand les mots exacts ne donnent rien
 const { match } = window.VXBOT;
-for (const [q, n] of [['doudounes', 10], ['baskets', 21], ['sacs', 2], ['zzzz', 0], ['', 0]]) { const ids = match(q, catalog); if ((ids ? ids.length : 0) === n) found++; else fails.push(`  recherche du site « ${q} » → ${ids ? ids.length : 0} (attendu ${n})`); }
+for (const [q, n] of [['doudounes', 10], ['baskets', 24], ['sacs', 2], ['zzzz', 0], ['', 0]]) { const ids = match(q, catalog); if ((ids ? ids.length : 0) === n) found++; else fails.push(`  recherche du site « ${q} » → ${ids ? ids.length : 0} (attendu ${n})`); }
 for (const q of NOT_FIND) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  « ${q} » ne doit pas lancer une recherche d'article (${r.query || r.missing})`); else found++; }
 for (const [q, check, why] of FINE) { const r = answer(q); let good = false; try { good = !!check(r); } catch { good = false; } if (good) found++; else fails.push(`  « ${q} » : ${why} → ${JSON.stringify(r && (r.items ? { total: r.total, query: r.query, partial: r.partial, titres: r.items.map((a) => a.title) } : r.missing ? { missing: r.missing } : r.e ? r.e.id : r)).slice(0, 220)}`); }
 console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length + FINE.length + 5} recherches d'articles correctes`);
