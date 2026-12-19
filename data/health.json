@@ -1,20 +1,12 @@
 {
- "checkedAt": "2026-12-19T19:15:12.351Z",
+ "checkedAt": "2026-12-19T20:18:27.724Z",
  "ok": false,
  "counts": {
   "articles": 320,
   "auto": 0,
-  "voir": 3
+  "voir": 2
  },
  "issues": [
-  {
-   "id": 6112,
-   "title": "Apple AirPods Max Starligh",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-11T04:40:57.105Z"
-  },
   {
    "id": 5746,
    "title": "Bague Hermès Kelly Ring",
