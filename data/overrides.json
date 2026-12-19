@@ -143,5 +143,13 @@
   "6002": {"cover": 4, "crop": [0.17, 0.172, 0.84, 0.7]},
   "6010": {"cover": 2},
   "6033": {"cover": 2},
+  "6050": {"cover": 2},
+  "6063": {"cover": 2},
+  "6103": {"cover": 3, "crop": [0.32, 0.66, 0.52, 0.87]},
+  "6112": {"cover": 1, "crop": [0.162, 0.605, 0.49, 0.94]},
+  "6120": {"cover": 2},
+  "6147": {"cover": 2},
+  "6204": {"cover": 2},
+  "6211": {"cover": 3},
   "_aide": "Corrections faites à la main, appliquées par le robot à chaque passage. cover = numéro de la photo à mettre en couverture (1 = première photo du post) ; category = Hauts, Bas, Chaussures, Ensembles, Électronique ou Accessoires ; kind = wear (vêtement), shoe (chaussures) ou acc (accessoire) ; crop = [gauche, haut, droite, bas] en fractions de la photo choisie, pour isoler le produit ; hide = true pour retirer l'article du site ; chaussures (couverture vue de côté, bout à gauche) : side = numéro de la photo de profil (par défaut la dernière) ou false pour garder une vue de face, flip = true/false pour forcer le retournement (miroir), erase = [[g,h,d,b], …] zones de la photo à effacer avant détourage (ex. bout de la 2e chaussure), keep = true pour ne pas retirer de « boîte » au détourage, rotate = angle en degrés pour tourner la couverture (-90 : une vue de dessus bout vers le haut passe bout à gauche)."
 }
