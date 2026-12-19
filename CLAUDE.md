@@ -149,9 +149,13 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   N articles » ouvre le catalogue sur ces articles précis, `state.only`, effacé dès qu'on tape une autre recherche ; défauts
   trouvés par le testeur : liste `FINE` du test) ;
   (2) deux questions dans un message → deux réponses (`es`), un article et une question → les cartes puis la réponse (`then`) ;
-  questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesure sur des
-  questions jamais vues : environ 6 sur 10 comprises avant, plus de 8 sur 10 après (pas 10 sur 10 : une question neuve mal
-  comprise s'ajoute au test, puis on corrige). Le bot ne dit rien de nouveau sur LoveGoBuy sans validation de Vytoxx ; seul
+  questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesures (ne pas survendre) : sur 70 questions
+  neuves écrites par Claude, 44 comprises par l'ancien bot, 55 par le nouveau avant retouches ; sur 102 questions pièges du
+  Testeur (noms d'articles en un mot, hors-sujet), 67 bien traitées, 27 « pas compris » avec le bouton du groupe, 8 à côté.
+  Une question neuve mal comprise s'ajoute au test, puis on corrige. La barre de recherche du catalogue se sert du même moteur
+  (`VXBOT.match`) quand les mots exacts ne donnent rien (« doudounes », « sac lv »). Sans réponse validée par Vytoxx, donc
+  renvoyées au groupe ou laissées telles quelles : coupons non reçus, paiement en plusieurs fois, point relais, pays livrés,
+  changement d'adresse, « les chaussures arrivent avec la boîte ? », âge minimum. Le bot ne dit rien de nouveau sur LoveGoBuy sans validation de Vytoxx ; seul
   ajout du 19/12 : « la livraison n'est pas comprise dans le prix affiché » (déjà dit dans la réponse sur le paiement). Réponses validées par Vytoxx (coupons 485 € ≈ 500 €, un coupon par colis ;
   délais 3–7 j + 6–18 j ; prix optimaux 500 g–5 kg, le volume compte ; remboursement 8 j / 5 j, sur le solde ; stockage 60 j ;
   ligne la moins chère entre LoveGoBuy EU, DHL, DPD ; suivi : Colis › Détails › numéro de suivi, puis AfterShip en Europe). Jamais : taxe 2 €/article, 1.1, rep, Vinted, Hacoo, noms de helpers.

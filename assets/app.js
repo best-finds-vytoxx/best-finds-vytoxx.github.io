@@ -381,16 +381,23 @@
   };
 
   // ---------- catalogue ----------
+  // ce que le chat bot sait des articles : titre, marque, catégorie et prix LoveGoBuy (pour « le moins cher »)
+  const botCatalog = () => { if (botCatalog.from !== state.articles) { botCatalog.from = state.articles; botCatalog.list = state.articles.map((a) => ({ id: a.id, title: a.title, brand: a.brand, category: a.category, eur: priceOf(a)?.eur })); } return botCatalog.list; };
   function filtered() {
     const q = fold(state.q).split(/\s+/).filter(Boolean);
-    const list = state.articles.filter((a) => {
-      if (state.cat !== 'Tous' && a.category !== state.cat) return false;
-      if (state.brand && a.brand !== state.brand) return false;
+    const scope = (a) => (state.cat === 'Tous' || a.category === state.cat) && (!state.brand || a.brand === state.brand);
+    let list = state.articles.filter((a) => {
+      if (!scope(a)) return false;
       if (state.only) return state.only.has(a.id); // articles trouvés par le chat bot (il connaît les pluriels et les synonymes)
       if (!q.length) return true;
       const hay = fold(`${a.title} ${a.brand} ${a.category}`);
       return q.every((w) => hay.includes(w));
     });
+    // rien avec les mots exacts (« doudounes », « baskets », « sac lv ») : on cherche comme le chat bot, pluriels et autres noms compris
+    if (!list.length && q.length && !state.only && window.VXBOT && window.VXBOT.match) {
+      const ids = window.VXBOT.match(state.q, botCatalog());
+      if (ids) { const set = new Set(ids); list = state.articles.filter((a) => scope(a) && set.has(a.id)); }
+    }
     const rank = new Map(top.ids.map((id, k) => [id, k]));
     const sorts = {
       recent: (x, y) => y.id - x.id,
@@ -708,7 +715,7 @@
       sugg.innerHTML = list.map((e) => `<button type="button" class="chip" data-q="${esc(e.q)}">${esc(e.q)}</button>`).join('');
     };
     // la réponse du bot : réponse sûre, question pour préciser, petite phrase, ou « je ne sais pas »
-    const NONE = "Je ne suis pas sûr d'avoir compris. Essaie de reformuler en quelques mots (par exemple « délai de livraison »), choisis une question ci-dessous, ou pose-la sur le groupe de discussion.";
+    const NONE = "Je ne suis pas sûr d'avoir compris.<br>• Tu cherches un <b>article</b> ? Il n'est peut-être pas sur le site : essaie la marque ou le type de produit (par exemple « doudoune Moncler »), ou demande-le sur le groupe de discussion.<br>• Sinon, reformule en quelques mots (par exemple « délai de livraison ») ou choisis une question ci-dessous.";
     // articles du site trouvés par le bot (« tu as des Jordan 4 ? ») : petites cartes à toucher, prix LoveGoBuy compris
     const byId = (id) => state.articles.find((a) => a.id === id);
     const itemsHtml = (r) => {
@@ -720,7 +727,7 @@
         : `J'ai trouvé <b>${r.total} articles</b> sur le site pour « <b>${esc(r.query)}</b> »${more > 0 ? `. Voici ${order}` : r.cheap ? ', du moins cher au plus cher' : ''} :`;
       const cards = r.items.map((x) => byId(x.id)).filter(Boolean).map((a) => `<a class="bm-item" href="#article-${a.id}">${img(a.cover ? small(a) : bestPhoto(a), '', a.cover ? 'is-cut' : '')}<span class="bm-it"><b>${esc(a.title)}</b><span>${esc([priceOf(a) ? eur(priceOf(a).eur) : null, a.brand || a.category].filter(Boolean).join(' · '))}</span></span></a>`).join('');
       // le bouton ouvre le catalogue sur exactement ces articles (même nombre que celui annoncé)
-      const all = more > 0 ? `<div class="bm-acts"><button type="button" class="bm-act" data-find="${esc(r.query)}" data-ids="${r.ids.join(',')}">${icon.search} Voir les ${r.total} articles</button></div>` : '';
+      const all = more > 0 ? `<div class="bm-acts"><button type="button" class="bm-act" data-find="${esc(r.query)}" data-ids="${r.ids.join(',')}"${r.cheap ? ' data-sort="cheap"' : ''}>${icon.search} Voir les ${r.total} articles</button></div>` : '';
       return `${intro}<div class="bm-items">${cards}</div>${all}${more > 0 ? '' : `<span class="bm-note">Touche un article pour voir ses photos et son lien LoveGoBuy.</span>`}`;
     };
     const botSay = (r) => {
@@ -734,11 +741,9 @@
         const html = `Tu veux parler de quoi exactement ?<div class="bm-picks">${r.pick.map((e) => `<button type="button" class="chip" data-q="${esc(e.q)}">${esc(e.q)}</button>`).join('')}</div>`;
         bubble('bot', html); return { html };
       }
-      bubble('bot', NONE, 'group'); return { html: NONE, act: 'group' };
+      bubble('bot', NONE, ['search', 'group']); return { html: NONE, act: ['search', 'group'] };
     };
     const asked = new Set();
-    // ce que le bot sait des articles : titre, marque, catégorie et prix LoveGoBuy (pour « le moins cher »)
-    const botCatalog = () => { if (botCatalog.from !== state.articles) { botCatalog.from = state.articles; botCatalog.list = state.articles.map((a) => ({ id: a.id, title: a.title, brand: a.brand, category: a.category, eur: priceOf(a)?.eur })); } return botCatalog.list; };
     const ask = (text) => {
       text = String(text || '').trim();
       if (!text) return;
@@ -773,7 +778,7 @@
     feed.addEventListener('click', (ev) => {
       const q = ev.target.closest('[data-q]'); if (q) { ask(q.dataset.q); return; }
       const f = ev.target.closest('[data-find]');
-      if (f) { state.q = f.dataset.find; state.only = new Set(f.dataset.ids.split(',').map(Number)); state.cat = 'Tous'; state.brand = ''; catScroll = 0; location.hash = 'catalogue'; return; }
+      if (f) { state.q = f.dataset.find; state.only = new Set(f.dataset.ids.split(',').map(Number)); if (f.dataset.sort) state.sort = f.dataset.sort; state.cat = 'Tous'; state.brand = ''; catScroll = 0; location.hash = 'catalogue'; return; }
       const b = ev.target.closest('[data-act]'); if (b) ACTS[b.dataset.act][1]();
     });
     form.addEventListener('submit', (ev) => { ev.preventDefault(); ask(input.value); input.value = ''; });
