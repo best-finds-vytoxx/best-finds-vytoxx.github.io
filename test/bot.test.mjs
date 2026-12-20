@@ -177,6 +177,20 @@ const FINE = [
   ['chaussures on', (r) => r.items && /\bOn\b/.test(r.items[0].title), 'la marque On n’est pas le mot « on »'],
   ['tu as des on ?', (r) => r.items && r.total === 4 && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'idem avec la question'],
   ['on commande comment', (r) => !r.items && r.e.id === 'commander', '« on » reste un mot courant'],
+  ['elles sont à combien les uggs', (r) => r.items && r.items.length && !r.partial && r.query === 'uggs', 'le libellé ne reprend pas « elles »'],
+  ['des tn pas chers', (r) => r.items && r.items.length && !r.partial && r.query === 'tn', 'le libellé ne reprend pas « chers »'],
+  ['on cloud en 42', (r) => r.items && r.items.length && !r.partial, 'une pointure ne donne pas « pas exactement »'],
+  ["c'est pas cher", (r) => !r.items, 'une remarque, pas une demande des articles les moins chers'],
+  ['tu as des promos ?', (r) => !r.items && !r.missing && ((r.e && r.e.id === 'coupons') || (r.pick && r.pick.some((e) => e.id === 'coupons'))), 'les promos, ce sont les coupons'],
+  ['il y a des frais cachés ?', (r) => !r.items && !r.missing, '« cachés » ne trouve pas « cachemire »'],
+  ['vous avez un mail ?', (r) => !r.items && !r.missing, '« mail » ne trouve pas « maillot »'],
+  ['tu as des ps5 ?', (r) => r.missing === 'ps5', 'un vrai nom de produit absent est toujours annoncé'],
+  ['tu as des labubu ?', (r) => r.missing === 'labubu', 'idem'],
+  ['tn en stock ?', (r) => r.items && r.items.length, 'on parle de l’article, pas du stockage'],
+  ['je veux acheter une ceinture', (r) => r.items && r.items.length, 'on parle de l’article'],
+  ['comment acheter', (r) => !r.items && r.e && r.e.id === 'commander', 'la réponse sur la commande reste'],
+  ['tn taille 42', (r) => r.items && r.items.length, 'une taille après un article'],
+  ['quelle taille pour les tn', (r) => !r.items && r.e && r.e.id === 'taille', 'la question de taille reste'],
   ["c'est trop long", (r) => !r.items && r.e && r.e.id === 'delai', 'une plainte sur le délai, pas l’article « manches longues »'],
   ['tu as des chaussures on ?', (r) => r.items && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'la marque On demandée avec un type d’article'],
   ['des baskets on', (r) => r.items && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'idem sans question'],
@@ -250,6 +264,18 @@ console.log(`chat bot : ${titles}/${catalog.length} noms d'articles tapés seuls
 // la barre de recherche du site se sert du même moteur quand les mots exacts ne donnent rien
 const { match } = window.VXBOT;
 for (const [q, n] of [['doudounes', 10], ['baskets', 26], ['sacs', 2], ['zzzz', 0], ['', 0]]) { const ids = match(q, catalog); if ((ids ? ids.length : 0) === n) found++; else fails.push(`  recherche du site « ${q} » → ${ids ? ids.length : 0} (attendu ${n})`); }
+// contrôle du HOCS du 20/12/2026 (sixième) : ses listes, rejouées à chaque test (test/fixtures/phrases.json)
+//  - noSearch : 151 questions « il y a / tu as / vous avez + un sujet » qui ne parlent pas d'un article (frais, garantie, contact…) :
+//    ni cartes, ni « je n'ai pas trouvé … sur le site »
+//  - around × names : 87 tournures autour de 48 noms d'articles du site (« tous les X », « tu as aussi des X ? », « X pas chères »…) : des cartes
+//    (laissées de côté : « je veux commander X » et « X en promo », où la réponse du bot passe devant ; « on peut voir on cloud ? »)
+//  - daily : ses 30 phrases de tous les jours, avec chaque mot des titres : jamais une recherche
+const PH = JSON.parse(readFileSync(new URL('./fixtures/phrases.json', import.meta.url), 'utf8'));
+let ph1 = 0, ph2 = 0, ph3 = 0, ph3n = 0;
+for (const q of PH.noSearch) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  question « ${q} » prise pour une recherche d'article (${r.query || r.missing})`); else ph1++; }
+for (const f of PH.around) for (const n of PH.names) { const q = f.replace('X', n); const r = answer(q); if (r && r.items && r.items.length) ph2++; else fails.push(`  « ${q} » doit montrer des articles`); }
+for (const w of [...new Set(catalog.flatMap((a) => a.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 1)))]) for (const f of PH.daily) { const q = f.replace('W', w); ph3n++; const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  phrase « ${q} » prise pour une recherche d'article`); else ph3++; }
+console.log(`chat bot : ${ph1}/${PH.noSearch.length} questions sur le service ne sont pas prises pour une recherche ; ${ph2}/${PH.around.length * PH.names.length} demandes d'articles tournées autrement montrent des cartes ; ${ph3}/${ph3n} phrases de plus ne lancent rien`);
 for (const q of ASKED) { const r = answer(q); if (r && r.items && r.items.length) found++; else fails.push(`  « ${q} » doit montrer des articles → ${JSON.stringify(r && (r.e ? r.e.id : r.pick ? r.pick.map((e) => e.id) : r)).slice(0, 80)}`); }
 let around = 0, daily = 0, dailyN = 0;
 for (const a of catalog) for (const f of AROUND) { const q = f(a.title); const r = answer(q); if (r && r.items && r.items.some((x) => x.id === a.id || x.title === a.title)) around++; else fails.push(`  « ${q} » ne montre pas cet article → ${JSON.stringify(r && (r.items ? r.items.map((x) => x.title) : r.e ? r.e.id : r)).slice(0, 80)}`); }

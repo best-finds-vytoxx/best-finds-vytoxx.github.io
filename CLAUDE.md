@@ -151,14 +151,22 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   (`titled`, titre le plus complet en premier) : mesuré sur les 320 titres du site le 19/12, vérifié sur tout le catalogue de test
   à chaque `npm test` ; la marque « On » ne compte que si tous les autres mots sont des mots d'articles (« chaussures on ») ou si elle est
   demandée (« tu as des on ? », « tu as des chaussures on ? ») : jamais dans « que fait-on ? » ou « là on fait comment ») ;
-  une recherche = un message fait seulement de mots d'articles, de petits mots et de mots de demande, de politesse ou de prix
-  (`REQ`, `ASK`, `PRICEW` : « bonjour jordan 4 », « tn svp », « je veux des uggs », « c'est combien les airpods ») ; tout autre mot en fait
-  une PHRASE, jamais une recherche (« c'est trop long », « ça se porte comment »), même si « long », « porte », « suit » ou « montre » sont
-  dans un titre (`clean`) ; un mot d'article juste après un sujet est un verbe (« je porte du 42 », `VERB`) ; « long », « court », « fit »
-  ne nomment jamais un article seuls (`ADJ`). Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (105 articles, pas
-  les 320 du site) : chaque titre entouré de « bonjour », « svp », « je veux », « tu as », « c'est combien » montre son article (735 cas),
-  et chaque mot des titres glissé dans 12 phrases de tous les jours ne lance rien (2 820 cas). Ne jamais resserrer un sens sans mesurer
-  l'autre (erreur du 19/12 : la règle contre « c'est trop long » avait cassé « je veux des jordan 4 ») ;
+  une recherche = un message fait de mots d'articles et de mots qui n'en font pas une phrase : petits mots, politesse, envie, prix
+  (`REQ`, `ASK`, `PRICEW`, et les petits mots de `STOP` hors `MARK` : « bonjour jordan 4 », « tn svp », « tous les nike », « tu as aussi des
+  uggs ? », « c'est combien les airpods »), plus quelques tournures retirées avant lecture (`strip` : « est-ce que », « il me faut », « tout
+  ce qui est », « pour mon copain », « taille 42 »). Trois choses en font une PHRASE, jamais une recherche : un mot de `MARK` (« c'est », « ça »,
+  « mon », « trop », « comment », « pourquoi » : « c'est trop long », « ça se porte comment »), un mot d'article juste après un sujet
+  (`VERB` : « je porte du 42 »), un mot inconnu (sauf marque + modèle après elle : « dior b23 »). « long », « court », « fit » ne nomment
+  jamais un article seuls (`ADJ`). Les mots du service (`SERVICE` : frais, garantie, contact, photos, promo, mail…) ne sont jamais des
+  mots d'articles (« mail » ≠ « maillot ») et laissent la réponse du bot passer devant. « Je n'ai pas trouvé … sur le site » n'est dit
+  que pour un vrai nom de produit ou de marque (`PRODUCTS`, ou un mot avec un chiffre : « ps5 ») ; sinon réponse habituelle ou « pas compris ».
+  Choix assumé : un mot d'article avec un seul petit mot neutre (« encore nike », « pas nike », « ok nike merci ») montre les articles.
+  Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (105 articles, pas les 320 du site) : titres entourés de
+  « bonjour », « svp », « je veux », « c'est combien » (735 cas), 87 tournures × 48 noms d'articles (4 176 cas), 151 questions sur le service,
+  et chaque mot des titres dans 42 phrases de tous les jours (10 110 cas) ; listes du HOCS dans `test/fixtures/phrases.json`.
+  Ne jamais resserrer un sens sans mesurer l'autre (erreur du 19/12 : la règle contre « c'est trop long » avait cassé « je veux des jordan 4 »),
+  et avant de dire que ça tient, écrire soi-même des phrases NEUVES dans les deux sens : le 20/12, celles déjà mesurées étaient à zéro
+  alors que des tournures jamais essayées échouaient encore ;
   (2) deux questions dans un message → deux réponses (`es`), un article et une question → les cartes puis la réponse (`then`) ;
   questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesures (ne pas survendre) : sur 70 questions
   neuves écrites par Claude, 44 comprises par l'ancien bot, 55 par le nouveau avant retouches ; sur 102 questions pièges du
