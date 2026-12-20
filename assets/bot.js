@@ -391,7 +391,7 @@
   const SEARCH = BOT.find((e) => e.id === 'search');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const notFound = (query) => ({ id: 'search', q: SEARCH.q, act: SEARCH.act,
-    a: `Je n'ai pas trouvé « <b>${esc(query)}</b> » sur le site pour l'instant.<br>1. Essaie un autre mot dans la <b>barre de recherche</b> (la marque, ou le type de produit).<br>2. Toujours rien ? Va sur le <b>groupe de discussion</b> et envoie une capture d'écran du produit en demandant gentiment le lien.` });
+    a: `Je n'ai pas trouvé «\u00a0<b>${esc(query)}</b>\u00a0» sur le site pour l'instant.<br>1. Essaie un autre mot dans la <b>barre de recherche</b> (la marque, ou le type de produit).<br>2. Toujours rien ? Va sur le <b>groupe de discussion</b> et envoie une capture d'écran du produit en demandant gentiment le lien.` });
 
   // une question à la fois : politesse, sujets écartés, article du site, puis les réponses
   const one = (text, ctx) => {

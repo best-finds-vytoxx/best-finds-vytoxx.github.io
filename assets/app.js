@@ -726,9 +726,9 @@
       const more = r.total - r.items.length;
       const order = r.cheap ? 'les moins chers' : 'les plus récents';
       const intro = r.latest ? 'Voici les derniers articles arrivés sur le site :' : r.cheapest ? 'Voici les articles les moins chers du site en ce moment :'
-        : r.partial ? `Je n'ai pas exactement ce que tu cherches sur le site. Voici ce qui s'en rapproche le plus${r.query ? ` pour « <b>${esc(r.query)}</b> »` : ''} :`
-        : r.total === 1 ? `J'ai trouvé cet article sur le site pour « <b>${esc(r.query)}</b> » :`
-        : `J'ai trouvé <b>${r.total} articles</b> sur le site pour « <b>${esc(r.query)}</b> »${more > 0 ? `. Voici ${order}` : r.cheap ? ', du moins cher au plus cher' : ''} :`;
+        : r.partial ? `Je n'ai pas exactement ce que tu cherches sur le site. Voici ce qui s'en rapproche le plus${r.query ? ` pour «\u00a0<b>${esc(r.query)}</b>\u00a0»` : ''} :`
+        : r.total === 1 ? `J'ai trouvé cet article sur le site pour «\u00a0<b>${esc(r.query)}</b>\u00a0» :`
+        : `J'ai trouvé <b>${r.total} articles</b> sur le site pour «\u00a0<b>${esc(r.query)}</b>\u00a0»${more > 0 ? `. Voici ${order}` : r.cheap ? ', du moins cher au plus cher' : ''} :`;
       const cards = r.items.map((x) => byId(x.id)).filter(Boolean).map((a) => `<a class="bm-item" href="#article-${a.id}">${img(a.cover ? small(a) : bestPhoto(a), '', a.cover ? 'is-cut' : '')}<span class="bm-it"><b>${esc(a.title)}</b><span>${esc([priceOf(a) ? eur(priceOf(a).eur) : null, a.brand || a.category].filter(Boolean).join(' · '))}</span></span></a>`).join('');
       // le bouton ouvre le catalogue sur exactement ces articles (même nombre que celui annoncé)
       const all = more > 0 ? `<div class="bm-acts"><button type="button" class="bm-act" data-find="${esc(r.query)}" data-ids="${r.ids.join(',')}"${r.cheap ? ' data-sort="cheap"' : ''}>${icon.search} Voir les ${r.total} articles</button></div>` : '';
