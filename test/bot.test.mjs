@@ -199,7 +199,22 @@ const NOT_FIND = ['combien pèse une paire de chaussures', 'combien je vais paye
   'les coupons, comment les a-t-on ?', 'payer par carte, peut-on ?', 'là on fait comment', 'de là on fait quoi', 'tu en as des', 'on paye comment', 'on peut payer par paypal', 'comment on fait', 'on',
   // un mot de tous les jours qui est aussi dans un titre (« manches longues », « shorts suit », « porte-cartes », « montres ») dans une phrase
   "c'est trop long", "pourquoi c'est si long", 'trop long', 'ça fait long', "c'est très long", 'pk c si long', "c'est super long", 'comment suit-on ?', 'comment suit on', 'on suit comment',
-  'tu me montre comment faire', 'ça se porte comment', "c'est trop court", 'je fais du sport', "j'ai un autre souci", "c'est long et cher"];
+  'tu me montre comment faire', 'ça se porte comment', "c'est trop court", 'je fais du sport', "j'ai un autre souci", "c'est long et cher",
+  // contrôle du HOCS du 20/12/2026 : un adjectif seul, « c » pour « c'est », un verbe après son sujet, « j'ai », « il faut »
+  'long', 'long ?', 'c long', 'c court', 'c porte', 'c suit', 'c montre', 'c max', 'toujours long', 'encore long', 'fit ?', 'ok fit', 'je porte du 42', 'tu suit ton colis', 'la coupe est comment',
+  "c'est en coton ?", "j'ai pas nike", 'il faut nike ?', 'je nike', 'mdr nike', 'vraiment nike', 'le colis nike', 'nike la livraison', 'chaussures on fait comment', 'pour les chaussures on fait comment'];
+// contrôle du HOCS du 20/12/2026 : un mot de politesse, d'envie ou de prix autour d'un article reste une recherche (cartes attendues)
+const ASKED = ['je veux des jordan 4', 'je voudrais une doudoune moncler', "j'aimerais des uggs", 'il me faut une doudoune', "j'ai besoin d'une doudoune", 'je veux voir les doudounes', 'bonjour jordan 4', 'tn svp',
+  'des tn stp', 'salut les tn', 'slt jordan 4', 'doudoune moncler merci', 'wsh les tn', 'vous avez encore des uggs', 'y a encore des uggs ?', 'tu as nike tech ?', 'vous avez nike tech', 'tu peux me montrer les tn',
+  'fais voir les tn', 'ok et des doudounes ?', 'sinon des tn ?', 'alors les tn', 'est-ce que tu as des tn', "s'il vous plaît une doudoune moncler", 'on a des chaussures ?', 'on a quoi comme chaussures',
+  "c'est combien les airpods", 'combien coûtent les airpods', 'les airpods sont à combien', "c'est combien Yeezy 500", "yeezy 500 c'est combien", "c'est combien Baskets Balenciaga Track", 'le prix des uggs svp',
+  'les uggs c combien svp', 'bonjour les uggs sont à combien', 'bonjour c combien les tn', "salut, c'est combien les tn ?", 'combien pour les tn stp', "c'est combien le maillot psg", 'cb la doudoune moncler',
+  'manches longues', 'tu as des manches longues ?', 'montre', 'ensemble', 'tu vends on cloud', 'est-ce que tu as on cloud', 'bonjour On Cloudmonster 3', 'dior b23'];
+// le nom d'un article entouré de ces mots doit toujours montrer cet article
+const AROUND = [(x) => `bonjour ${x}`, (x) => `${x} svp`, (x) => `je veux ${x}`, (x) => `tu as ${x} ?`, (x) => `c'est combien ${x}`, (x) => `le prix ${x} svp`, (x) => `salut c combien ${x}`];
+// chaque mot des titres glissé dans une phrase de tous les jours : jamais une recherche
+const DAILY = [(w) => `c'est trop ${w}`, (w) => `pourquoi c'est si ${w}`, (w) => `ça fait ${w}`, (w) => `comment ${w}-t-on ?`, (w) => `tu me ${w} comment faire`, (w) => `ça se ${w} comment`, (w) => `mon colis est ${w}`,
+  (w) => `j'ai un ${w} souci`, (w) => `on ${w} comment`, (w) => `j'ai pas ${w}`, (w) => `il faut ${w} ?`, (w) => `merci c'est ${w}`];
 
 
 let ok = 0;
@@ -235,7 +250,14 @@ console.log(`chat bot : ${titles}/${catalog.length} noms d'articles tapés seuls
 // la barre de recherche du site se sert du même moteur quand les mots exacts ne donnent rien
 const { match } = window.VXBOT;
 for (const [q, n] of [['doudounes', 10], ['baskets', 26], ['sacs', 2], ['zzzz', 0], ['', 0]]) { const ids = match(q, catalog); if ((ids ? ids.length : 0) === n) found++; else fails.push(`  recherche du site « ${q} » → ${ids ? ids.length : 0} (attendu ${n})`); }
+for (const q of ASKED) { const r = answer(q); if (r && r.items && r.items.length) found++; else fails.push(`  « ${q} » doit montrer des articles → ${JSON.stringify(r && (r.e ? r.e.id : r.pick ? r.pick.map((e) => e.id) : r)).slice(0, 80)}`); }
+let around = 0, daily = 0, dailyN = 0;
+for (const a of catalog) for (const f of AROUND) { const q = f(a.title); const r = answer(q); if (r && r.items && r.items.some((x) => x.id === a.id || x.title === a.title)) around++; else fails.push(`  « ${q} » ne montre pas cet article → ${JSON.stringify(r && (r.items ? r.items.map((x) => x.title) : r.e ? r.e.id : r)).slice(0, 80)}`); }
+const vocab = [...new Set(catalog.flatMap((a) => a.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2)))];
+for (const w of vocab) for (const f of DAILY) { const q = f(w); dailyN++; const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  phrase « ${q} » prise pour une recherche d'article`); else daily++; }
+console.log(`chat bot : ${around}/${catalog.length * AROUND.length} noms d'articles entourés de « bonjour », « svp », « je veux », « c'est combien »… montrent cet article`);
+console.log(`chat bot : ${daily}/${dailyN} phrases de tous les jours faites avec les mots des titres ne lancent aucune recherche`);
 for (const q of NOT_FIND) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  « ${q} » ne doit pas lancer une recherche d'article (${r.query || r.missing})`); else found++; }
 for (const [q, check, why] of FINE) { const r = answer(q); let good = false; try { good = !!check(r); } catch { good = false; } if (good) found++; else fails.push(`  « ${q} » : ${why} → ${JSON.stringify(r && (r.items ? { total: r.total, query: r.query, partial: r.partial, titres: r.items.map((a) => a.title) } : r.missing ? { missing: r.missing } : r.e ? r.e.id : r)).slice(0, 220)}`); }
-console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length + FINE.length + 5} recherches d'articles correctes`);
+console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length + FINE.length + ASKED.length + 5} recherches d'articles correctes`);
 if (fails.length) { console.log(fails.join('\n')); process.exit(1); }

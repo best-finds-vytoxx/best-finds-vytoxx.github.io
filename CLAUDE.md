@@ -151,9 +151,14 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   (`titled`, titre le plus complet en premier) : mesuré sur les 320 titres du site le 19/12, vérifié sur tout le catalogue de test
   à chaque `npm test` ; la marque « On » ne compte que si tous les autres mots sont des mots d'articles (« chaussures on ») ou si elle est
   demandée (« tu as des on ? », « tu as des chaussures on ? ») : jamais dans « que fait-on ? » ou « là on fait comment ») ;
-  une PHRASE n'est jamais une recherche : dès qu'il y a un mot de phrase (« c'est trop long », « ça se porte comment »), les mots
-  « long », « porte », « suit », « montre » ne comptent plus, même s'ils sont dans un titre (`wordy` ; mesuré sur 6 286 phrases
-  faites avec tous les mots des titres : 0 recherche à tort) ; le test tourne sur un catalogue de 105 articles, pas sur les 320 du site ;
+  une recherche = un message fait seulement de mots d'articles, de petits mots et de mots de demande, de politesse ou de prix
+  (`REQ`, `ASK`, `PRICEW` : « bonjour jordan 4 », « tn svp », « je veux des uggs », « c'est combien les airpods ») ; tout autre mot en fait
+  une PHRASE, jamais une recherche (« c'est trop long », « ça se porte comment »), même si « long », « porte », « suit » ou « montre » sont
+  dans un titre (`clean`) ; un mot d'article juste après un sujet est un verbe (« je porte du 42 », `VERB`) ; « long », « court », « fit »
+  ne nomment jamais un article seuls (`ADJ`). Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (105 articles, pas
+  les 320 du site) : chaque titre entouré de « bonjour », « svp », « je veux », « tu as », « c'est combien » montre son article (735 cas),
+  et chaque mot des titres glissé dans 12 phrases de tous les jours ne lance rien (2 820 cas). Ne jamais resserrer un sens sans mesurer
+  l'autre (erreur du 19/12 : la règle contre « c'est trop long » avait cassé « je veux des jordan 4 ») ;
   (2) deux questions dans un message → deux réponses (`es`), un article et une question → les cartes puis la réponse (`then`) ;
   questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesures (ne pas survendre) : sur 70 questions
   neuves écrites par Claude, 44 comprises par l'ancien bot, 55 par le nouveau avant retouches ; sur 102 questions pièges du
