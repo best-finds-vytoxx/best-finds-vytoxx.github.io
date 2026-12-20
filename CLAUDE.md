@@ -160,12 +160,20 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   jamais un article seuls (`ADJ`). Les mots du service (`SERVICE` : frais, garantie, contact, photos, promo, mail…) ne sont jamais des
   mots d'articles (« mail » ≠ « maillot ») et laissent la réponse du bot passer devant. « Je n'ai pas trouvé … sur le site » n'est dit
   que pour un vrai nom de produit ou de marque (`PRODUCTS`, ou un mot avec un chiffre : « ps5 ») ; sinon réponse habituelle ou « pas compris ».
+  Une question sur le service qui cite un article garde sa réponse (« combien de temps pour des tn » → délai, « quelle taille pour la
+  veste stone island » → taille) : une question de prix avec un mot de `SERVICE` n'est pas une question sur le prix de l'article, et un nom
+  d'article en plusieurs mots ne passe devant une réponse reconnue que si cette réponse vient des mots de l'article eux-mêmes (« Yeezy 500 »
+  → coupons). « tn taille 42 » : les cartes, puis la réponse sur les tailles. Mots de tous les jours qui sont aussi dans des titres (`WEAK` :
+  haut, bas, max, ensemble, box, sport…) : un article seulement seuls ou après « des, un, une, les », pas dans « en haut », « au max »,
+  « tout ensemble ».
   Choix assumé : un mot d'article avec un seul petit mot neutre (« encore nike », « pas nike », « ok nike merci ») montre les articles.
   Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (105 articles, pas les 320 du site) : titres entourés de
   « bonjour », « svp », « je veux », « c'est combien » (735 cas), 87 tournures × 48 noms d'articles (4 176 cas), 151 questions sur le service,
-  et chaque mot des titres dans 42 phrases de tous les jours (10 110 cas) ; listes du HOCS dans `test/fixtures/phrases.json`.
+  chaque mot des titres dans 42 phrases de tous les jours (10 110 cas), et 1 021 questions sur le service qui citent un article, avec
+  la réponse que le bot donnait avant le 19/12 ; listes du HOCS dans `test/fixtures/phrases.json`.
   Ne jamais resserrer un sens sans mesurer l'autre (erreur du 19/12 : la règle contre « c'est trop long » avait cassé « je veux des jordan 4 »),
-  et avant de dire que ça tient, écrire soi-même des phrases NEUVES dans les deux sens : le 20/12, celles déjà mesurées étaient à zéro
+  et avant de dire que ça tient, écrire soi-même des phrases NEUVES dans les TROIS sens (demandes d'articles, phrases de tous les jours, questions sur le service qui
+  citent un article) : le 20/12, celles déjà mesurées étaient à zéro
   alors que des tournures jamais essayées échouaient encore ;
   (2) deux questions dans un message → deux réponses (`es`), un article et une question → les cartes puis la réponse (`then`) ;
   questions sans réponse validée (point relais, Belgique, changer d'adresse : `GROUP`) → renvoi au groupe ; (3) 300 questions neuves ajoutées au test. Mesures (ne pas survendre) : sur 70 questions

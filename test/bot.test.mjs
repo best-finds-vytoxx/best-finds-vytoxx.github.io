@@ -181,6 +181,20 @@ const FINE = [
   ['des tn pas chers', (r) => r.items && r.items.length && !r.partial && r.query === 'tn', 'le libellé ne reprend pas « chers »'],
   ['on cloud en 42', (r) => r.items && r.items.length && !r.partial, 'une pointure ne donne pas « pas exactement »'],
   ["c'est pas cher", (r) => !r.items, 'une remarque, pas une demande des articles les moins chers'],
+  ['des nouvelles tn ?', (r) => r.items && r.items.length, '« nouvelles » devant un article'],
+  ['tu as des nouvelles de mon colis ?', (r) => !r.items && !r.missing, '« des nouvelles » de quelque chose'],
+  ['jveux des tn', (r) => r.items && r.items.length, 'écrit comme sur téléphone'],
+  ["g besoin d'une doudoune", (r) => r.items && r.items.length, 'idem'],
+  ['sa coute combien les tn', (r) => r.items && r.items.length, 'idem'],
+  ["c'est où les chaussures", (r) => r.items && r.items.length, 'où sont les articles'],
+  ['on peut tout mettre ensemble ?', (r) => !r.items, '« ensemble » adverbe'],
+  ['tout ensemble', (r) => !r.items, 'idem'],
+  ['en haut', (r) => !r.items, 'pas la catégorie des hauts'],
+  ['au max', (r) => !r.items, 'pas les Air Max'],
+  ['avec la box ?', (r) => !r.items, 'pas un article'],
+  ['ensemble', (r) => r.items && r.items.length, 'le mot seul reste une recherche'],
+  ['je veux un ensemble', (r) => r.items && r.items.length, 'idem après « un »'],
+  ['air max', (r) => r.items && r.items.length, 'un vrai nom d’article'],
   ['tu as des promos ?', (r) => !r.items && !r.missing && ((r.e && r.e.id === 'coupons') || (r.pick && r.pick.some((e) => e.id === 'coupons'))), 'les promos, ce sont les coupons'],
   ['il y a des frais cachés ?', (r) => !r.items && !r.missing, '« cachés » ne trouve pas « cachemire »'],
   ['vous avez un mail ?', (r) => !r.items && !r.missing, '« mail » ne trouve pas « maillot »'],
@@ -189,7 +203,7 @@ const FINE = [
   ['tn en stock ?', (r) => r.items && r.items.length, 'on parle de l’article, pas du stockage'],
   ['je veux acheter une ceinture', (r) => r.items && r.items.length, 'on parle de l’article'],
   ['comment acheter', (r) => !r.items && r.e && r.e.id === 'commander', 'la réponse sur la commande reste'],
-  ['tn taille 42', (r) => r.items && r.items.length, 'une taille après un article'],
+  ['tn taille 42', (r) => r.items && r.items.length && r.then && r.then[0].id === 'taille', 'une taille après un article : les cartes, puis la réponse sur les tailles'],
   ['quelle taille pour les tn', (r) => !r.items && r.e && r.e.id === 'taille', 'la question de taille reste'],
   ["c'est trop long", (r) => !r.items && r.e && r.e.id === 'delai', 'une plainte sur le délai, pas l’article « manches longues »'],
   ['tu as des chaussures on ?', (r) => r.items && r.items.every((a) => /\bOn\b|×On/.test(a.title)), 'la marque On demandée avec un type d’article'],
@@ -270,11 +284,16 @@ for (const [q, n] of [['doudounes', 10], ['baskets', 26], ['sacs', 2], ['zzzz', 
 //  - around × names : 87 tournures autour de 48 noms d'articles du site (« tous les X », « tu as aussi des X ? », « X pas chères »…) : des cartes
 //    (laissées de côté : « je veux commander X » et « X en promo », où la réponse du bot passe devant ; « on peut voir on cloud ? »)
 //  - daily : ses 30 phrases de tous les jours, avec chaque mot des titres : jamais une recherche
+//  - service2 (septième contrôle) : questions sur le service qui citent un article (« combien de temps pour des tn », « quelle taille
+//    pour la veste stone island », « les tn arrivent quand ») avec la réponse que le bot donnait avant le 19/12 : la même réponse, pas des cartes
 const PH = JSON.parse(readFileSync(new URL('./fixtures/phrases.json', import.meta.url), 'utf8'));
 let ph1 = 0, ph2 = 0, ph3 = 0, ph3n = 0;
 for (const q of PH.noSearch) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  question « ${q} » prise pour une recherche d'article (${r.query || r.missing})`); else ph1++; }
 for (const f of PH.around) for (const n of PH.names) { const q = f.replace('X', n); const r = answer(q); if (r && r.items && r.items.length) ph2++; else fails.push(`  « ${q} » doit montrer des articles`); }
 for (const w of [...new Set(catalog.flatMap((a) => a.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 1)))]) for (const f of PH.daily) { const q = f.replace('W', w); ph3n++; const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  phrase « ${q} » prise pour une recherche d'article`); else ph3++; }
+let ph4 = 0;
+for (const [q, id] of PH.service2) { const r = answer(q); if (r && r.e && r.e.id === id && !(r.items && r.items.length)) ph4++; else fails.push(`  « ${q} » doit garder la réponse « ${id} » → ${r && r.items ? 'cartes' : JSON.stringify(r && (r.e ? r.e.id : r.pick ? r.pick.map((e) => e.id) : r)).slice(0, 60)}`); }
+console.log(`chat bot : ${ph4}/${PH.service2.length} questions sur le service qui citent un article gardent leur réponse`);
 console.log(`chat bot : ${ph1}/${PH.noSearch.length} questions sur le service ne sont pas prises pour une recherche ; ${ph2}/${PH.around.length * PH.names.length} demandes d'articles tournées autrement montrent des cartes ; ${ph3}/${ph3n} phrases de plus ne lancent rien`);
 for (const q of ASKED) { const r = answer(q); if (r && r.items && r.items.length) found++; else fails.push(`  « ${q} » doit montrer des articles → ${JSON.stringify(r && (r.e ? r.e.id : r.pick ? r.pick.map((e) => e.id) : r)).slice(0, 80)}`); }
 let around = 0, daily = 0, dailyN = 0;
