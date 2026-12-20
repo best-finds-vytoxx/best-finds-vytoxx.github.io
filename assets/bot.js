@@ -155,13 +155,13 @@
     { re: /\b(t es|tu es|es tu|qui es tu|un robot|un bot|une ia|un humain|une vraie personne)\b/, only: true, a: "Je suis l'assistant du site : je réponds aux questions les plus posées sur la commande LoveGoBuy. Pour parler à une vraie personne, passe par le groupe de discussion.", act: 'group' },
   ];
   // sujets dont le bot ne parle pas : il renvoie vers le groupe, sans rien affirmer
-  const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|euros? par article|par article|declar\w*|legal|legale|illegal|illegale|original|originale|originales|originaux|authenti\w*|officiel|officielle|officiels|officielles|fausse|fausses|copiee?s?|copier|taxee?s?|taxer|contre facons?|dupes?|imitations?|hacco|haco|vintd|vinteed|repz|pandabuy|aaa|c est (des|du|de la) vrai\w*)\b/;
+  const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|euros? par article|par article|euros? article|\d ?e article|declar\w*|legal|legale|illegal|illegale|original|originale|originales|originaux|authenti\w*|officiel|officielle|officiels|officielles|fausse|fausses|copiee?s?|copier|taxee?s?|taxer|contre facons?|dupes?|imitations?|hacco|haco|vintd|vinteed|repz|pandabuy|aaa|c est (des|du|de la) vrai\w*)\b/;
   // questions sans réponse validée par Vytoxx : renvoi au groupe plutôt qu'une réponse à côté
   const GROUP = /\b(point relais|points relais|mondial relay|relais colis|en relais|belgique|suisse|luxembourg|dom tom|la reunion|guadeloupe|martinique|plusieurs fois|en (2|3|4|10|deux|trois|quatre) fois|\d ?x sans frais|klarna|alma|mineur|mineure|quel age|adresse de livraison|chang\w* (d |mon |l )adresse)\b/;
   const TELEGRAM = /\b(rejoindre|acceder|trouver|ou est|c est quoi|lien (du|vers le|de)) .{0,14}(telegram|groupe|canal)\b/;
   const ONE1 = /(^|[^\d.,:])1 ?[.:] ?1(?![\d.,:])(?!\s*(kg|kilo|kilos|g|gr|grammes?|euros?|€|cm|m|h|jours?)\b)/i; // « 1.1 », « 1:1 » (pas « 1,1 kg », « 1/1 », « 1.1 kg »)
   // écrit autrement à côté d'un nom d'article : « tn 1,1 », « casquette 1/1 », « jordan 4 1 1 » (sans article : un poids, une date, une taille)
-  const ONE1X = /(^|[^\d])1 ?[.,:\/ -] ?1(?!\d)(?!\s*(kg|kilo|kilos|g|gr|grammes?|euros?|€|cm|m|h|jours?|paires?|fois|colis|coupons?|articles?|semaines?|mois|pieces?)\b)/i;
+  const ONE1X = /(^|[^\d])1(\s*[^a-z0-9\s]{0,3}\s*|\s+(pour|to|point|virgule|sur)\s+)1(?!\d)(?!\s*(kg|kilo|kilos|g|gr|grammes?|euros?|€|cm|m|h|jours?|paires?|fois|colis|coupons?|articles?|semaines?|mois|pieces?)\b)/i;
   const ASIDE_A = "Pour cette question, le mieux est de demander directement sur le <b>groupe de discussion</b> : on te répondra au cas par cas.";
 
   // la réponse à UNE question (sans la recherche d'articles)
@@ -342,7 +342,7 @@
     const serviceQ = typed.some((w) => SERVICE.has(w)); // on parle du service (« 3x sans frais », « jordan en promo ») : la réponse du bot passe devant
     const asksPrice = (PRICE.test(t) || cheap) && !serviceQ && !weak0 && !SHIP.test(t) && !/ et (pas |trop |tres )?(cher|chere|chers|combien)\b/.test(t) && clean(PRICEW);
     // … ou avec un modèle que le site n'a pas (« c'est combien le maillot psg ») : seulement si aucune autre réponse ne s'y reconnaît
-    const priceLoose = (PRICE.test(t) || cheap) && !serviceQ && !weak0 && !SHIP.test(t) && !/ et (pas |trop |tres )?(cher|chere|chers|combien)\b/.test(t) && !verb && typed.every((w, i) => okWord(w, PRICEW, i) || (!STOP.has(w) && w.length > 1));
+    const priceLoose = (PRICE.test(t) || cheap) && !serviceQ && !weak0 && !SHIP.test(t) && !/ et (pas |trop |tres )?(cher|chere|chers|combien)\b/.test(t) && !verb && typed.every((w, i) => okWord(w, PRICEW, i) || (!STOP.has(w) && w.length > 1)) && unknown.every((w) => /\d/.test(w) || PRODUCTS.has(w) || PRODUCTS.has(plain(w)) || isBrand(raw[raw.indexOf(w) - 1] || '')); // un vrai produit, un modèle à chiffre, ou le mot juste après une marque
     // « en haut », « plus bas », « au max », « avec la box », « le logo », « pour le sport », « tout ensemble », « lien de la chaîne » :
     // des emplois de tous les jours, pas des articles ; « ensemble de sport », « l'ensemble », « le haut », « la chaine » en sont
     const weak = specific.length > 0 && specific.every((w) => WEAK.test(w)) && typed.some((w, i) => {
@@ -379,7 +379,12 @@
       const lit = (x, w) => { const p = plain(w); return x.title.some((k) => k === w || plain(k) === p || (p.length >= 4 && k.startsWith(p))) || ((SYN[w] || SYN[p]) && x.title.some((k) => has({ hay: ` ${k} `, toks: [k] }, w))); };
       const whole = new Map(list.map((y) => [y.x.a.id, y.x.title.every((k) => toks.some((w) => lit({ a: y.x.a, title: [k] }, w))) ? y.x.title.length : 0])); // le titre le plus complet d'abord
       const arts = within(list.map((y) => y.x.a)).sort(cheap ? (p, q) => (p.eur ?? 1e9) - (q.eur ?? 1e9) || q.id - p.id : (p, q) => whole.get(q.id) - whole.get(p.id) || q.id - p.id);
-      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: toks.filter((w) => known.includes(w) && (specific.includes(w) || /^\d+$/.test(w) || arts.slice(0, 4).every((a) => has(idx.find((x) => x.a === a), w)))).map((w) => canon(w, idx)).join(' '), partial, titled: titled || (whole2 && (bare || asksPrice)), cheap: cheap && arts.some((a) => a.eur != null), sized, exact: arts.length > 0 && whole.get(arts[0].id) > 0 };
+      // Le libellé : seulement des mots écrits dans les titres. Une couleur ou un NOMBRE n'y figure que si tous les articles montrés
+      // le portent (« tn 1;1 », « tn 2 euros », « jordan 4 100 » → « tn », « jordan »), et « 1 1 » jamais, sauf dans un titre qui le porte.
+      const shown = arts.slice(0, 4).map((a) => idx.find((x) => x.a === a));
+      let label = toks.filter((w) => known.includes(w) && ((specific.includes(w) && !/^\d+$/.test(w)) || shown.every((x) => has(x, w)))).map((w) => canon(w, idx)).join(' ');
+      if (/(^| )1 1( |$)/.test(label) && !shown.every((x) => / 1 1 /.test(flat(x.a.title)))) label = label.replace(/(^| )1( 1)+(?= |$)/g, '$11');
+      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: label, partial, titled: titled || (whole2 && (bare || asksPrice)), cheap: cheap && arts.some((a) => a.eur != null), sized, exact: arts.length > 0 && whole.get(arts[0].id) > 0 };
     }
     // demandé clairement (« tu as des … ? »), mais rien de ce nom sur le site
     // (seuls les mots de la liste PRODUCTS sont repris dans « je n'ai pas trouvé … » : jamais un mot quelconque du visiteur)

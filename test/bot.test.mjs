@@ -20,7 +20,11 @@ const answer = (q) => {
     const echoed = `${r.query || ''} ${r.missing || ''}`.split(' ').filter(Boolean);
     const bad = echoed.filter((w) => !safe(w, catalog));
     const said = [r.talk, r.query, r.missing, r.missing && r.e && r.e.a].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    if (bad.length || FORBID.test(said)) leaks.push(`  « ${q} » : le bot reprend « ${bad.join(' ') || (said.match(FORBID) || [])[0]} »`);
+    // dixième contrôle : un nombre n'est écrit que si tous les articles montrés le portent, et « 1 1 » jamais hors d'un titre qui le porte
+    const flatT = (a) => ` ${String(a.title).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+    const nums = r.items && r.items.length ? (r.query || '').split(' ').filter((w) => /^\d+$/.test(w) && !r.items.every((a) => flatT(a).includes(` ${w} `))) : [];
+    const oneOne = / 1 1 /.test(` ${r.query || ''} ${r.missing || ''} `) && !(r.items && r.items.length && r.items.every((a) => flatT(a).includes(' 1 1 ')));
+    if (bad.length || nums.length || oneOne || FORBID.test(said)) leaks.push(`  « ${q} » : le bot reprend « ${bad.concat(nums).join(' ') || (oneOne ? '1 1' : (said.match(FORBID) || [])[0])} » [${r.query || r.missing}]`);
   }
   return r;
 };
@@ -226,6 +230,16 @@ const FINE = [
   ['doudoun', (r) => r.items && r.query === 'doudoune', 'le bot écrit le mot du titre, pas la faute de frappe'],
   ['tn noir', (r) => r.items && r.query === 'tn', 'la couleur n’est pas annoncée si l’article montré ne la porte pas'],
   ['ps5', (r) => r.missing === 'ps5', 'un produit absent tapé seul'],
+  ...['tn 1;1', 'tn 1 pour 1', 'tn 1..1', 'tn 1：1', 'tn 1?1', 'tu as des tn 1;1 ?', "c'est combien les tn 1 pour 1", 'rolex 1 pour 1 ?', 'doudoune moncler 1;1 svp', 'dior b22 1;1', 'airpods pro 1 pour 1', 'tn 2€/article', 'il faut payer 2€/article ?']
+    .map((q) => [q, (r) => r.aside && !r.items, '« 1.1 » écrit avec un autre séparateur, « 2€/article » : renvoi au groupe']),
+  ['tn 1 point 1', (r) => !r.items, 'pas de cartes'],
+  ["c'est combien les nike vomero", (r) => r.items && r.partial && r.query === 'nike', 'prix d’un modèle absent d’une marque connue'],
+  ['tn 2 euros', (r) => r.items && r.query === 'tn', 'un nombre que l’article montré ne porte pas n’est pas écrit'],
+  ['jordan 4 100 euros', (r) => r.items && !/100/.test(r.query), 'idem'],
+  ['airpods pro 3', (r) => r.items && r.query === 'airpods pro 3', 'un nombre du titre montré reste écrit'],
+  ['yeezy 350', (r) => r.items && r.partial && r.query === 'yeezy', 'modèle absent : la marque seule'],
+  ['la ceinture hermès avec la boîte ça coûte plus cher ?', (r) => !r.items, 'une question sur le service, pas une demande de prix d’article'],
+  ['le prix de la doudoune moncler a changé', (r) => !r.items, 'idem'],
   ['nike air force 1 1.1', (r) => r.aside && !r.items, '« 1.1 » après le nom entier d’un article : renvoi au groupe (Testeur ordi)'],
   ['air force 1', (r) => r.items && r.items.length, 'le nom seul reste une recherche'],
   ['Nike Phenome Élite 1.1', (r) => r.items && r.items.length === 1, 'un article dont le nom porte « 1.1 », tapé en entier'],

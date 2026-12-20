@@ -170,15 +170,15 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   du site ou dans sa propre liste `PRODUCTS` (`query` = mots connus seulement ; « je n'ai pas trouvé « ps5 » » = mots de `PRODUCTS` seulement ;
   modèle inconnu : « Je n'ai pas exactement ce que tu cherches… pour « nike » »). Il ne peut donc écrire ni « rep », « fake », « vinted »,
   « hacoo », ni une faute de frappe, ni un mot quelconque : un mot rapproché d'un titre est écrit comme dans le titre (`canon` : « doudoun » →
-  « doudoune », « replika » → « replica », et ce « replica » compte alors comme sujet écarté), une couleur n'est annoncée que si les articles
-  montrés la portent. `npm test` le contrôle sur chaque réponse du fichier (plus de 17 000). Restent écrits tels quels les mots des titres
+  « doudoune », « replika » → « replica », et ce « replica » compte alors comme sujet écarté), une couleur ou un NOMBRE n'est écrit que si tous
+  les articles montrés le portent (« tn 2 euros », « jordan 4 100 » → « tn », « jordan »), et « 1 1 » jamais hors d'un titre qui le porte. `npm test` le contrôle sur chaque réponse du fichier (plus de 17 000). Restent écrits tels quels les mots des titres
   de Vytoxx (« top quality », « UA », « 1.1 » dans « Nike Phenome Élite 1.1 » tapé en entier).
-  Sujet écarté (`ASIDE` : rep, fake, fausses, copiées, dupes, vinted, hacoo, taxes, TVA… ; « 1.1 » / « 1:1 » écrit ainsi, ou « 1,1 », « 1/1 »
-  à côté d'un nom d'article ; pas « 1,1 kg » ni « commandé le 1/1 ») ou sans réponse validée (`GROUP`) → toujours le renvoi au groupe, jamais
+  Sujet écarté (`ASIDE` : rep, fake, fausses, copiées, dupes, vinted, hacoo, taxes, TVA… ; « 1.1 » / « 1:1 » écrit ainsi, ou deux « 1 » séparés par
+  n'importe quel signe (« 1,1 », « 1/1 », « 1;1 », « 1 pour 1 ») à côté d'un nom d'article ; pas « 1,1 kg » ni « commandé le 1/1 » ; « 2€/article ») ou sans réponse validée (`GROUP`) → toujours le renvoi au groupe, jamais
   de cartes. Seule exception : le nom entier d'un article tapé tel quel, ou le mot écarté ET les autres mots de la demande sont tous dans
   le nom de l'article montré (« replica margiela » → « Sneakers Replica Maison Margiela » ; « replica jordan 4 » → groupe). Tests : 434
-  questions (`aside2` dans phrases.json) et les cas du neuvième contrôle. Une forme pas encore dans `ASIDE` (« repp ») montre des cartes,
-  mais le mot n'est pas repris.
+  questions (`aside2` dans phrases.json) et les cas du neuvième contrôle. Une forme pas encore dans `ASIDE` (« repp », « un point un ») peut
+  montrer des cartes, mais le mot n'est jamais repris : c'est la garantie côté sortie qui compte, pas la liste.
   Choix assumé : un mot d'article avec un seul petit mot neutre (« encore nike », « pas nike », « ok nike merci ») montre les articles.
   Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (108 articles, pas les 320 du site) : titres entourés de
   « bonjour », « svp », « je veux », « c'est combien » (756 cas), 87 tournures × 48 noms d'articles (4 176 cas), 151 questions sur le service,
