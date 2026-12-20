@@ -112,7 +112,7 @@
     let t = String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
       .replace(/€/g, ' euros ').replace(/['’`´]/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
     t = t.split(' ').map((w) => (w in SMS ? SMS[w] : w)).filter(Boolean).join(' ');
-    return ` ${t} `.replace(/\s+/g, ' ').replace(/ c est est /g, ' c est ').replace(/ portes? cartes? /g, ' portecartes ').replace(/ air pods? /g, ' airpods '); // « porte carte » n'est pas une carte bancaire
+    return ` ${t} `.replace(/\s+/g, ' ').replace(/ c est est /g, ' c est ').replace(/ portes? cartes? /g, ' portecartes ').replace(/ t shirts? /g, ' tshirt ').replace(/ air pods? /g, ' airpods '); // « porte carte » n'est pas une carte bancaire
   };
   // mots trop courants pour départager deux réponses
   const STOP = new Set(('a au aux avec dans chez sans entre ca ce ces cet cette c d de des du elle en est et etre il ils j je l la le les leur lui m ma me mes moi mon n ne nous on ou par pas pour qu que qui quoi quel quelle quels quelles s sa se ses si son sur t ta te tes toi ton tu un une vos votre vous y '
@@ -237,6 +237,17 @@
   const PRICE = /\b(prix|combien|coute|coutent|cher)\b/;
   const flat = (s) => ` ${String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
   const plain = (w) => w.replace(/(s|x)$/, '');
+  // le mot tel qu'il est écrit dans un titre du site : « replika » → « replica », « doudoun » → « doudoune » (le bot ne recopie pas une faute)
+  const canon = (w, idx) => {
+    const syn = SYN[w] || SYN[plain(w)];
+    // une faute de frappe connue (« monclair », « addidas ») : le bot écrit le vrai nom
+    if (syn) return syn.length === 1 && !syn[0].includes(' ') && syn[0].slice(0, 2) === w.slice(0, 2) && Math.abs(syn[0].length - w.length) <= 2 && syn[0] !== plain(w) && !idx.some((x) => x.toks.includes(w)) ? syn[0] : w;
+    if (/^\d+$/.test(w)) return w;
+    const p = plain(w);
+    if (idx.some((x) => x.toks.some((k) => k === w || plain(k) === p))) return w;
+    for (const x of idx) { const k = x.toks.find((k) => (p.length >= 4 && k.startsWith(p)) || (w.length >= 7 && k.length >= 7 && w.slice(0, 2) === k.slice(0, 2) && lev1(w, k))); if (k) return k; }
+    return w;
+  };
   const INDEX = new WeakMap();
   const indexOf = (catalog) => {
     if (!INDEX.has(catalog)) INDEX.set(catalog, catalog.map((a) => { const hay = flat(`${a.title} ${a.brand || ''} ${a.category || ''}`); return { a, hay, toks: hay.trim().split(' '), title: flat(a.title).trim().split(' ').filter((k) => k.length > 1 || /\d/.test(k)), brand: flat(a.brand || '').trim().split(' ').filter(Boolean) }; }));
@@ -368,12 +379,13 @@
       const lit = (x, w) => { const p = plain(w); return x.title.some((k) => k === w || plain(k) === p || (p.length >= 4 && k.startsWith(p))) || ((SYN[w] || SYN[p]) && x.title.some((k) => has({ hay: ` ${k} `, toks: [k] }, w))); };
       const whole = new Map(list.map((y) => [y.x.a.id, y.x.title.every((k) => toks.some((w) => lit({ a: y.x.a, title: [k] }, w))) ? y.x.title.length : 0])); // le titre le plus complet d'abord
       const arts = within(list.map((y) => y.x.a)).sort(cheap ? (p, q) => (p.eur ?? 1e9) - (q.eur ?? 1e9) || q.id - p.id : (p, q) => whole.get(q.id) - whole.get(p.id) || q.id - p.id);
-      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: toks.filter((w) => known.includes(w)).join(' '), partial, titled: titled || (whole2 && (bare || asksPrice)), cheap: cheap && arts.some((a) => a.eur != null), sized, exact: arts.length > 0 && whole.get(arts[0].id) > 0 };
+      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: toks.filter((w) => known.includes(w) && (specific.includes(w) || /^\d+$/.test(w) || arts.slice(0, 4).every((a) => has(idx.find((x) => x.a === a), w)))).map((w) => canon(w, idx)).join(' '), partial, titled: titled || (whole2 && (bare || asksPrice)), cheap: cheap && arts.some((a) => a.eur != null), sized, exact: arts.length > 0 && whole.get(arts[0].id) > 0 };
     }
     // demandé clairement (« tu as des … ? »), mais rien de ce nom sur le site
     // (seuls les mots de la liste PRODUCTS sont repris dans « je n'ai pas trouvé … » : jamais un mot quelconque du visiteur)
     const prod = named.filter((w) => PRODUCTS.has(w) || PRODUCTS.has(plain(w)));
-    if (intent && soft && prod.length && !specific.length && toks.length <= 5) return { items: [], ids: [], total: 0, query: prod.join(' '), partial: false };
+    const onlyProd = !intent && free && prod.length > 0 && typed.every((w) => PRODUCTS.has(w) || PRODUCTS.has(plain(w)) || REQ.has(w) || FILL.test(w) || /^\d+$/.test(w)); // « ps5 », « ps5 svp »
+    if ((intent || onlyProd) && soft && prod.length && !specific.length && toks.length <= 5) return { items: [], ids: [], total: 0, query: prod.join(' '), partial: false };
     return null;
   };
   const SEARCH = BOT.find((e) => e.id === 'search');
@@ -396,13 +408,17 @@
     if (found && /\b(saisi|confisqu)/.test(t) && (ASIDE.test(t) || one1 || ONE1X.test(String(text)))) found = null;
     // (jamais sur une simple demande : le bot écrirait lui-même « rep », « fake », « vinted » dans sa réponse)
     // sauf si le mot écarté est dans le nom même de l'article montré (« Sneakers Replica Maison Margiela ») ou si ce nom est tapé en entier
+    const said = found && found.items.length ? ` ${found.query} ` : '';
+    const asideQ = ASIDE.test(said);
     const inName = () => {
-      const m = t.match(new RegExp(ASIDE.source, 'g')) || []; const top = found.items[0]; if (!m.length || !top || one1 || found.partial) return false;
+      const m = `${t}${said}`.match(new RegExp(ASIDE.source, 'g')) || []; const top = found.items[0]; if (!m.length || !top || one1 || found.partial) return false;
       const tt = flat(top.title); const mw = m.join(' ').split(' '); const others = found.query.split(' ').filter((w) => w && !mw.includes(w));
       // le mot écarté ET les autres mots de la demande sont tous dans le nom de l'article montré (« replica margiela », pas « replica jordan 4 »)
       return m.every((x) => tt.includes(` ${x} `)) && others.length > 0 && others.every((w) => tt.includes(` ${w}`));
     };
-    if (!aside && found && found.items.length && ONE1X.test(String(text)) && !(found.titled && found.exact)) return { talk: ASIDE_A, act: 'group', aside: true };
+    const named11 = () => found.titled && found.exact && / 1 1 /.test(flat(found.items[0].title));
+    if (found && found.items.length && (one1 || ONE1X.test(String(text))) && !/\b(saisi|confisqu)/.test(t) && !named11()) return { talk: ASIDE_A, act: 'group', aside: true };
+    if (asideQ && !aside && !(found.titled && found.exact) && !inName()) return { talk: ASIDE_A, act: 'group', aside: true };
     if ((aside || GROUP.test(t)) && found && !(found.titled && found.exact) && !(aside && inName())) found = null;
     // « tn taille 42 » : l'article, puis la réponse sur les tailles
     if (found && found.items.length) return found.sized ? { e: SEARCH, ...found, then: [BOT.find((e) => e.id === 'taille')] } : { e: SEARCH, ...found };
@@ -431,7 +447,7 @@
   };
   /** Pour la barre de recherche du site : les articles qui correspondent aux mots tapés, pluriels et autres noms compris (ids), ou null. */
   const match = (text, catalog) => { const r = find(text, catalog, { hits: 0 }, true); return r && r.ids.length ? r.ids : null; };
-  // un mot que le bot peut écrire lui-même : mot d'un titre du site, ou de sa propre liste de produits
-  const safe = (w, catalog) => PRODUCTS.has(w) || PRODUCTS.has(plain(w)) || indexOf(catalog).some((x) => has(x, w));
+  // un mot que le bot peut écrire lui-même : mot écrit tel quel dans un titre du site, ou de ses propres listes (produits, autres noms)
+  const safe = (w, catalog) => PRODUCTS.has(w) || PRODUCTS.has(plain(w)) || !!(SYN[w] || SYN[plain(w)]) || indexOf(catalog).some((x) => x.toks.some((k) => k === w || plain(k) === plain(w)));
   window.VXBOT = { BOT, answer, find, match, norm, safe, debug: (q) => { const t = norm(q), ws = words(t); return IDX.map((x) => [x.e.id, x.re.filter(({ r }) => r.test(t)).length, ws.filter((w) => x.keys.has(stem(w)))]).filter((x) => x[1] || x[2].length); } };
 })();

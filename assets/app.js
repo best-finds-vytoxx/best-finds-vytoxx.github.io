@@ -206,6 +206,10 @@
     drawer.classList.remove('on'); document.body.classList.remove('locked'); menuBtn.setAttribute('aria-expanded', 'false');
     setTimeout(() => { drawer.hidden = true; }, 260);
   };
+  // « Tous les articles » du pied de page : on repart du catalogue entier (le choix fait depuis le chat ne reste pas)
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.foot-col a[href="#catalogue"]')) { state.cat = 'Tous'; state.q = ''; state.only = null; state.brand = ''; catScroll = 0; if (location.hash === '#catalogue') route(); }
+  });
   menuBtn.addEventListener('click', openMenu);
   drawer.addEventListener('click', (e) => {
     const c = e.target.closest('[data-cat]');
@@ -744,6 +748,7 @@
       bubble('bot', NONE, ['search', 'group']); return { html: NONE, act: ['search', 'group'] };
     };
     const asked = new Set();
+    let due = 0;
     const ask = (text) => {
       text = String(text || '').trim();
       if (!text) return;
@@ -760,17 +765,21 @@
         const out = botSay(r);
         quiet = false;
         // réponse plus haute que la place libre (petit écran, deux réponses) : on montre son début, sinon sa fin
-        const first = before ? before.nextElementSibling : feed.firstElementChild, last = feed.lastElementChild;
-        const room = form.getBoundingClientRect().top - Math.max(0, document.querySelector('.top')?.getBoundingClientRect().bottom || 0) - 16;
-        if (first && last.getBoundingClientRect().bottom - first.getBoundingClientRect().top > room) first.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        else last?.scrollIntoView({ block: 'end', behavior: 'smooth' });
         if (r && r.e) [...(r.es || [r.e]), ...(r.then || [])].forEach((e) => asked.add(BOT.find((x) => x.id === e.id) || e));
         [].concat(out).forEach((o) => botLog.push(['bot', o]));
         showSugg([...asked], r && (r.pick || r.near));
-      }, 550 + Math.random() * 350);
+        // réponse plus haute que la place libre (petit écran, deux réponses) : on montre son début ; sinon sa fin, avec les
+        // questions proposées dessous quand elles tiennent aussi (elles ne restent plus à moitié cachées sous le champ)
+        const first = before ? before.nextElementSibling : feed.firstElementChild, last = feed.lastElementChild;
+        const room = form.getBoundingClientRect().top - Math.max(0, document.querySelector('.top')?.getBoundingClientRect().bottom || 0) - 16;
+        const top = first ? first.getBoundingClientRect().top : 0;
+        if (first && last.getBoundingClientRect().bottom - top > room) first.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        else if (first && sugg.offsetHeight && sugg.getBoundingClientRect().bottom - top <= room) sugg.scrollIntoView({ block: 'end', behavior: 'smooth' });
+        else last?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+      }, (due = Math.max(Date.now() + 550 + Math.random() * 350, due + 250)) - Date.now()); // deux envois coup sur coup : réponses dans l'ordre
     };
     // la conversation est gardée tant que la page n'est pas rechargée ; au retour d'une fiche, on revient à la dernière réponse
-    bubble('bot', `Salut 👋 Je réponds aux questions sur la commande LoveGoBuy (délais, livraison, coupons, remboursement…) et je peux chercher un article du site pour toi : écris par exemple « doudoune Moncler ». Touche une question ci-dessous ou écris la tienne.`);
+    bubble('bot', `Salut 👋 Je réponds aux questions sur la commande LoveGoBuy (délais, livraison, coupons, remboursement…) et je peux chercher un article du site pour toi : écris par exemple «\u00a0doudoune Moncler\u00a0». Touche une question ci-dessous ou écris la tienne.`);
     botLog.forEach(([who, x]) => (who === 'me' ? bubble('me', esc(x)) : bubble('bot', x.html, x.act)));
     if (botLog.length) requestAnimationFrame(() => feed.lastElementChild?.scrollIntoView({ block: 'end' }));
     showSugg();
@@ -778,7 +787,7 @@
     feed.addEventListener('click', (ev) => {
       const q = ev.target.closest('[data-q]'); if (q) { ask(q.dataset.q); return; }
       const f = ev.target.closest('[data-find]');
-      if (f) { state.q = f.dataset.find; state.only = new Set(f.dataset.ids.split(',').map(Number)); if (f.dataset.sort) state.sort = f.dataset.sort; state.cat = 'Tous'; state.brand = ''; catScroll = 0; location.hash = 'catalogue'; return; }
+      if (f) { state.q = f.dataset.find; state.only = new Set(f.dataset.ids.split(',').map(Number)); state.sort = f.dataset.sort || 'recent'; state.cat = 'Tous'; state.brand = ''; catScroll = 0; location.hash = 'catalogue'; return; }
       const b = ev.target.closest('[data-act]'); if (b) ACTS[b.dataset.act][1]();
     });
     form.addEventListener('submit', (ev) => { ev.preventDefault(); ask(input.value); input.value = ''; });

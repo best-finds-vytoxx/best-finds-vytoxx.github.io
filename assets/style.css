@@ -1342,7 +1342,7 @@ body::before { background: var(--gl-bar); -webkit-backdrop-filter: blur(18px); b
 
 /* chat bot : la fin d'une réponse (prix, bouton) ne doit pas passer sous le champ de saisie collé en bas ; un lien collé ne déborde pas */
 .bm { scroll-margin-bottom: 96px; scroll-margin-top: 8px; }
-@media (max-width: 640px) { .bm-act { height: 44px; } }
+@media (max-width: 640px), (pointer: coarse) { .bm-act { height: 44px; } .bm-picks .chip { min-height: 44px; } }
 .bm-b { overflow-wrap: anywhere; min-width: 0; }
 .bot-sugg { scroll-margin-bottom: 96px; }
 /* chat bot : articles du site trouvés par le bot, en petites cartes à toucher */

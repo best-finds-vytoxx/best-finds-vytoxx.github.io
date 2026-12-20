@@ -169,7 +169,10 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   Règle de fond (neuvième contrôle, 20/12/2026) : dans sa phrase, le bot ne recopie JAMAIS un mot du visiteur qui n'est pas dans un titre
   du site ou dans sa propre liste `PRODUCTS` (`query` = mots connus seulement ; « je n'ai pas trouvé « ps5 » » = mots de `PRODUCTS` seulement ;
   modèle inconnu : « Je n'ai pas exactement ce que tu cherches… pour « nike » »). Il ne peut donc écrire ni « rep », « fake », « vinted »,
-  « hacoo », ni une faute de frappe, ni un mot quelconque. `npm test` le contrôle sur chaque réponse du fichier (plus de 17 000).
+  « hacoo », ni une faute de frappe, ni un mot quelconque : un mot rapproché d'un titre est écrit comme dans le titre (`canon` : « doudoun » →
+  « doudoune », « replika » → « replica », et ce « replica » compte alors comme sujet écarté), une couleur n'est annoncée que si les articles
+  montrés la portent. `npm test` le contrôle sur chaque réponse du fichier (plus de 17 000). Restent écrits tels quels les mots des titres
+  de Vytoxx (« top quality », « UA », « 1.1 » dans « Nike Phenome Élite 1.1 » tapé en entier).
   Sujet écarté (`ASIDE` : rep, fake, fausses, copiées, dupes, vinted, hacoo, taxes, TVA… ; « 1.1 » / « 1:1 » écrit ainsi, ou « 1,1 », « 1/1 »
   à côté d'un nom d'article ; pas « 1,1 kg » ni « commandé le 1/1 ») ou sans réponse validée (`GROUP`) → toujours le renvoi au groupe, jamais
   de cartes. Seule exception : le nom entier d'un article tapé tel quel, ou le mot écarté ET les autres mots de la demande sont tous dans
@@ -177,9 +180,9 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   questions (`aside2` dans phrases.json) et les cas du neuvième contrôle. Une forme pas encore dans `ASIDE` (« repp ») montre des cartes,
   mais le mot n'est pas repris.
   Choix assumé : un mot d'article avec un seul petit mot neutre (« encore nike », « pas nike », « ok nike merci ») montre les articles.
-  Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (107 articles, pas les 320 du site) : titres entourés de
-  « bonjour », « svp », « je veux », « c'est combien » (749 cas), 87 tournures × 48 noms d'articles (4 176 cas), 151 questions sur le service,
-  chaque mot des titres dans 42 phrases de tous les jours (10 320 cas), et 1 021 questions sur le service qui citent un article, avec
+  Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (108 articles, pas les 320 du site) : titres entourés de
+  « bonjour », « svp », « je veux », « c'est combien » (756 cas), 87 tournures × 48 noms d'articles (4 176 cas), 151 questions sur le service,
+  chaque mot des titres dans 42 phrases de tous les jours (10 362 cas), et 1 021 questions sur le service qui citent un article, avec
   la réponse que le bot donnait avant le 19/12 ; listes du HOCS dans `test/fixtures/phrases.json`.
   Ne jamais resserrer un sens sans mesurer l'autre (erreur du 19/12 : la règle contre « c'est trop long » avait cassé « je veux des jordan 4 »),
   et avant de dire que ça tient, écrire soi-même des phrases NEUVES dans les TROIS sens (demandes d'articles, phrases de tous les jours, questions sur le service qui

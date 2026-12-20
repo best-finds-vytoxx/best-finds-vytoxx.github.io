@@ -157,7 +157,7 @@ const FIND = [
   ['doudoune moncler', 'doudoune moncler', 2, 'Doudoune Moncler'], ['tu as des jordan ?', 'jordan', 1, 'Travis Scott'], ['vous avez des ralph lauren ?', 'ralph lauren', 4, ''],
   ['je cherche des baskets', 'baskets', 26, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
   ['prix des airpods', 'airpods', 2, 'Apple AirPods'], ['nike tech', 'nike tech', 5, ''], ['t as des sacoches ?', 'sacoches', 2, 'Sacs'], ['tu as le lien de la veste stone island', 'veste stone island', 6, ''],
-  ['vous avez le lien des air force ?', 'air force', 2, ''], ['montre moi les ensembles nike', 'ensembles nike', 4, 'Ensemble Nike Trail'], ['y a des uggs ?', 'uggs', 2, ''], ['monclair', 'monclair', 3, ''],
+  ['vous avez le lien des air force ?', 'air force', 2, ''], ['montre moi les ensembles nike', 'ensembles nike', 4, 'Ensemble Nike Trail'], ['y a des uggs ?', 'uggs', 2, ''], ['monclair', 'moncler', 3, ''],
   ['vous avez la ps5 ?', 'ps5', 0, ''], ['je cherche des converse', 'converse', 0, ''], ['tu as des lunettes de soleil cartier', 'lunettes', 1, 'Chrome Hearts Glasses'],
 ];
 // défauts trouvés par le testeur le 19/12/2026 : [question, ce que la réponse doit vérifier]
@@ -221,6 +221,15 @@ const FINE = [
     ['1 + 1 coupon ça marche ?', 'coupons'], ['taille 1 1', 'taille']]
     .map(([q, id]) => [q, (r) => !r.aside && !r.items && ((r.e && r.e.id === id) || (r.pick && r.pick.some((e) => e.id === id))), `« 1,1 kg », « 1/1 » ne sont pas « 1.1 » : réponse ${id}`]),
   ['replica margiela', (r) => r.items && r.items.length === 1 && /Replica/.test(r.items[0].title), 'le mot est dans le nom de l’article, avec un autre mot de ce nom'],
+  // Testeur téléphone, 20/12/2026 : une faute de frappe rapprochée d'un titre n'est pas recopiée, et « replika » compte comme « replica »
+  ...['tn replika', 'jordan replika', 'tn replicca', 'tn replicaa', 'replika', 'tu as des tn replika ?'].map((q) => [q, (r) => r.aside && !r.items, 'variante de « replica » à côté d’un article : renvoi au groupe']),
+  ['doudoun', (r) => r.items && r.query === 'doudoune', 'le bot écrit le mot du titre, pas la faute de frappe'],
+  ['tn noir', (r) => r.items && r.query === 'tn', 'la couleur n’est pas annoncée si l’article montré ne la porte pas'],
+  ['ps5', (r) => r.missing === 'ps5', 'un produit absent tapé seul'],
+  ['nike air force 1 1.1', (r) => r.aside && !r.items, '« 1.1 » après le nom entier d’un article : renvoi au groupe (Testeur ordi)'],
+  ['air force 1', (r) => r.items && r.items.length, 'le nom seul reste une recherche'],
+  ['Nike Phenome Élite 1.1', (r) => r.items && r.items.length === 1, 'un article dont le nom porte « 1.1 », tapé en entier'],
+  ['t-shirt', (r) => r.items && r.items.every((a) => /t-?shirt/i.test(a.title)), '« t-shirt » avec un tiret'],
   ['nike vomero', (r) => r.items && r.partial && r.query === 'nike', 'le mot inconnu n’est pas recopié'],
   ...['là haut', '5 articles max ?', 'à la chaîne', 'prix bas ?', 'bas les prix', "c'est pour un ami"].map((q) => [q, (r) => !r.items, 'un emploi de tous les jours, pas un article']),
   ['Sneakers Replica Maison Margiela', (r) => r.items && r.items.length, 'le nom entier d’un article du site est montré'],
