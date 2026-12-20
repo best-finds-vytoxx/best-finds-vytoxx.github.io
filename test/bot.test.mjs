@@ -238,8 +238,13 @@ const FINE = [
   ['jordan 4 100 euros', (r) => r.items && !/100/.test(r.query), 'idem'],
   ['airpods pro 3', (r) => r.items && r.query === 'airpods pro 3', 'un nombre du titre montré reste écrit'],
   ['yeezy 350', (r) => r.items && r.partial && r.query === 'yeezy', 'modèle absent : la marque seule'],
-  ['la ceinture hermès avec la boîte ça coûte plus cher ?', (r) => !r.items, 'une question sur le service, pas une demande de prix d’article'],
-  ['le prix de la doudoune moncler a changé', (r) => !r.items, 'idem'],
+  // onzième contrôle : trois corrections « au passage » avaient cassé l'autre sens
+  ...["c'est combien les tn environ", "combien coûte la doudoune moncler aujourd'hui", "les ugg c'est combien à peu près", "c'est combien les tn en cuir", "c'est combien les jordan 4 au total", 'combien coûte la ceinture hermès avec la boîte']
+    .map((q) => [q, (r) => r.items && r.items.length, 'une question de prix avec un mot en plus montre toujours l’article']),
+  ...[['mon 2e article est bloqué', 'bloque'], ['comment suivre mon 2e article', 'suivi'], ['je peux me faire rembourser le 2e article ?', 'rembours'], ['combien de temps pour le 3e article', 'delai']]
+    .map(([q, id]) => [q, (r) => !r.aside && !r.items && ((r.e && r.e.id === id) || (r.pick && r.pick.some((e) => e.id === id))), `« 2e article » n’est pas « 2 € par article » : réponse ${id}`]),
+  ...['25 euros, article abîmé je fais quoi', 'payé 12 euro article annulé remboursement ?', 'remboursement de 25 euros article non conforme'].map((q) => [q, (r) => !r.aside, '« N euros, article … » garde sa réponse']),
+  ...['jordan 11', 'air jordan 11', 'tu as des jordan 11 ?', "c'est combien les jordan 11", 'tn 11', 'tn 11€', 'pull ralph lauren taille 11', 'airpods 11'].map((q) => [q, (r) => r.items && r.items.length && !/\b11\b/.test(r.query), '« 11 » n’est pas « 1.1 » : des cartes, sans « 11 » dans la phrase']),
   ['nike air force 1 1.1', (r) => r.aside && !r.items, '« 1.1 » après le nom entier d’un article : renvoi au groupe (Testeur ordi)'],
   ['air force 1', (r) => r.items && r.items.length, 'le nom seul reste une recherche'],
   ['Nike Phenome Élite 1.1', (r) => r.items && r.items.length === 1, 'un article dont le nom porte « 1.1 », tapé en entier'],
@@ -366,6 +371,13 @@ console.log(`chat bot : ${daily}/${dailyN} phrases de tous les jours faites avec
 for (const q of NOT_FIND) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  « ${q} » ne doit pas lancer une recherche d'article (${r.query || r.missing})`); else found++; }
 for (const [q, check, why] of FINE) { const r = answer(q); let good = false; try { good = !!check(r); } catch { good = false; } if (good) found++; else fails.push(`  « ${q} » : ${why} → ${JSON.stringify(r && (r.items ? { total: r.total, query: r.query, partial: r.partial, titres: r.items.map((a) => a.title) } : r.missing ? { missing: r.missing } : r.e ? r.e.id : r)).slice(0, 220)}`); }
 console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length + FINE.length + ASKED.length + 5} recherches d'articles correctes`);
+// un article dont le nom porte « 11 » (aucun sur le site aujourd'hui) doit rester trouvable, tapé en entier ou non
+let eleven = 0;
+for (const title of ['Air Jordan 11 Retro', 'Coque iPhone 11', 'Apple Watch Series 11']) {
+  const plus = [...catalog, { id: 99011, title, brand: title.split(' ')[0], category: 'Autres' }];
+  for (const q of [title, `tu as ${title} ?`, `c'est combien ${title}`]) { const r = ask(q, { catalog: plus }); if (r && r.items && r.items.some((a) => a.id === 99011)) eleven++; else fails.push(`  « ${q} » doit montrer l'article « ${title} »`); }
+}
+console.log(`chat bot : ${eleven}/9 demandes d'un article dont le nom porte « 11 » le montrent`);
 console.log(`chat bot : ${checked} réponses contrôlées, ${leaks.length} où le bot reprend un mot absent des titres du site`);
 fails.push(...leaks.slice(0, 40));
 if (fails.length) { console.log(fails.join('\n')); process.exit(1); }

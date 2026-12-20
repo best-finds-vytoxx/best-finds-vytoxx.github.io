@@ -155,13 +155,14 @@
     { re: /\b(t es|tu es|es tu|qui es tu|un robot|un bot|une ia|un humain|une vraie personne)\b/, only: true, a: "Je suis l'assistant du site : je réponds aux questions les plus posées sur la commande LoveGoBuy. Pour parler à une vraie personne, passe par le groupe de discussion.", act: 'group' },
   ];
   // sujets dont le bot ne parle pas : il renvoie vers le groupe, sans rien affirmer
-  const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|euros? par article|par article|euros? article|\d ?e article|declar\w*|legal|legale|illegal|illegale|original|originale|originales|originaux|authenti\w*|officiel|officielle|officiels|officielles|fausse|fausses|copiee?s?|copier|taxee?s?|taxer|contre facons?|dupes?|imitations?|hacco|haco|vintd|vinteed|repz|pandabuy|aaa|c est (des|du|de la) vrai\w*)\b/;
+  const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|euros? par article|par article|declar\w*|legal|legale|illegal|illegale|original|originale|originales|originaux|authenti\w*|officiel|officielle|officiels|officielles|fausse|fausses|copiee?s?|copier|taxee?s?|taxer|contre facons?|dupes?|imitations?|hacco|haco|vintd|vinteed|repz|pandabuy|aaa|c est (des|du|de la) vrai\w*)\b/;
   // questions sans réponse validée par Vytoxx : renvoi au groupe plutôt qu'une réponse à côté
   const GROUP = /\b(point relais|points relais|mondial relay|relais colis|en relais|belgique|suisse|luxembourg|dom tom|la reunion|guadeloupe|martinique|plusieurs fois|en (2|3|4|10|deux|trois|quatre) fois|\d ?x sans frais|klarna|alma|mineur|mineure|quel age|adresse de livraison|chang\w* (d |mon |l )adresse)\b/;
   const TELEGRAM = /\b(rejoindre|acceder|trouver|ou est|c est quoi|lien (du|vers le|de)) .{0,14}(telegram|groupe|canal)\b/;
   const ONE1 = /(^|[^\d.,:])1 ?[.:] ?1(?![\d.,:])(?!\s*(kg|kilo|kilos|g|gr|grammes?|euros?|€|cm|m|h|jours?)\b)/i; // « 1.1 », « 1:1 » (pas « 1,1 kg », « 1/1 », « 1.1 kg »)
   // écrit autrement à côté d'un nom d'article : « tn 1,1 », « casquette 1/1 », « jordan 4 1 1 » (sans article : un poids, une date, une taille)
-  const ONE1X = /(^|[^\d])1(\s*[^a-z0-9\s]{0,3}\s*|\s+(pour|to|point|virgule|sur)\s+)1(?!\d)(?!\s*(kg|kilo|kilos|g|gr|grammes?|euros?|€|cm|m|h|jours?|paires?|fois|colis|coupons?|articles?|semaines?|mois|pieces?)\b)/i;
+  const ONE1X = /(^|[^\d])1(\s+|\s*[^a-z0-9\s]{1,3}\s*|\s+(pour|to|point|virgule|sur)\s+)1(?!\d)(?!\s*(kg|kilo|kilos|g|gr|grammes?|euros?|€|cm|m|h|jours?|paires?|fois|colis|coupons?|articles?|semaines?|mois|pieces?)\b)/i;
+  const TAX = /\d\s*(€|e|euros?|balles?)\s*\/\s*(l['’ ]\s*)?(article|articles|paire|piece|pièce|produit)/i; // « 2€/article »
   const ASIDE_A = "Pour cette question, le mieux est de demander directement sur le <b>groupe de discussion</b> : on te répondra au cas par cas.";
 
   // la réponse à UNE question (sans la recherche d'articles)
@@ -342,7 +343,7 @@
     const serviceQ = typed.some((w) => SERVICE.has(w)); // on parle du service (« 3x sans frais », « jordan en promo ») : la réponse du bot passe devant
     const asksPrice = (PRICE.test(t) || cheap) && !serviceQ && !weak0 && !SHIP.test(t) && !/ et (pas |trop |tres )?(cher|chere|chers|combien)\b/.test(t) && clean(PRICEW);
     // … ou avec un modèle que le site n'a pas (« c'est combien le maillot psg ») : seulement si aucune autre réponse ne s'y reconnaît
-    const priceLoose = (PRICE.test(t) || cheap) && !serviceQ && !weak0 && !SHIP.test(t) && !/ et (pas |trop |tres )?(cher|chere|chers|combien)\b/.test(t) && !verb && typed.every((w, i) => okWord(w, PRICEW, i) || (!STOP.has(w) && w.length > 1)) && unknown.every((w) => /\d/.test(w) || PRODUCTS.has(w) || PRODUCTS.has(plain(w)) || isBrand(raw[raw.indexOf(w) - 1] || '')); // un vrai produit, un modèle à chiffre, ou le mot juste après une marque
+    const priceLoose = (PRICE.test(t) || cheap) && !serviceQ && !weak0 && !SHIP.test(t) && !/ et (pas |trop |tres )?(cher|chere|chers|combien)\b/.test(t) && !verb && typed.every((w, i) => okWord(w, PRICEW, i) || (!STOP.has(w) && w.length > 1));
     // « en haut », « plus bas », « au max », « avec la box », « le logo », « pour le sport », « tout ensemble », « lien de la chaîne » :
     // des emplois de tous les jours, pas des articles ; « ensemble de sport », « l'ensemble », « le haut », « la chaine » en sont
     const weak = specific.length > 0 && specific.every((w) => WEAK.test(w)) && typed.some((w, i) => {
@@ -406,7 +407,7 @@
     if (TELEGRAM.test(t)) return { talk: "Le <b>groupe de discussion</b> est sur Telegram : touche le bouton ci-dessous pour le rejoindre et poser ta question.", act: 'group' };
     const f = faq(t);
     const one1 = ONE1.test(String(text));
-    const aside = (ASIDE.test(t) || one1) && !/\b(saisi|confisqu)/.test(t);
+    const aside = (ASIDE.test(t) || one1 || TAX.test(String(text))) && !/\b(saisi|confisqu)/.test(t);
     // un article du site peut porter un mot écarté dans son nom (« Replica ») : s'il est demandé, on le montre
     let found = find(text, ctx.catalog, f);
     // « jordan 4 1.1 saisi ? » : la question porte sur la douane, pas de cartes
