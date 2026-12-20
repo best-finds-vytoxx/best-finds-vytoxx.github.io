@@ -193,6 +193,16 @@ const FINE = [
   ['au max', (r) => !r.items, 'pas les Air Max'],
   ['avec la box ?', (r) => !r.items, 'pas un article'],
   ['ensemble', (r) => r.items && r.items.length, 'le mot seul reste une recherche'],
+  ...['ensemble de sport', 'un ensemble de sport', 'je cherche un ensemble de sport', 'ensemble sport', 'haut de sport', 'haut sport', "je veux l'ensemble", "l'ensemble", 'prix ensemble', "c'est combien l'ensemble",
+    "t'as quoi comme ensemble", "t'as quoi comme haut", 'vous avez le haut ?', 'je cherche le bas', 'haut et bas', 'la chaine', "t'as quoi comme chaine", 'je prends un ensemble', 'large']
+    .map((q) => [q, (r) => r.items && r.items.length, 'un mot de tous les jours qui nomme bien un article ici']),
+  ...['en bas', 'plus haut', 'tout en haut', 'pour le sport', 'pour le foot', 'en face', 'le logo', 'la box', 'sans box', 'max combien', 'les deux ensemble', 'je peux les avoir ensemble', 'plusieurs articles ensemble',
+    'autre chose', 'autre couleur', 'lien de la chaîne', 'votre chaîne', 'ok boss', 'merci boss', "salut l'ami", 'site down', 'balance insuffisante']
+    .map((q) => [q, (r) => !r.items, 'un emploi de tous les jours, pas un article']),
+  ['tu as des rep de jordan 4 ?', (r) => r.aside && !r.items, 'sujet écarté : renvoi au groupe, pas de cartes'],
+  ['Sneakers Replica Maison Margiela', (r) => r.items && r.items.length, 'le nom entier d’un article du site est montré'],
+  ['tn en 42', (r) => r.items && r.items.length && r.then && r.then[0].id === 'taille', 'pointure : cartes puis réponse sur les tailles'],
+  ['vous avez une appli apple ?', (r) => !r.items, 'question sur le service'],
   ['je veux un ensemble', (r) => r.items && r.items.length, 'idem après « un »'],
   ['air max', (r) => r.items && r.items.length, 'un vrai nom d’article'],
   ['tu as des promos ?', (r) => !r.items && !r.missing && ((r.e && r.e.id === 'coupons') || (r.pick && r.pick.some((e) => e.id === 'coupons'))), 'les promos, ce sont les coupons'],
@@ -291,6 +301,11 @@ let ph1 = 0, ph2 = 0, ph3 = 0, ph3n = 0;
 for (const q of PH.noSearch) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  question « ${q} » prise pour une recherche d'article (${r.query || r.missing})`); else ph1++; }
 for (const f of PH.around) for (const n of PH.names) { const q = f.replace('X', n); const r = answer(q); if (r && r.items && r.items.length) ph2++; else fails.push(`  « ${q} » doit montrer des articles`); }
 for (const w of [...new Set(catalog.flatMap((a) => a.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 1)))]) for (const f of PH.daily) { const q = f.replace('W', w); ph3n++; const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  phrase « ${q} » prise pour une recherche d'article`); else ph3++; }
+// huitième contrôle : un sujet écarté (rep, fake, vinted, hacoo, 1.1, taxes, TVA…) qui cite un article → renvoi au groupe, jamais de cartes,
+// et aucun de ces mots repris dans le texte du bot (règle du site)
+let ph5 = 0;
+for (const q of PH.aside2) { const r = answer(q); const txt = JSON.stringify(r && [r.talk, r.query, r.missing, r.e && r.e.a]); if (r && r.aside && !r.items && !/\b(rep|reps|fake|fakes|vinted|hacoo|1 1|contrefa)/i.test(txt)) ph5++; else fails.push(`  sujet écarté « ${q} » → ${r && r.items ? `cartes [${r.query}]` : txt.slice(0, 70)}`); }
+console.log(`chat bot : ${ph5}/${PH.aside2.length} questions sur un sujet écarté qui citent un article renvoient au groupe`);
 let ph4 = 0;
 for (const [q, id] of PH.service2) { const r = answer(q); if (r && r.e && r.e.id === id && !(r.items && r.items.length)) ph4++; else fails.push(`  « ${q} » doit garder la réponse « ${id} » → ${r && r.items ? 'cartes' : JSON.stringify(r && (r.e ? r.e.id : r.pick ? r.pick.map((e) => e.id) : r)).slice(0, 60)}`); }
 console.log(`chat bot : ${ph4}/${PH.service2.length} questions sur le service qui citent un article gardent leur réponse`);

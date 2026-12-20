@@ -164,8 +164,12 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   veste stone island » → taille) : une question de prix avec un mot de `SERVICE` n'est pas une question sur le prix de l'article, et un nom
   d'article en plusieurs mots ne passe devant une réponse reconnue que si cette réponse vient des mots de l'article eux-mêmes (« Yeezy 500 »
   → coupons). « tn taille 42 » : les cartes, puis la réponse sur les tailles. Mots de tous les jours qui sont aussi dans des titres (`WEAK` :
-  haut, bas, max, ensemble, box, sport…) : un article seulement seuls ou après « des, un, une, les », pas dans « en haut », « au max »,
-  « tout ensemble ».
+  haut, bas, max, ensemble, box, sport…) : écartés seulement dans leurs emplois courants (« en haut », « plus bas », « au max », « avec la
+  box », « pour le sport », « tout ensemble », « lien de la chaîne ») ; « ensemble de sport », « l'ensemble », « le haut » restent des articles.
+  Sujet écarté (`ASIDE` : rep, fake, vinted, hacoo, 1.1, taxes, TVA…) ou sans réponse validée (`GROUP`) qui cite un article → toujours le
+  renvoi au groupe, jamais de cartes : sinon le bot reprenait lui-même ces mots dans « je n'ai pas exactement « rep jordan 4 » » (défaut
+  en ligne du 19 au 20/12/2026, trouvé au huitième contrôle). Seule exception : le mot écarté est dans le nom même de l'article montré
+  (« Sneakers Replica Maison Margiela »), avec un autre mot du nom. Test : 434 questions (`aside2` dans phrases.json).
   Choix assumé : un mot d'article avec un seul petit mot neutre (« encore nike », « pas nike », « ok nike merci ») montre les articles.
   Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (105 articles, pas les 320 du site) : titres entourés de
   « bonjour », « svp », « je veux », « c'est combien » (735 cas), 87 tournures × 48 noms d'articles (4 176 cas), 151 questions sur le service,
