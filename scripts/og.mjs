@@ -1,5 +1,5 @@
 // Aperçus de partage (Telegram, WhatsApp, iMessage, Snapchat…) : générés au déploiement, pas enregistrés dans le dépôt.
-// - og/home.jpg : image de la page d'accueil
+// - og/home.jpg : image de la page d'accueil ; og/aide.jpg + aide/index.html : le chat bot (bouton Partager du chat)
 // - og/<id>.jpg + p/<id>/index.html : pour chaque article, une petite page avec les balises d'aperçu
 //   (les applis ne lisent pas le JavaScript) qui renvoie aussitôt vers la fiche du site (?p=<id>).
 // Usage : node scripts/og.mjs <dossier du site> <adresse du site>
@@ -128,6 +128,31 @@ async function homeCard(articles) {
   return jpeg(render(svg));
 }
 
+// image du chat bot : le panda et deux bulles de conversation (une question, une réponse)
+async function aideCard() {
+  const panda = await sharp('assets/img/panda-hero.webp').trim({ threshold: 1 }).resize({ height: 430, fit: 'inside' }).png().toBuffer();
+  const pm = await sharp(panda).metadata();
+  const bubble = (x, y, text, dark) => {
+    const w = 56 + text.length * 12.2;
+    return `<g><rect x="${x}" y="${y + 5}" width="${w}" height="62" rx="24" fill="#000" fill-opacity=".08"/>
+      <rect x="${x}" y="${y}" width="${w}" height="62" rx="24" fill="${dark ? INK : '#ffffff'}" stroke="${dark ? INK : '#e2dccf'}"/>
+      <text x="${x + 28}" y="${y + 40}" font-family="Instrument Sans" font-weight="500" font-size="24" fill="${dark ? '#ffffff' : INK}">${esc(text)}</text></g>`;
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+    ${backdrop(320, 330)}
+    <image href="${await dataUri(panda)}" x="${300 - pm.width / 2}" y="${H - pm.height - 30}" width="${pm.width}" height="${pm.height}"/>
+    ${bubble(60, 46, 'Ça arrive en combien de temps ?', true)}
+    ${bubble(150, 122, 'Environ 3 semaines en tout.', false)}
+    ${label(660, 72)}
+    <text x="656" y="204" font-family="Bricolage Grotesque" font-weight="700" font-size="70" fill="${INK}">Une question</text>
+    <text x="656" y="284" font-family="Bricolage Grotesque" font-weight="700" font-size="70" fill="${INK}">sur LoveGoBuy ?</text>
+    <text x="660" y="362" font-family="Instrument Sans" font-weight="500" font-size="24" fill="${MUTED}">Livraison, coupons, délais, et les articles</text>
+    <text x="660" y="394" font-family="Instrument Sans" font-weight="500" font-size="24" fill="${MUTED}">du site avec leur prix : réponse tout de suite.</text>
+    ${cta(660, 470, 'Poser ma question')}
+  </svg>`;
+  return jpeg(render(svg));
+}
+
 const page = (a, desc, img) => `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>${esc(a.title)} · Vytoxx Best Finds</title>
@@ -172,6 +197,38 @@ await mkdir(path.join(OUT, 'p'), { recursive: true });
 await writeFile(path.join(OUT, 'p', 'go.js'), `(() => { const s = document.currentScript; const to = s && s.dataset.to; if (to && to.startsWith(${JSON.stringify(SITE + '/')})) location.replace(to); })();\n`);
 const v = Date.now().toString(36);
 await writeFile(path.join(OUT, 'og', 'home.jpg'), await homeCard(visible));
+// page de partage du chat bot : aperçu du chat, puis renvoi vers le site, qui ouvre directement le chat (?aide=1)
+{
+  await writeFile(path.join(OUT, 'og', 'aide.jpg'), await aideCard());
+  const img = `${SITE}/og/aide.jpg?v=${v}`;
+  const title = 'Une question sur LoveGoBuy ? · Vytoxx Best Finds';
+  const desc = 'Livraison, coupons, délais, et les articles du site avec leur prix : pose ta question, réponse tout de suite.';
+  await mkdir(path.join(OUT, 'aide'), { recursive: true });
+  await writeFile(path.join(OUT, 'aide', 'index.html'), `<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>${esc(title)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${SITE}/p/go.js; img-src ${SITE}; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vytoxx Best Finds">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}/aide/">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${img}">
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#f2eee6;color:#141414;font-family:system-ui,-apple-system,sans-serif;text-align:center">
+<main style="padding:24px;max-width:640px"><img src="${img}" alt="" style="width:100%;border-radius:14px;display:block">
+<p><a href="${SITE}/?aide=1" style="display:inline-block;margin-top:18px;padding:14px 26px;border-radius:999px;background:#141414;color:#fff;text-decoration:none;font-weight:700">Poser ma question</a></p></main>
+<script src="${SITE}/p/go.js" data-to="${SITE}/?aide=1"></script>
+</body></html>
+`);
+}
 // page de partage du site : même principe que les articles (aperçu = image d'accueil, puis renvoi vers l'accueil) ;
 // une adresse à part évite l'ancien aperçu que les applis gardent en mémoire pour l'adresse du site
 {

@@ -943,6 +943,12 @@ a, button, .chip, .card, .cat-tile { -webkit-tap-highlight-color: transparent; t
 .bot-head .logo { width: 42px; height: 42px; }
 .bot-head div { display: grid; gap: 3px; }
 .bot-head b { font: 700 17px/1.1 var(--f-display); letter-spacing: -0.01em; }
+/* bouton Partager du chat, à droite de l'en-tête (44 px de haut au doigt) */
+.bot-share { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 99px; cursor: pointer; color: var(--ink); font: 600 14.5px/1 var(--f-body); border: 1px solid var(--line); background: transparent; flex: none; }
+.bot-share svg { width: 16px; height: 16px; }
+.bot-share:hover { border-color: var(--ink); }
+@media (pointer: coarse) { .bot-share { height: 44px; } }
+@media (max-width: 380px) { .bot-share { width: 44px; padding: 0; justify-content: center; } .bot-share span { display: none; } }
 .bot-on { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 .bot-on::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
 .bot-feed { display: grid; gap: 10px; align-content: start; padding: 4px 2px; }

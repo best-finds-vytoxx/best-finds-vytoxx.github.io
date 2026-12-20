@@ -695,7 +695,7 @@
     document.title = `Chat bot · ${S.name || 'Finds'}`;
     view.innerHTML = `
       <section class="wrap bot">
-        <header class="bot-head">${logo()}<div><b>Assistant ${esc(S.name || 'Vytoxx Best Finds')}</b><span class="bot-on">Répond tout de suite</span></div></header>
+        <header class="bot-head">${logo()}<div><b>Assistant ${esc(S.name || 'Vytoxx Best Finds')}</b><span class="bot-on">Répond tout de suite</span></div><button class="bot-share" type="button" id="bot-share" aria-label="Partager l'assistant">${icon.share}<span>Partager</span></button></header>
         <div class="bot-feed" id="bot-feed" aria-live="polite"></div>
         <div class="bot-sugg" id="bot-sugg"></div>
         <form class="bot-form" id="bot-form" autocomplete="off">
@@ -791,6 +791,8 @@
       const b = ev.target.closest('[data-act]'); if (b) ACTS[b.dataset.act][1]();
     });
     form.addEventListener('submit', (ev) => { ev.preventDefault(); ask(input.value); input.value = ''; });
+    // bouton Partager du chat : lien /aide/ (aperçu du chat dans Telegram, WhatsApp…, puis ouverture directe du chat)
+    view.querySelector('#bot-share').addEventListener('click', () => shareThis({ title: 'Partage l’assistant à un ami', text: 'Une question sur LoveGoBuy (livraison, coupons, délais) ? Pose-la ici, réponse tout de suite :', url: `${location.origin}/aide/` }));
   }
 
   // ---------- tuto : ajouter le site sur l'écran d'accueil (iPhone ou Android) ----------
@@ -1309,14 +1311,17 @@
     await loadTop();
     statVisit();
     // Quel que soit le lien d'arrivée, la visite commence sur la page d'accueil,
-    // sauf un lien partagé depuis une fiche (?p=ID) : il ouvre directement le produit
+    // sauf un lien partagé depuis une fiche (?p=ID), qui ouvre directement le produit,
+    // et le lien partagé depuis le chat (/aide/ → ?aide=1), qui ouvre directement le chat
     const shared = Number(new URLSearchParams(location.search).get('p')) || 0;
+    const toChat = new URLSearchParams(location.search).has('aide');
     safe(() => history.replaceState(null, '', location.pathname));
     document.body.classList.add('home');
     renderWelcome();
     syncHeader();
     const target = state.dups?.get(shared) || shared;
     if (target && state.articles.some((a) => a.id === target)) location.hash = `article-${target}`;
+    else if (toChat) location.hash = 'aide';
   }
   load();
 })();
