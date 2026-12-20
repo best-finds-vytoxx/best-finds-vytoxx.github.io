@@ -47,5 +47,6 @@
   {"date": "2026-12-20", "agent": "testeur-ordi", "objet": "Chat bot sur ordinateur (copie locale de 59f4f93)", "verdict": "Rien de bloquant, 10 défauts", "minutes": 44},
   {"date": "2026-12-20", "agent": "testeur", "objet": "Synthèse des tests du chat bot (75e03ce puis 4b415c9)", "verdict": "GO pour le contrôle du HOCS, rien de bloquant", "minutes": 20},
   {"date": "2026-12-20", "agent": "hocs", "objet": "Dixième contrôle du chat bot", "verdict": "NO-GO", "minutes": 20},
-  {"date": "2026-12-20", "agent": "hocs", "objet": "Onzième contrôle du chat bot", "verdict": "NO-GO", "minutes": 12}
+  {"date": "2026-12-20", "agent": "hocs", "objet": "Onzième contrôle du chat bot", "verdict": "NO-GO", "minutes": 12},
+  {"date": "2026-12-20", "agent": "hocs", "objet": "Douzième contrôle du chat bot", "verdict": "GO", "minutes": 20}
 ]
