@@ -8,16 +8,18 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
 - Ne jamais afficher le prix des posts Telegram. Seul prix affiché : celui de LoveGoBuy (`data/prices.json`, relevé automatiquement).
 - Toujours lancer `npm test` avant de pousser. Le workflow relance aussi les tests avant de toucher au site.
 - Après chaque push : attendre la fin du workflow (onglet Actions) puis contrôler le site en ligne.
-- Avant de dire « c'est fait » à Vytoxx : convoquer l'agent `hocs` (Head of Common Sense, `.claude/agents/hocs.md`)
-  avec la demande exacte de Vytoxx. Il ouvre le vrai livrable (fichier, tests, passage du robot, page en ligne) et rend
-  GO ou NO-GO. NO-GO → corriger puis le reconvoquer. Ne jamais annoncer un travail terminé sans son GO ; s'il n'a pas pu
-  vérifier un point, le dire à Vytoxx. Inutile pour une simple question sans changement.
+- Agents (demande de Vytoxx du 20/12/2026 : « ne passe pas forcément par tout le board ») : par défaut, AUCUN agent.
+  Claude fait le travail et le vérifie lui-même (npm test, passage du robot, essai sur le site en ligne, regarder le résultat),
+  puis dit à Vytoxx ce qui est fait et ce qui n'a pas pu être vérifié. Le HOCS, les testeurs et le board ne sont convoqués
+  que si Vytoxx le demande (« réunis le board », « passe ça au HOCS », « fais tester »…).
+- HOCS (Head of Common Sense, `.claude/agents/hocs.md`), quand Vytoxx le demande : lui donner la demande exacte de Vytoxx ;
+  il ouvre le vrai livrable et rend GO ou NO-GO. NO-GO → corriger puis le reconvoquer.
 - Board d'agents (skill `board`, `.claude/skills/board/SKILL.md`) : pour une grosse décision, quand Vytoxx écrit `/board`,
   « réunis le board » ou « fous tous les agents dessus ». Onze agents dans `.claude/agents/` (`moneymaker`, `hocs`, `stratege`,
   `cmo`, `avocat-du-diable`, `cto`, et depuis le 16/11/2026 `analyste`, `visiteur`, `gardien-plateformes`, `testeur`, `directeur-artistique`) répondent seuls à la même fiche, débattent, puis une direction est rendue. Cher en
   tokens (onze agents, deux tours : plus de vingt appels) : pas pour les petites corrections. L'Analyste se convoque aussi seul
-  (lecture d'un essai). Le Testeur a deux sous-agents hors board, `testeur-ordi` et `testeur-telephone` : après tout
-  changement visible du site, les convoquer ensemble sur le site en ligne, puis donner leurs rapports au Testeur (avant le HOCS). Aucun travail lancé à la suite sans le oui de Vytoxx.
+  (lecture d'un essai). Le Testeur a deux sous-agents hors board, `testeur-ordi` et `testeur-telephone`
+  (quand Vytoxx demande des tests : les convoquer ensemble, puis donner leurs rapports au Testeur). Aucun travail lancé à la suite sans le oui de Vytoxx.
   Carte des agents (page privée, Artifact, style de la vidéo TikTok ; le prénom du rond central se passe en 2e argument, jamais écrit dans le dépôt) : https://claude.ai/artifact/H2K5M3xkFUK1215Lhwt9XD, fabriquée par
   `node .claude/board/carte.mjs <sortie.html> <prénom>` à partir des fiches. Après tout changement d'agent ou du skill : la refaire
   et la republier à la même adresse (outil Artifact, paramètre `url`). Nouvel agent : l'ajouter dans `AGENTS` de carte.mjs.
