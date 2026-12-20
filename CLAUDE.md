@@ -166,14 +166,20 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   → coupons). « tn taille 42 » : les cartes, puis la réponse sur les tailles. Mots de tous les jours qui sont aussi dans des titres (`WEAK` :
   haut, bas, max, ensemble, box, sport…) : écartés seulement dans leurs emplois courants (« en haut », « plus bas », « au max », « avec la
   box », « pour le sport », « tout ensemble », « lien de la chaîne ») ; « ensemble de sport », « l'ensemble », « le haut » restent des articles.
-  Sujet écarté (`ASIDE` : rep, fake, vinted, hacoo, 1.1, taxes, TVA…) ou sans réponse validée (`GROUP`) qui cite un article → toujours le
-  renvoi au groupe, jamais de cartes : sinon le bot reprenait lui-même ces mots dans « je n'ai pas exactement « rep jordan 4 » » (défaut
-  en ligne du 19 au 20/12/2026, trouvé au huitième contrôle). Seule exception : le mot écarté est dans le nom même de l'article montré
-  (« Sneakers Replica Maison Margiela »), avec un autre mot du nom. Test : 434 questions (`aside2` dans phrases.json).
+  Règle de fond (neuvième contrôle, 20/12/2026) : dans sa phrase, le bot ne recopie JAMAIS un mot du visiteur qui n'est pas dans un titre
+  du site ou dans sa propre liste `PRODUCTS` (`query` = mots connus seulement ; « je n'ai pas trouvé « ps5 » » = mots de `PRODUCTS` seulement ;
+  modèle inconnu : « Je n'ai pas exactement ce que tu cherches… pour « nike » »). Il ne peut donc écrire ni « rep », « fake », « vinted »,
+  « hacoo », ni une faute de frappe, ni un mot quelconque. `npm test` le contrôle sur chaque réponse du fichier (plus de 17 000).
+  Sujet écarté (`ASIDE` : rep, fake, fausses, copiées, dupes, vinted, hacoo, taxes, TVA… ; « 1.1 » / « 1:1 » écrit ainsi, ou « 1,1 », « 1/1 »
+  à côté d'un nom d'article ; pas « 1,1 kg » ni « commandé le 1/1 ») ou sans réponse validée (`GROUP`) → toujours le renvoi au groupe, jamais
+  de cartes. Seule exception : le nom entier d'un article tapé tel quel, ou le mot écarté ET les autres mots de la demande sont tous dans
+  le nom de l'article montré (« replica margiela » → « Sneakers Replica Maison Margiela » ; « replica jordan 4 » → groupe). Tests : 434
+  questions (`aside2` dans phrases.json) et les cas du neuvième contrôle. Une forme pas encore dans `ASIDE` (« repp ») montre des cartes,
+  mais le mot n'est pas repris.
   Choix assumé : un mot d'article avec un seul petit mot neutre (« encore nike », « pas nike », « ok nike merci ») montre les articles.
-  Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (105 articles, pas les 320 du site) : titres entourés de
-  « bonjour », « svp », « je veux », « c'est combien » (735 cas), 87 tournures × 48 noms d'articles (4 176 cas), 151 questions sur le service,
-  chaque mot des titres dans 42 phrases de tous les jours (10 110 cas), et 1 021 questions sur le service qui citent un article, avec
+  Les deux sens sont mesurés à chaque `npm test` sur le catalogue de test (107 articles, pas les 320 du site) : titres entourés de
+  « bonjour », « svp », « je veux », « c'est combien » (749 cas), 87 tournures × 48 noms d'articles (4 176 cas), 151 questions sur le service,
+  chaque mot des titres dans 42 phrases de tous les jours (10 320 cas), et 1 021 questions sur le service qui citent un article, avec
   la réponse que le bot donnait avant le 19/12 ; listes du HOCS dans `test/fixtures/phrases.json`.
   Ne jamais resserrer un sens sans mesurer l'autre (erreur du 19/12 : la règle contre « c'est trop long » avait cassé « je veux des jordan 4 »),
   et avant de dire que ça tient, écrire soi-même des phrases NEUVES dans les TROIS sens (demandes d'articles, phrases de tous les jours, questions sur le service qui

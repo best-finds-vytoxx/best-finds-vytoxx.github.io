@@ -41,5 +41,6 @@
   {"date": "2026-12-20", "agent": "hocs", "objet": "Cinquième contrôle du chat bot", "verdict": "NO-GO", "minutes": 15},
   {"date": "2026-12-20", "agent": "hocs", "objet": "Sixième contrôle du chat bot", "verdict": "NO-GO", "minutes": 12},
   {"date": "2026-12-20", "agent": "hocs", "objet": "Septième contrôle du chat bot", "verdict": "NO-GO", "minutes": 35},
-  {"date": "2026-12-20", "agent": "hocs", "objet": "Huitième contrôle du chat bot", "verdict": "NO-GO", "minutes": 14}
+  {"date": "2026-12-20", "agent": "hocs", "objet": "Huitième contrôle du chat bot", "verdict": "NO-GO", "minutes": 14},
+  {"date": "2026-12-20", "agent": "hocs", "objet": "Neuvième contrôle du chat bot", "verdict": "NO-GO", "minutes": 17}
 ]

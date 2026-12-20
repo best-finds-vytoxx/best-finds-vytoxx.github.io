@@ -6,10 +6,24 @@ import vm from 'node:vm';
 
 const window = { SITE: { coupon: '500 €' } };
 vm.runInNewContext(readFileSync(new URL('../assets/bot.js', import.meta.url), 'utf8'), { window });
-const { answer: ask } = window.VXBOT;
+const { answer: ask, safe } = window.VXBOT;
 // un petit catalogue fixe (vrais titres du site, décembre 2026) : le bot cherche dedans comme sur le site
 const catalog = JSON.parse(readFileSync(new URL('./fixtures/catalogue.json', import.meta.url), 'utf8'));
-const answer = (q) => ask(q, { catalog });
+// Règle du site, contrôlée sur CHAQUE réponse de ce fichier (neuvième contrôle du HOCS) : dans sa phrase, le bot ne reprend jamais un mot
+// du visiteur qui n'est pas dans un titre du site (ou dans sa propre liste de produits) ; il ne peut donc pas écrire « rep », « fake »,
+// « vinted », « hacoo », une faute de frappe ou un mot quelconque glissé dans la question.
+const FORBID = /\b(rep|reps|repz|fake|fakes|vinted|vintd|vinteed|hacoo|hacco|haco|faux|fausses?|contrefa\w*|dupes?|pandabuy|copies?)\b/;
+const leaks = []; let checked = 0;
+const answer = (q) => {
+  const r = ask(q, { catalog }); checked++;
+  if (r) {
+    const echoed = `${r.query || ''} ${r.missing || ''}`.split(' ').filter(Boolean);
+    const bad = echoed.filter((w) => !safe(w, catalog));
+    const said = [r.talk, r.query, r.missing, r.missing && r.e && r.e.a].filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    if (bad.length || FORBID.test(said)) leaks.push(`  « ${q} » : le bot reprend « ${bad.join(' ') || (said.match(FORBID) || [])[0]} »`);
+  }
+  return r;
+};
 
 const CASES = [
   // trouver un article
@@ -144,14 +158,14 @@ const FIND = [
   ['je cherche des baskets', 'baskets', 26, ''], ['y a des tn ?', 'tn', 1, 'Nike Air Max Plus TN'], ["c'est combien les dior b22", 'dior b22', 1, 'Dior B22'],
   ['prix des airpods', 'airpods', 2, 'Apple AirPods'], ['nike tech', 'nike tech', 5, ''], ['t as des sacoches ?', 'sacoches', 2, 'Sacs'], ['tu as le lien de la veste stone island', 'veste stone island', 6, ''],
   ['vous avez le lien des air force ?', 'air force', 2, ''], ['montre moi les ensembles nike', 'ensembles nike', 4, 'Ensemble Nike Trail'], ['y a des uggs ?', 'uggs', 2, ''], ['monclair', 'monclair', 3, ''],
-  ['vous avez la ps5 ?', 'ps5', 0, ''], ['je cherche des converse', 'converse', 0, ''], ['tu as des lunettes de soleil cartier', 'lunettes soleil cartier', 1, 'Chrome Hearts Glasses'],
+  ['vous avez la ps5 ?', 'ps5', 0, ''], ['je cherche des converse', 'converse', 0, ''], ['tu as des lunettes de soleil cartier', 'lunettes', 1, 'Chrome Hearts Glasses'],
 ];
 // défauts trouvés par le testeur le 19/12/2026 : [question, ce que la réponse doit vérifier]
 const FINE = [
   ['jordan 4', (r) => r.items && r.partial && r.total === 1 && /Jordan/.test(r.items[0].title), 'un chiffre seul ne ramène pas une « Boombox 4 »'],
   ['vous avez des sacs ?', (r) => r.items && r.items.every((a) => /sac/i.test(a.title)), '« bag » ne trouve pas « Bague »'],
   ['vous avez la ps5 ou la switch ?', (r) => r.missing === 'ps5 switch', '« switch » ne trouve ni « Stitch » ni « Swatch »'],
-  ['dior b23', (r) => r.items && r.partial && r.query === 'dior b23', 'modèle inconnu d’une marque connue : approchant, et on le dit'],
+  ['dior b23', (r) => r.items && r.partial && r.query === 'dior', 'modèle inconnu d’une marque connue : approchant, on le dit, sans recopier le mot inconnu'],
   ['des airpods ?', (r) => r.items && r.total === 2 && !r.partial, 'un article nommé seul passe devant la réponse sur les colis séparés'],
   ['avez-vous des parfums ?', (r) => r.missing === 'parfums', 'demandé mais absent'],
   ["tu as des tn ? et c'est combien la livraison", (r) => r.items && r.total === 1 && r.then && r.then[0].id === 'prixlivr', 'un article et une question : les deux'],
@@ -200,6 +214,15 @@ const FINE = [
     'autre chose', 'autre couleur', 'lien de la chaîne', 'votre chaîne', 'ok boss', 'merci boss', "salut l'ami", 'site down', 'balance insuffisante']
     .map((q) => [q, (r) => !r.items, 'un emploi de tous les jours, pas un article']),
   ['tu as des rep de jordan 4 ?', (r) => r.aside && !r.items, 'sujet écarté : renvoi au groupe, pas de cartes'],
+  ...['replica jordan 4', 'jordan 4 replica', 'réplica jordan 4', 'tu as des tn replica ?', "c'est combien les jordan 4 replica", 'vous vendez des fausses nike ?', 'tu as des fausses jordan 4 ?', 'des nike copiées', 'les tn sont taxées ?',
+    'contre façon nike', 'vous avez des airpods 1.1 ?', 'jordan 4 1:1', 'tn sur hacco', 'des dupes de nike', 'nike pandabuy', 'jordan 4 1.1']
+    .map((q) => [q, (r) => r.aside && !r.items, 'sujet écarté, autre forme : renvoi au groupe']),
+  ...[['mon colis fait 1,1 kg ça coûte combien', 'prixlivr'], ['combien pour 1.1 kg', 'prixlivr'], ['livraison pour 1,1 kilo ?', 'prixlivr'], ['colis de 1.1 kg prix livraison', 'prixlivr'], ['commandé le 1/1 toujours rien', 'bloque'],
+    ['1 + 1 coupon ça marche ?', 'coupons'], ['taille 1 1', 'taille']]
+    .map(([q, id]) => [q, (r) => !r.aside && !r.items && ((r.e && r.e.id === id) || (r.pick && r.pick.some((e) => e.id === id))), `« 1,1 kg », « 1/1 » ne sont pas « 1.1 » : réponse ${id}`]),
+  ['replica margiela', (r) => r.items && r.items.length === 1 && /Replica/.test(r.items[0].title), 'le mot est dans le nom de l’article, avec un autre mot de ce nom'],
+  ['nike vomero', (r) => r.items && r.partial && r.query === 'nike', 'le mot inconnu n’est pas recopié'],
+  ...['là haut', '5 articles max ?', 'à la chaîne', 'prix bas ?', 'bas les prix', "c'est pour un ami"].map((q) => [q, (r) => !r.items, 'un emploi de tous les jours, pas un article']),
   ['Sneakers Replica Maison Margiela', (r) => r.items && r.items.length, 'le nom entier d’un article du site est montré'],
   ['tn en 42', (r) => r.items && r.items.length && r.then && r.then[0].id === 'taille', 'pointure : cartes puis réponse sur les tailles'],
   ['vous avez une appli apple ?', (r) => !r.items, 'question sur le service'],
@@ -320,4 +343,6 @@ console.log(`chat bot : ${daily}/${dailyN} phrases de tous les jours faites avec
 for (const q of NOT_FIND) { const r = answer(q); if (r && (r.items || r.missing)) fails.push(`  « ${q} » ne doit pas lancer une recherche d'article (${r.query || r.missing})`); else found++; }
 for (const [q, check, why] of FINE) { const r = answer(q); let good = false; try { good = !!check(r); } catch { good = false; } if (good) found++; else fails.push(`  « ${q} » : ${why} → ${JSON.stringify(r && (r.items ? { total: r.total, query: r.query, partial: r.partial, titres: r.items.map((a) => a.title) } : r.missing ? { missing: r.missing } : r.e ? r.e.id : r)).slice(0, 220)}`); }
 console.log(`chat bot : ${found}/${FIND.length + NOT_FIND.length + FINE.length + ASKED.length + 5} recherches d'articles correctes`);
+console.log(`chat bot : ${checked} réponses contrôlées, ${leaks.length} où le bot reprend un mot absent des titres du site`);
+fails.push(...leaks.slice(0, 40));
 if (fails.length) { console.log(fails.join('\n')); process.exit(1); }

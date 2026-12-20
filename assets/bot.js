@@ -155,10 +155,13 @@
     { re: /\b(t es|tu es|es tu|qui es tu|un robot|un bot|une ia|un humain|une vraie personne)\b/, only: true, a: "Je suis l'assistant du site : je réponds aux questions les plus posées sur la commande LoveGoBuy. Pour parler à une vraie personne, passe par le groupe de discussion.", act: 'group' },
   ];
   // sujets dont le bot ne parle pas : il renvoie vers le groupe, sans rien affirmer
-  const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|euros? par article|par article|declar\w*|legal|legale|illegal|illegale|original|originale|originales|originaux|authenti\w*|officiel|officielle|officiels|officielles|1 1|c est (des|du|de la) vrai\w*)\b/;
+  const ASIDE = /\b(rep|reps|replica|replicas|replique|repliques|fake|fakes|faux|contrefa\w*|copie|copies|vinted|hacoo|taxe|taxes|tva|frais de douane|droits de douane|payer la douane|euros? par article|par article|declar\w*|legal|legale|illegal|illegale|original|originale|originales|originaux|authenti\w*|officiel|officielle|officiels|officielles|fausse|fausses|copiee?s?|copier|taxee?s?|taxer|contre facons?|dupes?|imitations?|hacco|haco|vintd|vinteed|repz|pandabuy|aaa|c est (des|du|de la) vrai\w*)\b/;
   // questions sans réponse validée par Vytoxx : renvoi au groupe plutôt qu'une réponse à côté
   const GROUP = /\b(point relais|points relais|mondial relay|relais colis|en relais|belgique|suisse|luxembourg|dom tom|la reunion|guadeloupe|martinique|plusieurs fois|en (2|3|4|10|deux|trois|quatre) fois|\d ?x sans frais|klarna|alma|mineur|mineure|quel age|adresse de livraison|chang\w* (d |mon |l )adresse)\b/;
   const TELEGRAM = /\b(rejoindre|acceder|trouver|ou est|c est quoi|lien (du|vers le|de)) .{0,14}(telegram|groupe|canal)\b/;
+  const ONE1 = /(^|[^\d.,:])1 ?[.:] ?1(?![\d.,:])(?!\s*(kg|kilo|kilos|g|gr|grammes?|euros?|€|cm|m|h|jours?)\b)/i; // « 1.1 », « 1:1 » (pas « 1,1 kg », « 1/1 », « 1.1 kg »)
+  // écrit autrement à côté d'un nom d'article : « tn 1,1 », « casquette 1/1 », « jordan 4 1 1 » (sans article : un poids, une date, une taille)
+  const ONE1X = /(^|[^\d])1 ?[.,:\/ -] ?1(?!\d)(?!\s*(kg|kilo|kilos|g|gr|grammes?|euros?|€|cm|m|h|jours?|paires?|fois|colis|coupons?|articles?|semaines?|mois|pieces?)\b)/i;
   const ASIDE_A = "Pour cette question, le mieux est de demander directement sur le <b>groupe de discussion</b> : on te répondra au cas par cas.";
 
   // la réponse à UNE question (sans la recherche d'articles)
@@ -220,7 +223,7 @@
   const SERVICE = new Set('super coup qualite qualites frais port ports cache caches cachee cachees garantie garanties sav retard retards minimum risque risques promo promos promotion promotions numero mail email mails contact contacts video videos guide facture factures limite limites commission abonnement preuve preuves echange echanges relais magasin magasins boutique boutiques info infos information informations photo photos express entrepot solution solutions insta instagram tiktok snap snapchat telegram whatsapp discord groupe groupes canal age emballage emballages service services date dates temps monde compte comptes application appli avis probleme problemes souci soucis reponse reponses conseil conseils astuce astuces code codes reduction reductions remise remises solde soldes insuffisant insuffisante taxe taxes tva assurance colis commande commandes livraison livraisons paiement paiements remboursement remboursements retour retours adresse adresses pays delai delais suivi douane coupon coupons parrainage point points erreur erreurs bug'.split(' '));
   // Noms de produits et de marques courants : s'ils sont demandés et absents du site, le bot le dit (« je n'ai pas trouvé … »).
   // Un mot inconnu qui n'est pas dans cette liste (« un entrepôt », « une garantie ») n'est pas pris pour un article.
-  const PRODUCTS = new Set(('parfum iphone ipad macbook ps4 ps5 playstation xbox switch console manette lego labubu peluche pokemon sacoche banane casquette bonnet echarpe gant chaussette calecon boxer short bermuda jean chemise polo costume robe jupe legging manteau parka blouson bomber gilet cardigan sweat hoodie pull tshirt maillot survetement jogging pyjama lunette montre bague collier bracelet boucle chaine ceinture portefeuille portecartes sac valise coque ecouteur casque enceinte clavier chargeur tong claquette sandale botte bottine mocassin crampon basket sneaker chaussure croc ugg doudoune veste pantalon ensemble '
+  const PRODUCTS = new Set(('parfum iphone ipad macbook ps4 ps5 ps6 playstation xbox switch console manette lego labubu peluche pokemon sacoche banane casquette bonnet echarpe gant chaussette calecon boxer short bermuda jean chemise polo costume robe jupe legging manteau parka blouson bomber gilet cardigan sweat hoodie pull tshirt maillot survetement jogging pyjama lunette montre bague collier bracelet boucle chaine ceinture portefeuille portecartes sac valise coque ecouteur casque enceinte clavier chargeur tong claquette sandale botte bottine mocassin crampon basket sneaker chaussure croc ugg doudoune veste pantalon ensemble '
     + 'adidas nike puma reebok asics salomon vans converse timberland birkenstock gucci prada dior chanel hermes vuitton balenciaga burberry fendi versace givenchy celine loewe bottega ysl moncler arcteryx patagonia lacoste tommy hilfiger boss armani levis carhartt stussy supreme bape palace essentials corteiz trapstar syna hellstar sp5der spider amiri rhude kith represent jordan yeezy dunk shox vapormax samba campus gazelle spezial rolex cartier omega casio swatch apple samsung sony dyson airpods beats jbl bose oakley rayban goyard mcm coach kenzo jacquemus margiela lululemon gymshark psg barca real maillots').split(' '));
   const VERB = /^(je|j|tu|il|elle|on|ca|se|me|te|m)$/; // juste avant « porte », « montre », « suit », « coupe » : c'est un verbe, pas un article
   const ADJ = /^(long|longue|longs|longues|court|courte|courts|courtes|fit|no)$/;
@@ -260,7 +263,7 @@
     const SIZE = / (en )?(taille|pointure) (\d{2}( \d)?|xs|s|m|l|xl|xxl) | en (\d{2}( \d)?|xs|xl|xxl) /; // « tn taille 42 », « doudoune en taille L » : une taille, pas un modèle
     const sized = SIZE.test(norm(text));
     // tournures toutes faites qui entourent un article sans en faire une phrase (« est-ce que », « il me faut », « tout ce qui est »)
-    const strip = (x) => x.replace(/ air pods? /, ' airpods ').replace(/^ (ah )?d accord (et )?(?=\S)/, ' ').replace(/ (qu )?est ce qu(e)? /, ' ').replace(/ fai[st] (moi )?voir /, ' ').replace(/ j ai besoin /, ' ').replace(/ il (me|nous) fau(t|drait) /, ' ').replace(/ tout ce qui est /, ' ').replace(/ c est quoi (?=(vos|tes|les|des|comme) )/, ' ').replace(/ c est ou $/, ' ').replace(/ (je suis |ca m )?interess\w* (par |pour )?/, ' interesse ').replace(/ pas trop (cher\w*) /, ' pas $1 ').replace(/ (cet hiver|cet ete|cette annee) /, ' ').replace(/ comme (ca|cela|celles ci|ceux ci) /, ' ').replace(/ (c est |ce serait |est il |serait il )?possible d avoir /, ' ').replace(/ je vais prendre /, ' ').replace(/ c est pour (?=(des|un|une|les|l|le|la) )/, ' ').replace(/^ que (?=(des|les|du) )/, ' ').replace(/ ca existe( chez vous)? /, ' ').replace(/ par hasard /, ' ').replace(/ ce serait pour /, ' ').replace(/ rien que /, ' ').replace(/ (je veux|je voudrais|j aimerais) que (?=(le|la|les|des|l) )/, ' ').replace(/ c est possible $/, ' ').replace(/ c est ou (?=(les|des|vos|tes) )/, ' ').replace(/ sont ou $/, ' ').replace(/ (quels?|quelles?) sont (vos|tes|les) /, ' ').replace(/ pour (mon|ma|mes|un|une) (copain|copine|frere|soeur|pere|mere|fils|fille|mari|femme|pote|potes|ami|amie|amis|cousin|cousine|neveu|niece|papa|maman|mec|meuf|cheri|cherie|enfant|enfants|collegue) /, ' ').replace(SIZE, ' ').replace(/ (est|sont) (?=(dispo\w*|en stock) )/, ' ');
+    const strip = (x) => x.replace(/ air pods? /, ' airpods ').replace(/^ (ah )?d accord (et )?(?=\S)/, ' ').replace(/ (qu )?est ce qu(e)? /, ' ').replace(/ fai[st] (moi )?voir /, ' ').replace(/ j ai besoin /, ' ').replace(/ il (me|nous) fau(t|drait) /, ' ').replace(/ tout ce qui est /, ' ').replace(/ c est quoi (?=(vos|tes|les|des|comme) )/, ' ').replace(/ c est ou $/, ' ').replace(/ (je suis |ca m )?interess\w* (par |pour )?/, ' interesse ').replace(/ pas trop (cher\w*) /, ' pas $1 ').replace(/ (cet hiver|cet ete|cette annee) /, ' ').replace(/ comme (ca|cela|celles ci|ceux ci) /, ' ').replace(/ (c est |ce serait |est il |serait il )?possible d avoir /, ' ').replace(/ je vais prendre /, ' ').replace(/ c est pour (?=(des|les|du) )/, ' ').replace(/^ que (?=(des|les|du) )/, ' ').replace(/ ca existe( chez vous)? /, ' ').replace(/ par hasard /, ' ').replace(/ ce serait pour /, ' ').replace(/ rien que /, ' ').replace(/ (je veux|je voudrais|j aimerais) que (?=(le|la|les|des|l) )/, ' ').replace(/ c est possible $/, ' ').replace(/ c est ou (?=(les|des|vos|tes) )/, ' ').replace(/ sont ou $/, ' ').replace(/ (quels?|quelles?) sont (vos|tes|les) /, ' ').replace(/ pour (mon|ma|mes|un|une) (copain|copine|frere|soeur|pere|mere|fils|fille|mari|femme|pote|potes|ami|amie|amis|cousin|cousine|neveu|niece|papa|maman|mec|meuf|cheri|cherie|enfant|enfants|collegue) /, ' ').replace(SIZE, ' ').replace(/ (est|sont) (?=(dispo\w*|en stock) )/, ' ');
     let t = norm(text).replace(/ montre\w* moi /, ' ').replace(/ pas trop (cher\w*) /, ' pas $1 ').replace(/^ (ah )?(d accord|ok|okay) (et )?(?=\S)/, ' ');
     t = strip(t); // « en 42 » : une pointure, pas un modèle
     const cap = Number((t.match(/ moins de (\d+) /) || [])[1]) || 0; // « doudoune à moins de 50 euros »
@@ -335,6 +338,10 @@
       if (!WEAK.test(w)) return false;
       const p = typed[i - 1] || '', pp = typed[i - 2] || '';
       if (/^(en|au|plus|avec|sans)$/.test(p)) return true;
+      if (w === 'haut' && p === 'la' && typed.length === 2) return true; // « là-haut »
+      if (w === 'bas' && ((p === 'prix' && i === typed.length - 1) || (i === 0 && typed[1] === 'les' && typed[2] === 'prix'))) return true; // « prix bas ? », « bas les prix »
+      if (w === 'max' && /^(articles?|kg|kilos?|euros?|jours?|colis)$/.test(p)) return true;
+      if (w === 'chaine' && p === 'la' && pp === 'a') return true; // « à la chaîne »
       if (/^(le|la|l)$/.test(p) && (/^(pour|avec|sans)$/.test(pp) || /^(box|logo)$/.test(w))) return true;
       if (p === 'pour') return true;
       if (w === 'ensemble' && i === typed.length - 1 && /^(tout|tous|toutes|deux|trois|avoir|mettre|mets|article|articles|colis|prendre|acheter|commander|envoyer|recevoir|grouper)$/.test(p)) return true;
@@ -361,10 +368,12 @@
       const lit = (x, w) => { const p = plain(w); return x.title.some((k) => k === w || plain(k) === p || (p.length >= 4 && k.startsWith(p))) || ((SYN[w] || SYN[p]) && x.title.some((k) => has({ hay: ` ${k} `, toks: [k] }, w))); };
       const whole = new Map(list.map((y) => [y.x.a.id, y.x.title.every((k) => toks.some((w) => lit({ a: y.x.a, title: [k] }, w))) ? y.x.title.length : 0])); // le titre le plus complet d'abord
       const arts = within(list.map((y) => y.x.a)).sort(cheap ? (p, q) => (p.eur ?? 1e9) - (q.eur ?? 1e9) || q.id - p.id : (p, q) => whole.get(q.id) - whole.get(p.id) || q.id - p.id);
-      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: (partial ? toks : known).join(' '), partial, titled: titled || (whole2 && (bare || asksPrice)), cheap: cheap && arts.some((a) => a.eur != null), sized, exact: arts.length > 0 && whole.get(arts[0].id) > 0 };
+      return { items: arts.slice(0, 4), ids: arts.map((a) => a.id), total: arts.length, query: toks.filter((w) => known.includes(w)).join(' '), partial, titled: titled || (whole2 && (bare || asksPrice)), cheap: cheap && arts.some((a) => a.eur != null), sized, exact: arts.length > 0 && whole.get(arts[0].id) > 0 };
     }
     // demandé clairement (« tu as des … ? »), mais rien de ce nom sur le site
-    if (intent && soft && named.some((w) => /\d/.test(w) || PRODUCTS.has(w) || PRODUCTS.has(plain(w))) && !specific.length && toks.length <= 5) return { items: [], ids: [], total: 0, query: toks.join(' '), partial: false };
+    // (seuls les mots de la liste PRODUCTS sont repris dans « je n'ai pas trouvé … » : jamais un mot quelconque du visiteur)
+    const prod = named.filter((w) => PRODUCTS.has(w) || PRODUCTS.has(plain(w)));
+    if (intent && soft && prod.length && !specific.length && toks.length <= 5) return { items: [], ids: [], total: 0, query: prod.join(' '), partial: false };
     return null;
   };
   const SEARCH = BOT.find((e) => e.id === 'search');
@@ -379,12 +388,21 @@
     for (const x of TALK) if (x.re.test(t) && (!x.only || words(t).length <= 4)) return { talk: x.a, act: x.act };
     if (TELEGRAM.test(t)) return { talk: "Le <b>groupe de discussion</b> est sur Telegram : touche le bouton ci-dessous pour le rejoindre et poser ta question.", act: 'group' };
     const f = faq(t);
-    const aside = ASIDE.test(t) && !/\b(saisi|confisqu)/.test(t);
+    const one1 = ONE1.test(String(text));
+    const aside = (ASIDE.test(t) || one1) && !/\b(saisi|confisqu)/.test(t);
     // un article du site peut porter un mot écarté dans son nom (« Replica ») : s'il est demandé, on le montre
     let found = find(text, ctx.catalog, f);
+    // « jordan 4 1.1 saisi ? » : la question porte sur la douane, pas de cartes
+    if (found && /\b(saisi|confisqu)/.test(t) && (ASIDE.test(t) || one1 || ONE1X.test(String(text)))) found = null;
     // (jamais sur une simple demande : le bot écrirait lui-même « rep », « fake », « vinted » dans sa réponse)
     // sauf si le mot écarté est dans le nom même de l'article montré (« Sneakers Replica Maison Margiela ») ou si ce nom est tapé en entier
-    const inName = () => { const m = t.match(new RegExp(ASIDE.source, 'g')) || []; const tt = found.items[0] ? flat(found.items[0].title) : ''; const mw = m.join(' ').split(' '); return m.length > 0 && m.every((x) => x !== '1 1' && tt.includes(` ${x} `)) && found.query.split(' ').some((w) => w && !mw.includes(w)); }; // « replica » seul : renvoi au groupe
+    const inName = () => {
+      const m = t.match(new RegExp(ASIDE.source, 'g')) || []; const top = found.items[0]; if (!m.length || !top || one1 || found.partial) return false;
+      const tt = flat(top.title); const mw = m.join(' ').split(' '); const others = found.query.split(' ').filter((w) => w && !mw.includes(w));
+      // le mot écarté ET les autres mots de la demande sont tous dans le nom de l'article montré (« replica margiela », pas « replica jordan 4 »)
+      return m.every((x) => tt.includes(` ${x} `)) && others.length > 0 && others.every((w) => tt.includes(` ${w}`));
+    };
+    if (!aside && found && found.items.length && ONE1X.test(String(text)) && !(found.titled && found.exact)) return { talk: ASIDE_A, act: 'group', aside: true };
     if ((aside || GROUP.test(t)) && found && !(found.titled && found.exact) && !(aside && inName())) found = null;
     // « tn taille 42 » : l'article, puis la réponse sur les tailles
     if (found && found.items.length) return found.sized ? { e: SEARCH, ...found, then: [BOT.find((e) => e.id === 'taille')] } : { e: SEARCH, ...found };
@@ -398,7 +416,7 @@
     const whole = one(text, ctx);
     if (!whole) return null;
     // plusieurs questions dans le même message : on répond à chacune (seulement si elle est comprise à coup sûr)
-    const parts = String(text).replace(/['’`´]/g, ' ').split(/[?!.;\n]+|,| et aussi | et (?=(?:sinon |apres )?(?:comment|combien|quand|ou |est ce|c est|c |ca |je |j |quel|pourquoi|y a|il y a|on |tu |vous |le |la |les |sur ))| mais (?=(?:comment|combien|quand|ou |est ce|c est|quel|pourquoi))| sinon | puis /i).map((s) => (s || '').trim()).filter((s) => s.length > 3);
+    const parts = String(text).replace(/(\d)( ?)\.( ?)(\d)/g, '$1$2\u0001$3$4').replace(/(\d)( ?),( ?)(\d)/g, '$1$2\u0002$3$4').replace(/['’`´]/g, ' ').split(/[?!.;\n]+|,| et aussi | et (?=(?:sinon |apres )?(?:comment|combien|quand|ou |est ce|c est|c |ca |je |j |quel|pourquoi|y a|il y a|on |tu |vous |le |la |les |sur ))| mais (?=(?:comment|combien|quand|ou |est ce|c est|quel|pourquoi))| sinon | puis /i).map((s) => (s || '').replace(/\u0001/g, '.').replace(/\u0002/g, ',').trim()).filter((s) => s.length > 3);
     if (parts.length > 1 && !whole.aside) {
       const got = []; let items = null;
       for (const p of parts) {
@@ -413,5 +431,7 @@
   };
   /** Pour la barre de recherche du site : les articles qui correspondent aux mots tapés, pluriels et autres noms compris (ids), ou null. */
   const match = (text, catalog) => { const r = find(text, catalog, { hits: 0 }, true); return r && r.ids.length ? r.ids : null; };
-  window.VXBOT = { BOT, answer, find, match, norm, debug: (q) => { const t = norm(q), ws = words(t); return IDX.map((x) => [x.e.id, x.re.filter(({ r }) => r.test(t)).length, ws.filter((w) => x.keys.has(stem(w)))]).filter((x) => x[1] || x[2].length); } };
+  // un mot que le bot peut écrire lui-même : mot d'un titre du site, ou de sa propre liste de produits
+  const safe = (w, catalog) => PRODUCTS.has(w) || PRODUCTS.has(plain(w)) || indexOf(catalog).some((x) => has(x, w));
+  window.VXBOT = { BOT, answer, find, match, norm, safe, debug: (q) => { const t = norm(q), ws = words(t); return IDX.map((x) => [x.e.id, x.re.filter(({ r }) => r.test(t)).length, ws.filter((w) => x.keys.has(stem(w)))]).filter((x) => x[1] || x[2].length); } };
 })();
