@@ -44,5 +44,6 @@
   {"date": "2026-12-20", "agent": "hocs", "objet": "Huitième contrôle du chat bot", "verdict": "NO-GO", "minutes": 14},
   {"date": "2026-12-20", "agent": "hocs", "objet": "Neuvième contrôle du chat bot", "verdict": "NO-GO", "minutes": 17},
   {"date": "2026-12-20", "agent": "testeur-telephone", "objet": "Chat bot sur téléphone (copie locale de 59f4f93)", "verdict": "Rien de bloquant, 9 défauts dont un sur les sujets écartés", "minutes": 25},
-  {"date": "2026-12-20", "agent": "testeur-ordi", "objet": "Chat bot sur ordinateur (copie locale de 59f4f93)", "verdict": "Rien de bloquant, 10 défauts", "minutes": 44}
+  {"date": "2026-12-20", "agent": "testeur-ordi", "objet": "Chat bot sur ordinateur (copie locale de 59f4f93)", "verdict": "Rien de bloquant, 10 défauts", "minutes": 44},
+  {"date": "2026-12-20", "agent": "testeur", "objet": "Synthèse des tests du chat bot (75e03ce puis 4b415c9)", "verdict": "GO pour le contrôle du HOCS, rien de bloquant", "minutes": 20}
 ]
