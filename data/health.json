@@ -1,12 +1,44 @@
 {
- "checkedAt": "2026-12-21T18:46:36.555Z",
+ "checkedAt": "2026-12-23T01:15:48.720Z",
  "ok": false,
  "counts": {
-  "articles": 322,
+  "articles": 326,
   "auto": 0,
-  "voir": 4
+  "voir": 8
  },
  "issues": [
+  {
+   "id": 6321,
+   "title": "Sweat-capuche Stone Island x Supreme",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-23T01:15:48.618Z"
+  },
+  {
+   "id": 6315,
+   "title": "Pull-tricot PJS Parachute Jump System",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-23T01:15:48.618Z"
+  },
+  {
+   "id": 6306,
+   "title": "Veste Parajumpers PJS Sherpa Full-Zip",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-23T01:15:48.618Z"
+  },
+  {
+   "id": 6300,
+   "title": "Sweat-shirt Parajumpers PJS",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-23T01:15:48.618Z"
+  },
   {
    "id": 6291,
    "title": "Pantalon jogger Nike x Nocta Tech Fleece",
