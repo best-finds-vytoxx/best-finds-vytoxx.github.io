@@ -1,20 +1,12 @@
 {
- "checkedAt": "2026-12-23T01:15:48.720Z",
+ "checkedAt": "2026-12-23T15:03:18.144Z",
  "ok": false,
  "counts": {
-  "articles": 326,
+  "articles": 325,
   "auto": 0,
-  "voir": 8
+  "voir": 7
  },
  "issues": [
-  {
-   "id": 6321,
-   "title": "Sweat-capuche Stone Island x Supreme",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-23T01:15:48.618Z"
-  },
   {
    "id": 6315,
    "title": "Pull-tricot PJS Parachute Jump System",
