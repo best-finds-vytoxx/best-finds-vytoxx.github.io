@@ -82,6 +82,9 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
 - Couverture préparée à la main (`ready`, avec `cover` = n° de la photo d'origine) : `{ "cover": 1, "ready": "data/covers/6112-housse.webp" }`,
   image 900×1200 détourée sur fond transparent, prise telle quelle par le robot. Pour un petit produit perdu dans une grande photo
   (AirPods, 24/12/2026) : morceau de photo agrandi ×4 par IA (npm `@upscalerjs/esrgan-thick`), puis contour tracé à la main.
+  Revue complète des 328 couvertures le 24/12/2026 : 25 refaites ainsi (lisseur, bijoux, ceintures, chaussettes…). Détourage en local :
+  `isnet-general-use.onnx` (dépôt rembg) sur un cadrage serré ; BiRefNet demande plus de 8 Go de mémoire. Parties cachées complétées : coin de
+  l'écrin Rolex (4002), haut du bonnet noir (4717), bas du câble du lisseur (5983).
   Image changée plus tard → nouveau nom de fichier (c'est le nom qui déclenche la mise à jour).
 - Catégorie « Accessoires » affichée « Autres » sur le site (MERGE dans app.js). Crampons = Chaussures.
 - `data/overrides.json` : `{ "id": { "cover": n°photo, "category": "Bas", "kind": "wear|shoe|acc", "crop": [g,h,d,b], "hide": true } }`
