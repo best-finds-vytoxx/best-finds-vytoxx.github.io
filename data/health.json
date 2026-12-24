@@ -1,12 +1,44 @@
 {
- "checkedAt": "2026-12-23T15:03:18.144Z",
+ "checkedAt": "2026-12-24T14:47:08.304Z",
  "ok": false,
  "counts": {
-  "articles": 325,
+  "articles": 328,
   "auto": 0,
-  "voir": 7
+  "voir": 11
  },
  "issues": [
+  {
+   "id": 6351,
+   "title": "Gilet-tricot Casablanca Zip-Up Polo",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-24T14:47:08.062Z"
+  },
+  {
+   "id": 6345,
+   "title": "Sac crossbody-messenger C.P. Company",
+   "type": "photo",
+   "text": "couverture prise sur la photo 3, la photo 1 choisie n’a pas pu être détourée",
+   "level": "voir",
+   "since": "2026-12-24T14:47:08.062Z"
+  },
+  {
+   "id": 6345,
+   "title": "Sac crossbody-messenger C.P. Company",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-24T14:47:08.062Z"
+  },
+  {
+   "id": 6332,
+   "title": "Casquette baseball C.P. Company Goggle Cap",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-24T14:47:08.062Z"
+  },
   {
    "id": 6315,
    "title": "Pull-tricot PJS Parachute Jump System",
