@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-24T19:30:06.359Z",
+ "checkedAt": "2026-12-24T19:41:34.284Z",
  "ok": false,
  "counts": {
   "articles": 328,
   "auto": 0,
-  "voir": 4
+  "voir": 6
  },
  "issues": [
   {
@@ -16,12 +16,28 @@
    "since": "2026-12-24T14:47:08.062Z"
   },
   {
+   "id": 6198,
+   "title": "Pantalon Nike Dri-Fit Therma-FIT",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-24T19:41:34.177Z"
+  },
+  {
    "id": 6112,
    "title": "Apple AirPods Max Starligh",
    "type": "contrôle",
    "text": "couverture pas encore regardée par Claude",
    "level": "voir",
    "since": "2026-12-24T19:30:06.233Z"
+  },
+  {
+   "id": 6024,
+   "title": "Pantalon Nike Dri-Fit Running",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-24T19:41:34.177Z"
   },
   {
    "id": 5746,
