@@ -198,8 +198,10 @@ function makeCovers(items, tmp) {
     // ouvertes derrière (claquettes, sandales, sabots, mules) : le bout est la partie haute ; bottes : tige haute,
     // une botte de profil est à peine plus large que haute (seuil de largeur/hauteur abaissé)
     const { openBack, boot } = shoeTraits(it.title, nk.noun);
-    return { it, kind, noun: nk.noun, box: !!nk.box || !!it.keep, scores, order, want: order[0] || null, side, openBack, minRatio: boot ? 1 : null, exclude: [], done: false };
+    return { it, kind, noun: nk.noun, box: !!nk.box || !!it.keep, scores, order, want: order[0] || null, side, openBack, minRatio: boot ? 1 : null, exclude: [], done: !!it.ready };
   });
+  // couverture préparée à la main (data/overrides.json, « ready ») : utilisée telle quelle, sans détourage
+  for (const { it, order } of state) if (it.ready) result.set(it.id, { n: it.forced || order[0] || 1, file: it.ready });
   for (let round = 1; round <= 3; round++) {
     const todo = state.filter((s) => !s.done && s.order.some((n) => !s.exclude.includes(n)));
     if (!todo.length) break;
@@ -332,10 +334,12 @@ async function main() {
   // chaussures : couverture vue de côté (réglages à la main : « side » = n° de la photo de profil ou false, « flip » = true/false)
   const isShoe = (a) => (ov(a.id).kind || nounFor(a.title, a.type || a.category).kind) === 'shoe';
   const sideKey = (id) => (ov(id).side !== undefined || ov(id).flip !== undefined || ov(id).rotate || ov(id).keep || ov(id).erase ? JSON.stringify([ov(id).side ?? null, ov(id).flip ?? null, ...(ov(id).rotate ? [ov(id).rotate] : []), ...(ov(id).keep ? ['keep'] : []), ...(ov(id).erase ? [ov(id).erase] : [])]) : null);
+  // recadrage à la main, ou image préparée (« ready ») : la couverture est refaite dès que l'un des deux change
+  const cropKey = (id) => ov(id).ready || ov(id).crop || null;
   // 3. Nouveaux articles (les plus récents d'abord), puis couvertures à refaire, par groupes,
   //    tant que le temps du passage le permet
   const todo = found.filter((a) => !known.has(a.id)).sort((x, y) => y.id - x.id).slice(0, BATCH);
-  const needsRedo = (a) => a.photos?.length && !a.dupOf && !a.hidden && ((a.coverFor !== undefined && a.coverFor !== keyFor(a)) || (toClassify(a) && a.autoCat === undefined) || (isShoe(a) && ((a.sideRev || 0) !== SIDE_REV || (a.sidePick || null) !== sideKey(a.id))) || a.coverRev !== COVER_REV || (!a.cover && (a.rescueRev || 0) < RESCUE_REV) || (!a.cover && (a.coverTries || 0) < 3 && Date.now() - (Date.parse(a.coverTriedAt || 0) || 0) > 20 * 36e5) || (ov(a.id).cover || null) !== (a.coverPick || null) || (ov(a.id).kind || null) !== (a.kindPick || null) || JSON.stringify(ov(a.id).crop || null) !== JSON.stringify(a.cropPick || null));
+  const needsRedo = (a) => a.photos?.length && !a.dupOf && !a.hidden && ((a.coverFor !== undefined && a.coverFor !== keyFor(a)) || (toClassify(a) && a.autoCat === undefined) || (isShoe(a) && ((a.sideRev || 0) !== SIDE_REV || (a.sidePick || null) !== sideKey(a.id))) || a.coverRev !== COVER_REV || (!a.cover && (a.rescueRev || 0) < RESCUE_REV) || (!a.cover && (a.coverTries || 0) < 3 && Date.now() - (Date.parse(a.coverTriedAt || 0) || 0) > 20 * 36e5) || (ov(a.id).cover || null) !== (a.coverPick || null) || (ov(a.id).kind || null) !== (a.kindPick || null) || JSON.stringify(cropKey(a.id)) !== JSON.stringify(a.cropPick || null));
   const redoList = [...known.values()].filter(needsRedo).sort((x, y) => y.id - x.id).slice(0, RECOVER);
   // Articles déjà en ligne dont les photos ont été recompressées : téléchargées de nouveau depuis le canal,
   // puis couverture refaite à partir de ces originaux
@@ -375,11 +379,12 @@ async function main() {
     console.log(`Choix des couvertures pour ${items.length} article(s) (groupe ${groups.findIndex((x) => x[0] === g) + 1}/${groups.length})…`);
     // ceintures : repérer la photo sur la balance avant le choix des couvertures
     for (const it of items) if (nounFor(it.title, it.type).noun === 'a belt') it.scale = await scalePhotos(it.inputs);
+    for (const it of items) { const f = ov(it.id).ready && path.join(ROOT, ov(it.id).ready); if (f && existsSync(f)) it.ready = f; }
     const covers = makeCovers(items, tmp);
     const place = async (id, art, redo = false) => {
       const c = covers.get(id) || { n: 0, front: ov(id).cover || 1 };
       const auto = c.autoCat !== undefined ? { autoCat: c.autoCat } : {};
-      const revs = { coverRev: COVER_REV, rescueRev: RESCUE_REV, coverPick: ov(id).cover || null, kindPick: ov(id).kind || null, cropPick: ov(id).crop || null, sideRev: SIDE_REV, sidePick: sideKey(id), ...auto, coverFor: keyFor(fixCat({ ...art, ...auto })) };
+      const revs = { coverRev: COVER_REV, rescueRev: RESCUE_REV, coverPick: ov(id).cover || null, kindPick: ov(id).kind || null, cropPick: cropKey(id), sideRev: SIDE_REV, sidePick: sideKey(id), ...auto, coverFor: keyFor(fixCat({ ...art, ...auto })) };
       // couverture à refaire mais nouvel essai raté (détourage planté, trop long…) : l'ancienne couverture reste en place
       if (redo && !c.n && art?.cover) { console.warn(`  ${id} : nouvelle couverture impossible, l'ancienne est gardée`); return { cover: art.cover, coverSm: art.coverSm, coverFrom: art.coverFrom, coverWant: art.coverWant ?? null, front: art.front ?? c.front, ...revs }; }
       const dest = path.join(IMAGES, String(id), 'cover.webp');

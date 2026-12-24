@@ -79,6 +79,10 @@ c'est Claude qui enregistre et pousse chaque changement, puis vérifie le site e
   pour les mauvaises vues (talons, emballage, détail).
 - Recadrage à la main (`cover` + `crop`) qui ne laisse voir que le produit (foulard à plat) : le détourage n'a plus de fond
   à retirer et échoue ; `cutout-worker.mjs` prend alors le recadrage tel quel comme couverture (carte Vytoxx et règle exclues par le cadre).
+- Couverture préparée à la main (`ready`, avec `cover` = n° de la photo d'origine) : `{ "cover": 3, "ready": "data/covers/6112.webp" }`,
+  image 900×1200 détourée sur fond transparent, prise telle quelle par le robot. Pour un petit produit perdu dans une grande photo
+  (AirPods, 24/12/2026) : morceau de photo agrandi ×4 par IA (npm `@upscalerjs/esrgan-thick`), puis contour tracé à la main.
+  Image changée plus tard → nouveau nom de fichier (c'est le nom qui déclenche la mise à jour).
 - Catégorie « Accessoires » affichée « Autres » sur le site (MERGE dans app.js). Crampons = Chaussures.
 - `data/overrides.json` : `{ "id": { "cover": n°photo, "category": "Bas", "kind": "wear|shoe|acc", "crop": [g,h,d,b], "hide": true } }`
   (`hide` retire l’article du site : lien mort, article plus disponible).
