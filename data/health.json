@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-24T14:47:08.304Z",
+ "checkedAt": "2026-12-24T17:54:23.893Z",
  "ok": false,
  "counts": {
   "articles": 328,
   "auto": 0,
-  "voir": 11
+  "voir": 13
  },
  "issues": [
   {
@@ -78,6 +78,22 @@
    "text": "couverture pas encore regardée par Claude",
    "level": "voir",
    "since": "2026-12-21T18:46:36.485Z"
+  },
+  {
+   "id": 6112,
+   "title": "Apple AirPods Max Starligh",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-24T17:54:23.806Z"
+  },
+  {
+   "id": 6103,
+   "title": "Apple AirPods Pro 3",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-24T17:54:23.806Z"
   },
   {
    "id": 5746,
