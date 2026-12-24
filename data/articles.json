@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T17:53:45.855Z",
+ "updatedAt": "2026-12-24T18:05:52.563Z",
  "channel": "lovegobuy_france",
  "historyComplete": true,
  "sweptAt": "2026-12-24T17:53:43.205Z",
@@ -20,7 +20,7 @@
    "shop": "weidian",
    "productId": "7939364762",
    "date": "2026-12-24T10:47:53+00:00",
-   "views": "59",
+   "views": "60",
    "telegram": "https://t.me/lovegobuy_france/6351",
    "photos": [
     "images/6351/1.jpg",
@@ -66,7 +66,7 @@
    "shop": "weidian",
    "productId": "7936261525",
    "date": "2026-12-24T10:47:45+00:00",
-   "views": "62",
+   "views": "63",
    "telegram": "https://t.me/lovegobuy_france/6345",
    "photos": [
     "images/6345/1.jpg",
@@ -110,7 +110,7 @@
    "shop": "weidian",
    "productId": "7936261525",
    "date": "2026-12-24T10:47:40+00:00",
-   "views": "61",
+   "views": "62",
    "telegram": "https://t.me/lovegobuy_france/6340",
    "photos": [
     "images/6340/1.jpg",
@@ -154,7 +154,7 @@
    "shop": "weidian",
    "productId": "7939384464",
    "date": "2026-12-24T10:47:36+00:00",
-   "views": "79",
+   "views": "80",
    "telegram": "https://t.me/lovegobuy_france/6332",
    "photos": [
     "images/6332/1.jpg",
@@ -199,7 +199,7 @@
    "shop": "weidian",
    "productId": "7938361668",
    "date": "2026-12-22T21:28:06+00:00",
-   "views": "185",
+   "views": "187",
    "telegram": "https://t.me/lovegobuy_france/6315",
    "photos": [
     "images/6315/1.jpg",
@@ -243,7 +243,7 @@
    "shop": "weidian",
    "productId": "7938294730",
    "date": "2026-12-22T21:27:56+00:00",
-   "views": "191",
+   "views": "192",
    "telegram": "https://t.me/lovegobuy_france/6306",
    "photos": [
     "images/6306/1.jpg",
@@ -290,7 +290,7 @@
    "shop": "weidian",
    "productId": "7938241022",
    "date": "2026-12-22T21:27:50+00:00",
-   "views": "247",
+   "views": "248",
    "telegram": "https://t.me/lovegobuy_france/6300",
    "photos": [
     "images/6300/1.jpg",
@@ -334,7 +334,7 @@
    "shop": "weidian",
    "productId": "7932931941",
    "date": "2026-12-21T10:40:44+00:00",
-   "views": "283",
+   "views": "284",
    "telegram": "https://t.me/lovegobuy_france/6291",
    "photos": [
     "images/6291/1.jpg",
@@ -379,7 +379,7 @@
    "shop": "weidian",
    "productId": "7932931941",
    "date": "2026-12-21T10:40:36+00:00",
-   "views": "263",
+   "views": "264",
    "telegram": "https://t.me/lovegobuy_france/6282",
    "photos": [
     "images/6282/1.jpg",
@@ -439,12 +439,12 @@
    ],
    "cover": "images/6276/cover.webp",
    "coverSm": "images/6276/cover-sm.webp",
-   "coverFrom": 1,
-   "coverWant": 1,
-   "front": 1,
+   "coverFrom": 2,
+   "coverWant": 2,
+   "front": 2,
    "coverRev": 5,
    "rescueRev": 1,
-   "coverPick": null,
+   "coverPick": 2,
    "kindPick": null,
    "cropPick": null,
    "sideRev": 2,

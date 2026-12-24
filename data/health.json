@@ -1,20 +1,12 @@
 {
- "checkedAt": "2026-12-24T17:54:23.893Z",
+ "checkedAt": "2026-12-24T18:06:33.248Z",
  "ok": false,
  "counts": {
   "articles": 328,
   "auto": 0,
-  "voir": 13
+  "voir": 4
  },
  "issues": [
-  {
-   "id": 6351,
-   "title": "Gilet-tricot Casablanca Zip-Up Polo",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-24T14:47:08.062Z"
-  },
   {
    "id": 6345,
    "title": "Sac crossbody-messenger C.P. Company",
@@ -24,76 +16,12 @@
    "since": "2026-12-24T14:47:08.062Z"
   },
   {
-   "id": 6345,
-   "title": "Sac crossbody-messenger C.P. Company",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-24T14:47:08.062Z"
-  },
-  {
-   "id": 6332,
-   "title": "Casquette baseball C.P. Company Goggle Cap",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-24T14:47:08.062Z"
-  },
-  {
-   "id": 6315,
-   "title": "Pull-tricot PJS Parachute Jump System",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-23T01:15:48.618Z"
-  },
-  {
-   "id": 6306,
-   "title": "Veste Parajumpers PJS Sherpa Full-Zip",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-23T01:15:48.618Z"
-  },
-  {
-   "id": 6300,
-   "title": "Sweat-shirt Parajumpers PJS",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-23T01:15:48.618Z"
-  },
-  {
-   "id": 6291,
-   "title": "Pantalon jogger Nike x Nocta Tech Fleece",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-21T18:46:36.485Z"
-  },
-  {
    "id": 6276,
    "title": "Pantalon droit Nike × NOCTA Fleece CS Crew",
    "type": "contrôle",
    "text": "couverture pas encore regardée par Claude",
    "level": "voir",
    "since": "2026-12-21T18:46:36.485Z"
-  },
-  {
-   "id": 6112,
-   "title": "Apple AirPods Max Starligh",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-24T17:54:23.806Z"
-  },
-  {
-   "id": 6103,
-   "title": "Apple AirPods Pro 3",
-   "type": "contrôle",
-   "text": "couverture pas encore regardée par Claude",
-   "level": "voir",
-   "since": "2026-12-24T17:54:23.806Z"
   },
   {
    "id": 5746,
