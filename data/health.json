@@ -1,12 +1,28 @@
 {
- "checkedAt": "2026-12-28T10:30:05.852Z",
+ "checkedAt": "2026-12-29T11:46:56.920Z",
  "ok": false,
  "counts": {
-  "articles": 330,
+  "articles": 332,
   "auto": 0,
-  "voir": 3
+  "voir": 5
  },
  "issues": [
+  {
+   "id": 6388,
+   "title": "Survêtement Nike Running Windrunner",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-29T11:46:56.827Z"
+  },
+  {
+   "id": 6379,
+   "title": "Survêtement Nike Running Dri-Fit",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-29T11:46:56.827Z"
+  },
   {
    "id": 6370,
    "title": "Sneakers On CloudTec",
