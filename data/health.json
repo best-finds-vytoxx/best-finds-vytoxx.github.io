@@ -1,12 +1,28 @@
 {
- "checkedAt": "2026-12-29T11:46:56.920Z",
+ "checkedAt": "2026-12-30T15:34:20.816Z",
  "ok": false,
  "counts": {
-  "articles": 332,
+  "articles": 334,
   "auto": 0,
-  "voir": 5
+  "voir": 7
  },
  "issues": [
+  {
+   "id": 6409,
+   "title": "Survêtement Nike Running Dri-Fit",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-30T15:34:20.708Z"
+  },
+  {
+   "id": 6400,
+   "title": "Survêtement Nike Running",
+   "type": "contrôle",
+   "text": "couverture pas encore regardée par Claude",
+   "level": "voir",
+   "since": "2026-12-30T15:34:20.708Z"
+  },
   {
    "id": 6388,
    "title": "Survêtement Nike Running Windrunner",
